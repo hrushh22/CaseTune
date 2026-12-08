@@ -33,6 +33,16 @@ def load(model_id: str, adapter: str | None = None, four_bit: bool = True) -> tu
     return model, tokenizer
 
 
+def float32_adapters(model: Any) -> None:
+    """TRL stores a 4-bit model's LoRA weights in bfloat16 (the QLoRA paper's choice, for GPUs that have it). A T4 has
+    none, and float16 mixed precision keeps its weights in float32 for the loss scaler, so cast them back."""
+    import torch
+
+    for p in model.parameters():
+        if p.requires_grad and p.dtype != torch.float32:
+            p.data = p.data.float()
+
+
 def lora_config(rank: int = 16) -> Any:
     from peft import LoraConfig
 

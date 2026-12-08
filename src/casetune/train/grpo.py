@@ -12,7 +12,7 @@ from pathlib import Path
 from .. import reward
 from .data import chat_render, examples, load_train
 from .guard import nan_guard
-from .model import load
+from .model import float32_adapters, load
 from .rewards import COMPONENTS, reward_functions
 
 
@@ -78,6 +78,7 @@ def main(argv: list[str] | None = None) -> None:
         ),
         callbacks=[guard],
     )
+    float32_adapters(trainer.model)
     resume = any((args.out / "checkpoints").glob("checkpoint-*"))  # continue after a disconnect
     trainer.train(resume_from_checkpoint=resume or None)
     if guard.tripped:

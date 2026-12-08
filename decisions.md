@@ -79,7 +79,8 @@ that checks every gradient for overflow and skips that step. One batch overflowe
 LoRA weight became NaN. Only the last checkpoint was kept, so nothing usable survived.
 
 - **Decision:** SFT and GRPO now train with `fp16=True` on a GPU (mixed precision with a loss scaler: an overflowing
-  step is skipped, not applied); a guard stops training the moment a trainable weight is NaN, before anything is
+  step is skipped, not applied), with the LoRA weights in float32 (TRL turns a 4-bit model's LoRA weights into
+  bfloat16, which a T4 lacks and the loss scaler refuses); a guard stops training the moment a trainable weight is NaN, before anything is
   saved; two checkpoints are kept; and loading an adapter with NaN weights fails at once instead of producing
   hours of `!!!!`.
 - **Why:** this is the standard QLoRA setup on a T4, and the guard turns a silent 12-hour loss into a stop at the

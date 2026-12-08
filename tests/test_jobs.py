@@ -20,3 +20,9 @@ def test_every_job_renders_valid_python(tmp_path: Path) -> None:
 
 def test_holdout_is_never_predicted_by_a_training_job() -> None:
     assert not any("holdout" in split for split in job.SPLITS)
+
+
+def test_serving_job_reads_the_grpo_adapter() -> None:
+    name, sources, steps = job.plan("serve", "m", "4b", None)
+    assert name == "casetune-serve-4b" and sources[-1].endswith("casetune-grpo-4b")
+    assert steps[0][0] == "casetune.serve.run"

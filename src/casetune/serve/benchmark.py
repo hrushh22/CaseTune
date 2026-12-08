@@ -22,6 +22,7 @@ from ..report import percentile
 from ..schema import Unit
 
 CONCURRENCY = (1, 4, 16)
+NO_THINKING = {"chat_template_kwargs": {"enable_thinking": False}}  # as in training
 
 
 def run_level(client: Client, units: list[Unit], concurrency: int) -> dict[str, Any]:
@@ -46,12 +47,17 @@ def cost_per_case(requests_per_s: float, gpu_dollars_per_hour: float, sources_pe
 
 
 def benchmark(
-    base_url: str, model: str, units: list[Unit], price: float, transport: Transport = _http
+    base_url: str,
+    model: str,
+    units: list[Unit],
+    price: float,
+    transport: Transport = _http,
+    extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     levels = []
     for concurrency in CONCURRENCY:
         with tempfile.TemporaryDirectory() as fresh:  # a cached answer would not be a measurement
-            client = Client(base_url, model, Path(fresh), transport=transport)
+            client = Client(base_url, model, Path(fresh), transport=transport, extra=extra or NO_THINKING)
             levels.append(run_level(client, units, concurrency))
     per_case = len(units) / len({u.case_id for u in units})
     best = max(level["requests_per_s"] for level in levels)

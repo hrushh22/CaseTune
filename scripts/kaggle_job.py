@@ -5,6 +5,7 @@ adapters come from earlier jobs' outputs.
     python scripts/kaggle_job.py sft      --model Qwen/Qwen3-4B --size 4b
     python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-4B --size 4b
     python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-1.7B --size 2b --ablate grounding
+    python scripts/kaggle_job.py serve    --model Qwen/Qwen3-4B --size 4b
 
 Needs the Kaggle CLI and KAGGLE_API_TOKEN. `--dry-run` writes the job folder without submitting it.
 """
@@ -53,6 +54,10 @@ adapters = [p.parent for p in inputs.rglob("adapter_config.json") if p.parent.na
 if adapters:
     paths["adapter"] = str(adapters[0])
 shutil.copy(next(inputs.rglob("data_checks_ocr.json")), "/kaggle/working/data_checks_ocr.json")
+if any(module == "casetune.serve.run" for module, _ in STEPS):  # vLLM pins its own torch
+    sh(sys.executable, "-m", "pip", "install", "-q", "uv")
+    sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/vllm", "--python", sys.executable)
+    sh(sys.executable, "-m", "uv", "pip", "install", "-q", "--python", "/tmp/vllm/bin/python", "vllm", "bitsandbytes")
 for module, args in STEPS:
     sh(sys.executable, "-m", module, *(a.format(**paths) for a in args))
 shutil.rmtree("/kaggle/working/checkpoints", ignore_errors=True)
@@ -77,6 +82,10 @@ def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list
     if job == "sft":
         train = ["casetune.train.sft", ["--units", "{units}", "--model", model, "--out", "{out}"]]
         return f"casetune-sft-{size}", [DATA_JOB], [train, predict_step(model, "{out}/adapter", "predictions")]
+    if job == "serve":  # measures the final model: GRPO's adapter
+        args = ["--model", model, "--adapter", "{adapter}", "--units", "{units}", "--out", "{out}"]
+        args += ["--vllm-python", "/tmp/vllm/bin/python", "--gguf"]
+        return f"casetune-serve-{size}", [DATA_JOB, f"{USER}/casetune-grpo-{size}"], [["casetune.serve.run", args]]
     name = f"casetune-grpo-{size}" + ("-noground" if ablate else "")
     args = ["--units", "{units}", "--model", model, "--adapter", "{adapter}", "--out", "{out}"]
     if ablate:
@@ -107,7 +116,7 @@ def write_job(folder: Path, name: str, sources: list[str], steps: list[list[obje
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("job", choices=["baseline", "sft", "grpo"])
+    ap.add_argument("job", choices=["baseline", "sft", "grpo", "serve"])
     ap.add_argument("--model", required=True)
     ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
     ap.add_argument("--ablate", choices=["grounding"])

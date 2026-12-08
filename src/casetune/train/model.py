@@ -26,6 +26,10 @@ def load(model_id: str, adapter: str | None = None, four_bit: bool = True) -> tu
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, adapter)
+        from .guard import finite
+
+        if not finite(p for name, p in model.named_parameters() if "lora_" in name):
+            raise ValueError(f"{adapter} has NaN weights: its training broke, so it would only answer '!!!!'")
     return model, tokenizer
 
 

@@ -44,3 +44,21 @@ def test_a_repeated_item_counts_as_a_loop() -> None:
     assert stuck("[" + "},{".join([item] * (LOOP + 2)))  # the first piece carries the "["
     assert not stuck("[" + "},{".join([item] * (LOOP + 1)))  # the last piece may still change
     assert not stuck("[" + "},{".join(f'{{"field":"f{i}"' for i in range(LOOP + 2)))
+
+
+class Weights:
+    def __init__(self, ok: bool) -> None:
+        self.ok = ok
+
+    def isfinite(self) -> "Weights":
+        return self
+
+    def all(self) -> bool:
+        return self.ok
+
+
+def test_one_nan_weight_breaks_the_model() -> None:
+    from casetune.train.guard import finite
+
+    assert finite([Weights(True), Weights(True)])
+    assert not finite([Weights(True), Weights(False)])

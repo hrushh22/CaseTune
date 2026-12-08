@@ -66,5 +66,22 @@ limit-length answers repeat one item over and over.
   Every prediction row records why it stopped: `done`, `loop` or `limit`.
 - **Why:** the output contract is a JSON list and nothing else, so text after the list can never count; and greedy
   decoding does not leave a loop, so cutting one changes no score, only the hours it costs.
-- **Open:** which of the two the fine-tuned model was doing. Its raw answers settle it, and if it never wrote the
-  end-of-turn token, the training data needs a fix too.
+- **Answered:** neither. All 1,896 raw answers are 1,200 exclamation marks: `!` is token 0, which is what argmax
+  picks when every logit is NaN. See the next note.
+
+## Note: the first 1.7B SFT run broke at step 1200 (2026-12-08)
+
+Its log is healthy to step 1180 (loss 0.02 to 0.03, token accuracy 99.5%, gradient norm never above 0.84), then the
+gradient norm is NaN at step 1200 and at every step after; the loss reads 0 and the accuracy 0 from then on. No
+example is ever truncated (sources that do not fit are skipped), so no batch had an empty target. The model runs in
+float16 on a T4 (no bfloat16), and training ran with `fp16=False`: no mixed precision, so no loss scaler, the part
+that checks every gradient for overflow and skips that step. One batch overflowed, AdamW applied the NaN, and every
+LoRA weight became NaN. Only the last checkpoint was kept, so nothing usable survived.
+
+- **Decision:** SFT and GRPO now train with `fp16=True` on a GPU (mixed precision with a loss scaler: an overflowing
+  step is skipped, not applied); a guard stops training the moment a trainable weight is NaN, before anything is
+  saved; two checkpoints are kept; and loading an adapter with NaN weights fails at once instead of producing
+  hours of `!!!!`.
+- **Why:** this is the standard QLoRA setup on a T4, and the guard turns a silent 12-hour loss into a stop at the
+  first bad step with the last good checkpoint still on disk.
+- **Cost:** 12 Kaggle GPU hours (3.5 h of training, 8.5 h predicting `!`). The 1.7B SFT runs again.

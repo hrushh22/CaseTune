@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .. import reward
 from .data import chat_render, examples, load_train
+from .guard import nan_guard
 from .model import load
 from .rewards import COMPONENTS, reward_functions
 
@@ -30,6 +31,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args(argv)
 
+    import torch
     from datasets import Dataset
     from peft import PeftModel, prepare_model_for_kbit_training
     from trl import GRPOConfig, GRPOTrainer
@@ -50,6 +52,7 @@ def main(argv: list[str] | None = None) -> None:
     by_id = {u.unit_id: u for u in units}
     weights = reward.NO_GROUNDING if args.ablate == "grounding" else reward.WEIGHTS
     batch = args.prompts * args.generations
+    guard = nan_guard()
     trainer = GRPOTrainer(
         model=model,
         processing_class=tokenizer,
@@ -65,7 +68,7 @@ def main(argv: list[str] | None = None) -> None:
             temperature=0.8,
             reward_weights=[1.0] + [0.0] * len(COMPONENTS),
             gradient_checkpointing=True,
-            fp16=False,
+            fp16=torch.cuda.is_available(),  # as in sft.py: overflowing steps are skipped, not applied
             bf16=False,
             logging_steps=10,
             save_steps=100,
@@ -73,9 +76,12 @@ def main(argv: list[str] | None = None) -> None:
             report_to="none",
             seed=args.seed,
         ),
+        callbacks=[guard],
     )
     resume = any((args.out / "checkpoints").glob("checkpoint-*"))  # continue after a disconnect
     trainer.train(resume_from_checkpoint=resume or None)
+    if guard.tripped:
+        raise SystemExit("training broke (NaN weights); continue from the last checkpoint")
     trainer.save_model(str(args.out / "adapter"))
     log = {"model": args.model, "ablate": args.ablate, "weights": dict(weights), "history": trainer.state.log_history}
     (args.out / "grpo_log.json").write_text(json.dumps(log, indent=1))

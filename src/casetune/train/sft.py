@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .data import chat_render, examples, load_train
+from .guard import nan_guard
 from .model import load, lora_config
 
 
@@ -23,6 +24,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args(argv)
 
+    import torch
     from datasets import Dataset
     from trl import SFTConfig, SFTTrainer
 
@@ -33,6 +35,7 @@ def main(argv: list[str] | None = None) -> None:
         lambda s: len(tokenizer(s, add_special_tokens=False).input_ids),
     )
     print(f"{len(rows)} training examples", flush=True)
+    guard = nan_guard()
     trainer = SFTTrainer(
         model=model,
         processing_class=tokenizer,
@@ -49,17 +52,20 @@ def main(argv: list[str] | None = None) -> None:
             warmup_steps=50,
             max_length=3072,
             gradient_checkpointing=True,
-            fp16=False,
+            fp16=torch.cuda.is_available(),  # mixed precision: its loss scaler skips a step whose gradient overflows
             bf16=False,
             logging_steps=20,
             save_steps=200,
-            save_total_limit=1,
+            save_total_limit=2,
             report_to="none",
             seed=args.seed,
         ),
+        callbacks=[guard],
     )
     resume = any((args.out / "checkpoints").glob("checkpoint-*"))  # continue after a disconnect
     result = trainer.train(resume_from_checkpoint=resume or None)
+    if guard.tripped:
+        raise SystemExit("training broke (NaN weights); continue from the last checkpoint")
     trainer.save_model(str(args.out / "adapter"))
     log = {"model": args.model, "examples": len(rows), "metrics": result.metrics, "history": trainer.state.log_history}
     (args.out / "sft_log.json").write_text(json.dumps(log, indent=1))

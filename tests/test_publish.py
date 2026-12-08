@@ -39,3 +39,26 @@ def test_training_log_becomes_a_tracked_run(tmp_path: Path) -> None:
     name, params, history = load("log_mlflow").training_run(log)
     assert name == "grpo-2b-grpo" and params == {"model": "m", "stage": "grpo"}
     assert history == [(10, {"reward": 0.5})]
+
+
+def test_request_builds_the_training_prompt() -> None:
+    from casetune.gen.build import build_split
+    from casetune.prompt import messages, request
+
+    for unit in build_split("dev", 1)[:5]:
+        assert request(unit.task, unit.text, unit.source_id, unit.page, unit.source_type) == messages(unit)
+
+
+def test_model_card_reads_numbers_from_results() -> None:
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).parents[1] / "scripts" / "model_card.py"
+    spec = importlib.util.spec_from_file_location("model_card", path)
+    assert spec and spec.loader
+    card = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(card)
+    text = card.card("keywords", "Qwen/Qwen3-4B", "user/casetune-test")
+    assert text.startswith("---\nlicense: apache-2.0\nbase_model: Qwen/Qwen3-4B")
+    assert "| Case sources, unseen templates | 0.107 |" in text  # the keyword baseline's measured score
+    assert "user/casetune-test-GGUF" in text

@@ -15,7 +15,8 @@ from typing import Any
 
 from casetune.gen.build import read
 from casetune.metrics import cites, is_grounded, match, parse_items, score_unit, summarize, to_items
-from casetune.schema import Unit
+from casetune.prompt import system
+from casetune.schema import TASKS, Unit
 
 SPLITS = {"test-large": 40, "contracts-test": 12, "receipts-test": 12}
 
@@ -59,13 +60,17 @@ def build(units_dir: Path, systems: dict[str, Path]) -> dict[str, Any]:
                 {
                     "id": unit.unit_id,
                     "task": unit.task,
+                    "source_id": unit.source_id,
+                    "page": unit.page,
+                    "kind": unit.source_type,
                     "scan": unit.scan,
                     "text": unit.text,
                     "gold": [i.to_dict() for i in unit.gold],
                     "systems": {n: judged(unit, a[unit.unit_id]) for n, a in answers.items() if unit.unit_id in a},
                 }
             )
-    return {"systems": list(systems), "sources": sources}
+    prompts = {task: system(task) for task in TASKS}  # the in-browser demo builds the same prompt
+    return {"systems": list(systems), "prompts": prompts, "sources": sources}
 
 
 def main() -> None:

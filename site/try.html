@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaseTune in your browser</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--good:#047857;--goodbg:#d1fae5;--bad:#b91c1c;--badbg:#fee2e2;--mark:#fef08a;--accent:#2563eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#111827;--ink:#e5e7eb;--mute:#94a3b8;--line:#1f2937;--good:#6ee7b7;--goodbg:#064e3b;--bad:#fca5a5;--badbg:#7f1d1d;--mark:#854d0e;--accent:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{margin:0 0 4px;font-size:24px}p{color:var(--mute);margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+button{cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+textarea{width:100%;min-height:360px;resize:vertical;font:13px/1.7 ui-monospace,monospace;border:0;padding:0;background:transparent}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font:13px/1.7 ui-monospace,monospace}mark{background:var(--mark);color:inherit;border-radius:3px}
+.item{border-top:1px solid var(--line);padding:8px 0;cursor:pointer}.item:first-child{border:0}.field{color:var(--mute);font-size:12px}
+.chip{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;margin-left:6px}.ok{background:var(--goodbg);color:var(--good)}.no{background:var(--badbg);color:var(--bad)}
+progress{width:220px}#status{color:var(--mute);font-size:13px}#rawbox{margin-top:12px;color:var(--mute);font-size:13px}#raw{margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>CaseTune in your browser</h1>
+<p>The fine-tuned model runs on this device through llama.cpp compiled to WebAssembly (wllama), with WebGPU when the
+browser has it. The source text never leaves the page. The first load downloads the model once (about 1 GB) and the
+browser keeps it for next time.</p>
+<div class="bar">
+  <button id="load" class="primary">Load the model</button><progress id="progress" max="1" value="0" hidden></progress>
+  <span id="status" role="status"></span>
+</div>
+<div class="bar">
+  <select id="source" aria-label="Sample source"></select>
+  <button id="run" disabled>Extract facts</button><button id="stop" disabled>Stop</button>
+  <label><input type="checkbox" id="showgold"> Show the reference answer</label>
+</div>
+<div class="grid">
+  <div class="card"><textarea id="text" spellcheck="false" aria-label="Source text"></textarea><pre id="view" hidden></pre></div>
+  <div class="card"><div id="answers"><p>Pick a source, load the model, then extract. You can edit the text first.</p></div>
+    <details id="rawbox"><summary>Raw answer</summary><pre id="raw"></pre></details></div>
+</div>
+<p style="margin-top:16px"><a href="./">Results explorer</a> · <a href="https://github.com/hrushh22/CaseTune">Code, model card and evaluation</a></p>
+</main>
+<script type="module">
+import { Wllama } from "https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js";
+import WasmFromCDN from "https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm-from-cdn.js";
+
+// The published model. ?repo=…&file=… loads another GGUF, which is how the page is tested before publishing.
+const params = new URLSearchParams(location.search);
+const MODEL = {
+  repo: params.get("repo") || "hmehta9911/casetune-qwen3-1.7b-GGUF",
+  file: params.get("file") || "casetune-qwen3-1.7b-Q4_K_M.gguf",
+};
+const MAX_NEW = 1200, LOOP = 6; // the same limits as casetune.train.predict
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let data, wllama, controller, source;
+
+// The prompt is built exactly as casetune.prompt builds it, with Qwen3's chat template and thinking turned off.
+function prompt(s, text) {
+  const user = `source_id: ${s.source_id}\npage: ${JSON.stringify(s.page)}\nkind: ${s.kind}\n\n${text}`;
+  return `<|im_start|>system\n${data.prompts[s.task]}<|im_end|>\n<|im_start|>user\n${user}<|im_end|>\n` +
+         `<|im_start|>assistant\n<think>\n\n</think>\n\n`;
+}
+// Read exactly as casetune.metrics.parse_items reads it: a thinking block or a code fence around the list is allowed.
+function parse(text) {
+  const t = text.replace(/<think>[\s\S]*?<\/think>/g, "").trim().replace(/^```(?:json)?\s*|\s*```$/g, "");
+  try { const d = JSON.parse(t); return Array.isArray(d) && d.every(x => x && typeof x === "object" && !Array.isArray(x)) ? d : null; }
+  catch { return null; }
+}
+const ended = text => text.trim().endsWith("]") && parse(text) !== null;
+function stuck(text) {
+  const items = text.split("},{").slice(0, -1);
+  return items.length >= LOOP && new Set(items.slice(-LOOP)).size === 1;
+}
+const flat = t => t.replace(/\s+/g, " ").trim().toLowerCase();
+
+function highlight(quote) {
+  const text = $("text").value, view = $("view");
+  view.textContent = "";
+  const words = (quote || "").trim().split(/\s+/).filter(Boolean).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const m = words.length ? text.match(new RegExp(words.join("\\s+"), "i")) : null;
+  if (!m) { view.textContent = text; } else { view.append(text.slice(0, m.index), el("mark", null, m[0]), text.slice(m.index + m[0].length)); }
+  $("text").hidden = true; view.hidden = false;
+}
+function editMode() { $("text").hidden = false; $("view").hidden = true; }
+
+function show(items, note) {
+  const box = $("answers"); box.textContent = "";
+  if (note) box.append(el("p", null, note));
+  if (items && !items.length) box.append(el("p", null, "No facts returned."));
+  const page = flat($("text").value);
+  for (const i of items || []) {
+    const row = el("div", "item"); row.tabIndex = 0;
+    row.append(el("div", "field", String(i.field || "").replaceAll("_", " ")), el("span", null, String(i.value ?? "")));
+    if (typeof i.quote === "string") {
+      const found = i.quote.trim() && page.includes(flat(i.quote));
+      row.append(el("span", "chip " + (found ? "ok" : "no"), found ? "quote is on the page" : "quote not found"));
+    }
+    row.onclick = row.onfocus = () => highlight(i.quote);
+    box.append(row);
+  }
+}
+
+function pick(n) {
+  source = data.sources[n];
+  $("text").value = source.text; editMode();
+  $("raw").textContent = "";
+  $("showgold").checked ? show(source.gold, "Reference answer") : show(null, "Ready. Extract facts to run the model on this source.");
+}
+
+$("load").onclick = async () => {
+  $("load").disabled = true; $("progress").hidden = false;
+  $("status").textContent = `Downloading ${MODEL.file}…`;
+  try {
+    wllama = new Wllama(WasmFromCDN);
+    await wllama.loadModelFromHF(MODEL, {
+      n_ctx: 4096,
+      progressCallback: ({ loaded, total }) => { $("progress").value = total ? loaded / total : 0; },
+    });
+    $("progress").hidden = true;
+    $("status").textContent = `Loaded ${MODEL.file}. ${wllama.isMultithread() ? wllama.getNumThreads() + " threads" : "single thread"}.`;
+    $("run").disabled = false;
+  } catch (e) {
+    $("progress").hidden = true; $("load").disabled = false;
+    $("status").textContent = `Could not load the model: ${e.message || e}`;
+  }
+};
+
+$("run").onclick = async () => {
+  $("run").disabled = true; $("stop").disabled = false; editMode();
+  controller = new AbortController();
+  let text = "", tokens = 0, counted = 0, reason = "done";
+  const start = performance.now();
+  show(null, "Reading the source…");
+  try {
+    await wllama.createCompletion({
+      prompt: prompt(source, $("text").value),
+      max_tokens: MAX_NEW, temperature: 0, stop: ["<|im_end|>"],
+      stream: true, abortSignal: controller.signal,
+      onData: chunk => {
+        text += chunk.choices[0]?.text || ""; tokens += 1; counted = chunk.usage?.completion_tokens || counted;
+        $("raw").textContent = text;
+        if (ended(text)) { controller.abort(); }
+        else if (stuck(text)) { reason = "loop"; controller.abort(); }
+        else if (chunk.choices[0]?.finish_reason === "length") { reason = "limit"; }
+      },
+    });
+  } catch (e) {
+    if (e.name !== "AbortError" && !controller.signal.aborted) { show(null, `The model stopped with an error: ${e.message || e}`); }
+  }
+  const seconds = (performance.now() - start) / 1000;
+  const items = parse(text);
+  const n = counted || tokens, speed = `${n} tokens in ${seconds.toFixed(1)} s (${(n / seconds).toFixed(1)} per second)`;
+  $("rawbox").open = !items;
+  if (items) show(items, `${items.length} facts · ${speed}`);
+  else show(null, reason === "loop" ? `The answer started repeating one item and was cut off. ${speed}` :
+                   reason === "limit" ? `The answer reached the length limit without finishing. ${speed}` :
+                   `The answer is not a valid JSON list. ${speed}`);
+  $("run").disabled = false; $("stop").disabled = true;
+};
+$("stop").onclick = () => controller && controller.abort();
+$("showgold").onchange = () => pick(+$("source").value);
+$("text").oninput = () => { $("raw").textContent = ""; };
+
+fetch("data.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  data = d;
+  d.sources.forEach((s, n) => {
+    const o = el("option", null, `${s.task === "pi" ? "case source" : s.task} · ${s.id}${s.scan ? " · scanned" : ""}`);
+    o.value = n; $("source").append(o);
+  });
+  $("source").onchange = e => pick(+e.target.value);
+  pick(0);
+}).catch(() => { $("answers").textContent = "Could not load the sample sources."; });
+</script>
+</body>
+</html>

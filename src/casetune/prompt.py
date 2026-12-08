@@ -38,7 +38,24 @@ List each distinct value once. Extract only what the source states. {_EXTRA[task
 
 
 def user_message(unit: Unit) -> str:
-    return f"source_id: {unit.source_id}\npage: {json.dumps(unit.page)}\nkind: {unit.source_type}\n\n{unit.text}"
+    return user_text(unit.text, unit.source_id, unit.page, unit.source_type)
+
+
+def user_text(text: str, source_id: str, page: int | None, kind: str) -> str:
+    return f"source_id: {source_id}\npage: {json.dumps(page)}\nkind: {kind}\n\n{text}"
+
+
+def request(
+    task: str, text: str, source_id: str = "doc-1", page: int | None = 1, kind: str = "document"
+) -> list[dict[str, str]]:
+    """The messages for one source given as plain values, for callers without a Unit.
+
+    task is "pi", "contracts" or "receipts"; kind is "document", "note", "communication" or "custom_field".
+    """
+    return [
+        {"role": "system", "content": system(task)},
+        {"role": "user", "content": user_text(text, source_id, page, kind)},
+    ]
 
 
 def answer(unit: Unit) -> str:

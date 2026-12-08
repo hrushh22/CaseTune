@@ -20,6 +20,11 @@ from .prompt import messages
 from .schema import Unit
 
 Transport = Callable[[str, dict[str, str], bytes], dict[str, Any]]
+MAX_WAIT = 600.0  # a longer retry-after means a daily limit: stop, and resume from the cache another day
+
+
+class QuotaExhausted(RuntimeError):
+    pass
 
 
 def _http(url: str, headers: dict[str, str], body: bytes) -> dict[str, Any]:
@@ -77,7 +82,10 @@ class Client:
             except urllib.error.HTTPError as e:
                 if e.code not in (429, 500, 502, 503) or attempt == attempts - 1:
                     raise
-                time.sleep(float(e.headers.get("retry-after") or 2**attempt))
+                delay = float(e.headers.get("retry-after") or 2**attempt)
+                if delay > MAX_WAIT:
+                    raise QuotaExhausted(f"retry after {delay:.0f} s") from e
+                time.sleep(delay)
                 continue
             usage = data.get("usage") or {}
             return {

@@ -3,11 +3,18 @@ adapters come from earlier jobs' outputs.
 
     python scripts/kaggle_job.py baseline --model Qwen/Qwen3-4B --size 4b
     python scripts/kaggle_job.py sft      --model Qwen/Qwen3-4B --size 4b
+    python scripts/kaggle_job.py sft      --model Qwen/Qwen3-4B --size 4b --resume hmehta1199/casetune-sft-4b-checkpoint
     python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-4B --size 4b
     python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-1.7B --size 2b --ablate grounding
     python scripts/kaggle_job.py serve    --model Qwen/Qwen3-4B --size 4b
     python scripts/kaggle_job.py predict  --model Qwen/Qwen3-1.7B --size 2b   # again from a finished SFT adapter
     python scripts/kaggle_job.py probe    --model Qwen/Qwen3-1.7B --size 2b   # 150 steps, then 32 answers, raw
+
+`--resume` names a private Kaggle dataset holding one Trainer checkpoint folder (trainer_state.json and the rest, at its
+top level), for example one saved by the Colab notebook: training continues from that step.
+
+Kaggle stops a run at 12 hours and may then keep none of its output, so the steps share an 11.5-hour budget: a step
+that runs out is stopped, and what it wrote (and the checkpoints, if training did not finish) is kept.
 
 Needs the Kaggle CLI and KAGGLE_API_TOKEN. `--dry-run` writes the job folder without submitting it.
 """
@@ -32,11 +39,14 @@ PACKAGES = [
 SPLITS = ["dev", "test-seen", "test-large", "contracts-test", "receipts-test"]
 DATA_JOB = f"{USER}/casetune-data"
 
-TEMPLATE = """import json, os, shutil, subprocess, sys
+BUDGET_HOURS = 11.5  # Kaggle stops a run at 12 hours
+
+TEMPLATE = """import json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
-REPO, COMMIT, PACKAGES, STEPS = json.loads({payload!r})
+REPO, COMMIT, PACKAGES, STEPS, RESUME, BUDGET = json.loads({payload!r})
 CLEARCASE = "https://github.com/hrushh22/ClearCase.git"
+DEADLINE = time.time() + BUDGET
 
 
 def sh(*cmd, cwd=None):
@@ -57,6 +67,11 @@ adapters = [p.parent for p in inputs.rglob("adapter_config.json") if p.parent.na
 if adapters:
     paths["adapter"] = str(adapters[0])
 shutil.copy(next(inputs.rglob("data_checks_ocr.json")), "/kaggle/working/data_checks_ocr.json")
+if RESUME:  # a checkpoint saved elsewhere: the Trainer continues from it
+    state = next(inputs.rglob("trainer_state.json"))
+    step = json.loads(state.read_text())["global_step"]
+    shutil.copytree(state.parent, f"/kaggle/working/checkpoints/checkpoint-{{step}}")
+    print("resuming from step", step, flush=True)
 if any(module == "casetune.serve.run" for module, _ in STEPS):  # vLLM pins its own torch
     sh(sys.executable, "-m", "pip", "install", "-q", "uv")
     sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/vllm", "--python", sys.executable)
@@ -65,9 +80,18 @@ if any(module == "casetune.serve.run" for module, _ in STEPS):  # vLLM pins its 
     sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/cc", "--python", "3.12")  # its OCR needs Python < 3.13
     requirements = "/tmp/clearcase/backend/requirements.txt"
     sh(sys.executable, "-m", "uv", "pip", "install", "-q", "--python", "/tmp/cc/bin/python", "-r", requirements)
+finished = True
 for module, args in STEPS:
-    sh(sys.executable, "-m", module, *(a.format(**paths) for a in args))
-shutil.rmtree("/kaggle/working/checkpoints", ignore_errors=True)
+    cmd = [sys.executable, "-m", module, *(a.format(**paths) for a in args)]
+    print("+", " ".join(cmd), flush=True)
+    try:
+        subprocess.run(cmd, check=True, timeout=max(60, DEADLINE - time.time()))
+    except subprocess.TimeoutExpired:
+        print("STOPPED: out of time; keeping what was written so far", flush=True)
+        finished = False
+        break
+if finished:
+    shutil.rmtree("/kaggle/working/checkpoints", ignore_errors=True)
 """
 
 
@@ -110,9 +134,11 @@ def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list
     return name, [DATA_JOB, f"{USER}/casetune-sft-{size}"], steps
 
 
-def write_job(folder: Path, name: str, sources: list[str], steps: list[list[object]], commit: str) -> None:
+def write_job(
+    folder: Path, name: str, sources: list[str], steps: list[list[object]], commit: str, resume: str | None = None
+) -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps([REPO, commit, PACKAGES, steps])
+    payload = json.dumps([REPO, commit, PACKAGES, steps, bool(resume), BUDGET_HOURS * 3600])
     (folder / "job.py").write_text(TEMPLATE.format(payload=payload), encoding="utf-8")
     metadata = {
         "id": f"{USER}/{name}",
@@ -123,7 +149,7 @@ def write_job(folder: Path, name: str, sources: list[str], steps: list[list[obje
         "is_private": True,
         "enable_gpu": True,
         "enable_internet": True,
-        "dataset_sources": [],
+        "dataset_sources": [resume] if resume else [],
         "competition_sources": [],
         "kernel_sources": sources,
     }
@@ -136,13 +162,16 @@ def main() -> None:
     ap.add_argument("--model", required=True)
     ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
     ap.add_argument("--ablate", choices=["grounding"])
+    ap.add_argument("--resume", help="sft only: Kaggle dataset with a Trainer checkpoint to continue from")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if args.resume and args.job != "sft":
+        ap.error("--resume is for the sft job")
 
     commit = subprocess.run(["git", "rev-parse", "origin/main"], check=True, capture_output=True, text=True)
     name, sources, steps = plan(args.job, args.model, args.size, args.ablate)
     folder = Path("runs/jobs") / name
-    write_job(folder, name, sources, steps, commit.stdout.strip())
+    write_job(folder, name, sources, steps, commit.stdout.strip(), args.resume)
     print(f"{name}: code at {commit.stdout.strip()[:7]}, inputs {sources}")
     if not args.dry_run:
         subprocess.run(["kaggle", "kernels", "push", "-p", str(folder)], check=True)

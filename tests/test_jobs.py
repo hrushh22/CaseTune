@@ -39,3 +39,20 @@ def test_serving_job_reads_the_grpo_adapter() -> None:
     name, sources, steps = job.plan("serve", "m", "4b", None)
     assert name == "casetune-serve-4b" and sources[-1].endswith("casetune-grpo-4b")
     assert steps[0][0] == "casetune.serve.run"
+
+
+def test_sft_can_continue_from_a_checkpoint(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("sft", "m", "4b", None)
+    job.write_job(tmp_path, name, sources, steps, "abc123", resume="u/ckpt")
+    text = (tmp_path / "job.py").read_text()
+    compile(text, name, "exec")
+    assert json.loads((tmp_path / "kernel-metadata.json").read_text())["dataset_sources"] == ["u/ckpt"]
+    assert "trainer_state.json" in text and "checkpoint-{step}" in text
+
+
+def test_every_step_stops_before_kaggle_does(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("predict", "m", "2b", None)
+    job.write_job(tmp_path, name, sources, steps, "abc123")
+    text = (tmp_path / "job.py").read_text()
+    assert "timeout=" in text and job.BUDGET_HOURS < 12
+    assert json.loads((tmp_path / "kernel-metadata.json").read_text())["dataset_sources"] == []

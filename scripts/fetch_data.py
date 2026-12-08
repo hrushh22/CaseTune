@@ -4,20 +4,22 @@
     CORD v2   1,000 scanned receipts, OCR words and field labels         CC BY 4.0
     MTSamples medical transcription samples, used as clinical page text  CC0 (as published on Kaggle)
 
-Run: python scripts/fetch_data.py   (MTSamples needs the Kaggle CLI and KAGGLE_API_TOKEN)
+Run: python scripts/fetch_data.py   (no account or key needed)
 """
 
 from __future__ import annotations
 
 import hashlib
+import io
 import json
-import subprocess
 import time
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
+MTSAMPLES_URL = "https://www.kaggle.com/api/v1/datasets/download/tboyle10/medicaltranscriptions"
 CUAD_URL = "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/CUAD_v1.json"
 
 
@@ -64,14 +66,13 @@ def cord() -> Path:
 
 
 def mtsamples() -> Path:
-    folder = RAW / "mtsamples"
-    if not (folder / "mtsamples.csv").exists():
-        folder.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            ["kaggle", "datasets", "download", "-d", "tboyle10/medicaltranscriptions", "-p", str(folder), "--unzip"],
-            check=True,
-        )
-    return folder / "mtsamples.csv"
+    """Public Kaggle datasets download without an account."""
+    out = RAW / "mtsamples" / "mtsamples.csv"
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(io.BytesIO(_get(MTSAMPLES_URL))) as archive:
+            out.write_bytes(archive.read("mtsamples.csv"))
+    return out
 
 
 if __name__ == "__main__":

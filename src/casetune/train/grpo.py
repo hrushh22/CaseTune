@@ -74,7 +74,8 @@ def main(argv: list[str] | None = None) -> None:
             seed=args.seed,
         ),
     )
-    trainer.train()
+    resume = any((args.out / "checkpoints").glob("checkpoint-*"))  # continue after a disconnect
+    trainer.train(resume_from_checkpoint=resume or None)
     trainer.save_model(str(args.out / "adapter"))
     log = {"model": args.model, "ablate": args.ablate, "weights": dict(weights), "history": trainer.state.log_history}
     (args.out / "grpo_log.json").write_text(json.dumps(log, indent=1))

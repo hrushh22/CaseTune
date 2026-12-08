@@ -29,11 +29,11 @@ large hosted model, at lower cost?
 ```bash
 make setup   # needs uv
 make check   # lint, types, tests
-make data    # download the real datasets and build every split (needs a Kaggle token)
+make data    # download the real datasets and build every split (no account needed)
 ```
 
 ## Documents
 
-[Plan](PLAN.md) · [Data card](docs/data_card.md) · [Decisions](decisions.md) · [Licences and credits](THIRD_PARTY.md)
+[Train on Colab](https://colab.research.google.com/github/hrushh22/CaseTune/blob/main/colab/casetune_train.ipynb) · [Plan](PLAN.md) · [Data card](docs/data_card.md) · [Decisions](decisions.md) · [Licences and credits](THIRD_PARTY.md)
 
 MIT licence.

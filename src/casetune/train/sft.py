@@ -58,7 +58,8 @@ def main(argv: list[str] | None = None) -> None:
             seed=args.seed,
         ),
     )
-    result = trainer.train()
+    resume = any((args.out / "checkpoints").glob("checkpoint-*"))  # continue after a disconnect
+    result = trainer.train(resume_from_checkpoint=resume or None)
     trainer.save_model(str(args.out / "adapter"))
     log = {"model": args.model, "examples": len(rows), "metrics": result.metrics, "history": trainer.state.log_history}
     (args.out / "sft_log.json").write_text(json.dumps(log, indent=1))

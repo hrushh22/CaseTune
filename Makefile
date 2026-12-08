@@ -16,6 +16,7 @@ test:
 
 gate:
 	uv run python scripts/rescore.py
+	uv run python scripts/readme_results.py --check
 
 check: lint types test gate
 

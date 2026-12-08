@@ -1,0 +1,17 @@
+secrets/
+.env
+._*
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+# generated, rebuilt from seeds
+data/
+runs/
+mlruns/
+mlflow.db
+*.gguf
+*.safetensors

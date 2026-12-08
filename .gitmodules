@@ -1,0 +1,4 @@
+[submodule "vendor/ClearCase"]
+	path = vendor/ClearCase
+	url = https://github.com/hrushh22/ClearCase.git
+	shallow = true

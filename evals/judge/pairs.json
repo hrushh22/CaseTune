@@ -1,0 +1,522 @@
+[
+ {
+  "id": "0159d22f6a3c",
+  "field": "incident_description",
+  "predicted": "Ines Bouchard ran into the back of Nora's car when traffic had halted on Elm Court",
+  "reference": "Traffic had halted on Elm Court; Ines Bouchard did not, and ran into the back of Nora's car.",
+  "source": "Spoke by telephone\n| Warm regards from our team. |\n| Encounter date - July 11, 2024 |\n| Warm regards from our team. |\n| As we understand it, Traffic had halted on Elm Court; Ines Bouchard did not, and ran into the back of Nora's car. |\n| Copying charge for this chart: $26.78 |\n| Care was rendered by Mossbank Pain Management. |\n| Pre-existing: right knee surgery |\n| Pages may be missing; call if so. |",
+  "similarity": 90.1
+ },
+ {
+  "id": "05b92a04453a",
+  "field": "incident_description",
+  "predicted": "Owen Holloway did not, and ran into the back of Owen's car.",
+  "reference": "Traffic had halted on Calder Boulevard; Owen Holloway did not, and ran into the back of Owen's car.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n| The policyholder in question is Owen Holloway. |\n| Name of injured party - Owen Engstrom |\n| Loss date .... 29 Jul 2025 |\n| As we understand it, Traffic had halted on Calder Boulevard; Owen Holloway did not, and ran into the back of Owen's car. |\n| Interpreter services were not required. |\n| Insuring company - Lanternfield Mutual |\n| Phone tag with the front desk again. |\n| An earlier matter, ZZ-141328, has no bearing here. |",
+  "similarity": 74.5
+ },
+ {
+  "id": "065f6ae6063a",
+  "field": "diagnosis",
+  "predicted": "Pagos may be missing",
+  "reference": "C5-C6 disc protrusion",
+  "source": "Diagnostic imaging Findings\n1.Thebicepscomplexwas otherwise iritact\n2.Name ot injuredparty·Zara Ostrowsh\n3.NEURO:Crantal nerves ll thyoughXli are grossty intact.\n4.Gait was sleady and mood was appropriale.\n5.Pagos may be missing:call i so.\n6.Reply requesled no later than August23.2025.\n7.Nothng herein waives ary righl or detense.\n8.He isafebrie,hemodynamicaly stabte\n9.Chnical conclusion-C5-C6 discprotrusion",
+  "similarity": 39.0
+ },
+ {
+  "id": "07201eb05c62",
+  "field": "incident_description",
+  "predicted": "Sofia Kettering swung left in front of them at Quarry Road while Talia had the right of way on Mill Pond Road.",
+  "reference": "Talia had the right of way on Mill Pond Road when Sofia Kettering swung left in front of them at Quarry Road.",
+  "source": "COLLISIONINFORMATIONEXCHANGEFORM\nAccount of events-Talia had the right of way onMill PondRoadwhenSofiaKettering swung left infront of\nthem atQuarryRoad.1\n|Copying charge for this chart:$36.10|\n|Insuring company-Northgate Assurance|\nInjuriesstemfrom theeventof01/08/2025.|\n|Calendar has been updated accordingly.|\n|Printed02/03/2026|\n|Adverseparty-SofiaKetteringl",
+  "similarity": 98.6
+ },
+ {
+  "id": "0c39ee510dbf",
+  "field": "incident_description",
+  "predicted": "TraffichadhaltedonMillPondRoad;Felix Bouchard didnot,andran into thebackof Rafael's car.",
+  "reference": "Traffic had halted on Mill Pond Road; Felix Bouchard did not, and ran into the back of Rafael's car.",
+  "source": "COLLISIONINFORMATIONEXCHANGEFORM\n1.Name of injuredparty-Rafael Engstrom\n2.DOB...7/25/1991\n3.Interpreter services were not required.\n4.Responsibility for the loss lieswithFelixBouchard.\n5.Asweunderstand it,TraffichadhaltedonMillPondRoad;Felix Bouchard didnot,andran into thebackof\nRafael's car.\n6.Lossdate..11/28/2024\n7.Nothinghereinwaives anyrightor defense.\n8.Coverage iswritten throughGraystoneCasualty.\n9.Copying charge for this chart:$73.02",
+  "similarity": 57.6
+ },
+ {
+  "id": "0ddefb7a3a73",
+  "field": "incident_description",
+  "predicted": "Felix Bouchard swung left in front of them at Elm Court while Kofi had the right of way on Beacon Way.",
+  "reference": "Kofi had the right of way on Beacon Way when Felix Bouchard swung left in front of them at Elm Court.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n1. Responsibility for the loss lies with Felix Bouchard.\n2. Return visit pencilled in for 31 Mar 2025.\n3. Loss date .... 4 Jan 2025\n4. Account of events - Kofi had the right of way on Beacon Way when Felix Bouchard swung left in front of them at Elm Court.\n5. Calendar has been updated accordingly.",
+  "similarity": 98.5
+ },
+ {
+  "id": "0ec36d7f080b",
+  "field": "diagnosis",
+  "predicted": "L4-L5 dischermiation",
+  "reference": "L4-L5 disc herniation",
+  "source": "Clinical Encounter Summary\n1.The next step we propose isL4.L5 epidural steroid injection\n2.Findings are consistent with L4-L5 dischermiation.\n3.NEUROLOGIC:Motor and sensory areintact to the extremities.\n4.Pages may be missing:call i so.\n5Heart:Aegularrate and rhythmwithoutobvousgallopsormurmurs.\n6NEuROLOGiC..CranalnervesH throughXllare grossty iniact.\n7.Return visit pencled in tor March25.2026\n8.Thematterremansunderreview.\n9.Pages maybe missing:call il so\n10.L4-L5 disc herniahon,codedM51.26\n11.Peripheral puiseswerentact and capilary rehilwasbnsk\n12.Attended clnicSeptember 4.2025asplanned\n13.Chanmantained at BaytrontMedical Center\n14.ABDOMEN:Soft,nontenderwith no visceromegaly\n15.We represent Rafaei Lombardi in this matter.",
+  "similarity": 92.7
+ },
+ {
+  "id": "1daa0ccd93d4",
+  "field": "diagnosis",
+  "predicted": "right knee ligament reconstruction",
+  "reference": "right knee anterior cruciate ligament sprain",
+  "source": "Clinical EncounterSummary\n|rightkneeanteriorcruciateligament sprain,codedS83.511A|\n|EXTREMITiES:Reveal no clubbing,cyanosis,oredema.\n|Encounterdate-2023-10-17|\n|Paymentsandadjustments....$4,376.56|\n|rightknee ligament reconstruction was carried out without complication.|\n|CarewasrenderedbyWrenfieldUrgentCare.|\n|Replyrequestednolater than2023-10-09.|\n|Name of injuredparty-InesMerriweather|\n[Interpreter serviceswerenot required.|\n|DOB..1961-09-191\n|ABDOMEN:Soft,nondistended,andnontenderwithnormalbowel sounds.\nOldrecords,predating theloss,show lowbackstrainfroma liftinginjury.",
+  "similarity": 48.7
+ },
+ {
+  "id": "24195c943634",
+  "field": "prior_condition",
+  "predicted": "fractured left wrist",
+  "reference": "a fractured left wrist",
+  "source": "Clinical Encounter Summary\n| The matter remains under review. |\n| vestibular therapy was carried out without complication. |\n| Printed 2025-07-21 |\n| HEART:  Regular rate rhythm. |\n| Old records, predating the loss, show a fractured left wrist. |\n| Attended clinic 2025-08-10 as planned. |\n| NECK:  Supple without adenopathy. |\n| Care was rendered by Cedarholm Urgent Care. |\n| The next step we propose is vestibular therapy. |\n| The matter remains under review. |\n| Gait was steady and mood was appropriate. |\n| She reports the accident occurred 2025-03-15. |\n| Payments and adjustments .... $6,199.82 |",
+  "similarity": 95.2
+ },
+ {
+  "id": "2d480c0f23aa",
+  "field": "diagnosis",
+  "predicted": "Pleasant male in no acute distress",
+  "reference": "closed fracture of two left ribs",
+  "source": "Diagnostic Imaging Findings\n> Phone tag with the front desk again.\n> Rendering organization - Redfern Imaging\n> Pages may be missing; call if so.\n> Interpreter services were not required.\n> GENERAL:  In no acute distress.\n> Interpreter services were not required.\n> Interpreter services were not required.\n> Calendar has been updated accordingly.\n> DOB .... 1952-09-03\n> Pages may be missing; call if so.\n> Phone tag with the front desk again.\n> Warm regards from our team.\n> Printed 2023-12-19\n> Pages may be missing; call if so.\n> He has intact sensation to light touch in a DP, SP, and tibial nerve distribution.\n> Gait was steady and mood was appropriate.\n> Calendar has been updated accordingly.\n> Calendar has been updated accordingly.\n> Calendar has been updated accordingly.\n> Pages may be missing; call if so.\n> Interpreter services were not required.\n> Calendar has been updated accordingly.\n> Warm regards from our team.\n> Gait was steady and mood was appropriate.\n> The matter remains under review.\n> Attended clinic 2023-12-29 as planned.\n> The examination supports closed fracture of two left ribs.\n> Calendar has been updated accordingly.\n> PHYSICAL EXAMINATION:  , GENERAL:  Pleasant male in no acute distress.",
+  "similarity": 42.4
+ },
+ {
+  "id": "2f192c84eec4",
+  "field": "incident_description",
+  "predicted": "Rosa Lombardi did not stop and ran into the back of Felix's car.",
+  "reference": "Traffic had halted on Station Parkway; Rosa Lombardi did not, and ran into the back of Felix's car.",
+  "source": "Quick update for the file\n| Account of events - Traffic had halted on Station Parkway; Rosa Lombardi did not, and ran into the back of Felix's car. |\n| Pre-existing: left shoulder dislocation |\n| Interpreter services were not required. |",
+  "similarity": 78.0
+ },
+ {
+  "id": "302b31c4831a",
+  "field": "diagnosis",
+  "predicted": "L4-L5 discherniation",
+  "reference": "L4-L5 disc herniation",
+  "source": "Clinical Encounter Summary\n1.The next stepwe propose isL4-L5epidural steroid injection.\n2.Phone tag with the front desk again.\n3.DISCHARGE PHYSICALEXAMINATION:,,GENERAL:No acute distress,running around the room.\n4.No clubbing,no cyanosis,no piting edema.\n5.Placenta followed complete and intact with fundal massage and general traction on the cord.\n6.The peripheral pulses are intact.\n7.L4-L5discherniation,codedM51.26\n8.Copying charge for this chart:$12.48\n9.Therest of thevaluesare normal andunremarkable.\n10.lnterpreter services were not required.\n11.Returnvisitpencilled infor7/20/2023.\n12.Attendedclinic8/2/2023asplanned\n13.Carewasrenderedby ValemontPainManagement.",
+  "similarity": 97.6
+ },
+ {
+  "id": "337c2d4080d4",
+  "field": "incident_description",
+  "predicted": "Lucia Holloway did not, and ran into the back of Jonah's car.",
+  "reference": "Traffic had halted on Station Parkway; Lucia Holloway did not, and ran into the back of Jonah's car.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n> Adverse party - Lucia Holloway\n> Payments and adjustments .... $4,970.77\n> Copying charge for this chart: $70.01\n> An earlier matter, ZZ-342738, has no bearing here.\n> She reports the accident occurred 20 Jun 2023.\n> As we understand it, Traffic had halted on Station Parkway; Lucia Holloway did not, and ran into the back of Jonah's car.",
+  "similarity": 75.6
+ },
+ {
+  "id": "37f55a1de523",
+  "field": "incident_description",
+  "predicted": "Traffichad halted on Elm Court; Imani Villareal didnot, and ran into the back of Kenji's car.",
+  "reference": "Traffic had halted on Elm Court; Imani Villareal did not, and ran into the back of Kenji's car.",
+  "source": "Proposal to Resolve Claim\n1.Gaitwas steady andmoodwas appropriate.\n2.Our client willresolve all claims upon payment of $435,500.\n3.Gait was steady and mood was appropriate.\n4.Gait was steady and mood was appropriate.\n5.Account of events-Traffichad halted on Elm Court;Imani Villareal didnot,andran into the backof Kenji's\ncar.",
+  "similarity": 92.3
+ },
+ {
+  "id": "3abeb4571ecb",
+  "field": "diagnosis",
+  "predicted": "left shoulderrotatorcuff tear",
+  "reference": "left shoulder rotator cuff tear",
+  "source": "PatientAccountSummary\n1.Anearliermatter,ZZ-772397,hasnobearinghere.\n2.Chart maintained at Bayfront Medical Center.\n3.DOB..1959-07-17\n4.Name of injuredparty-Rafael Lombardi\n5.Charges accruedwith Bayfront Medical Center now stand at $4,056.50.\n6.left shoulderrotatorcuff tear,codedS46.012A\n7.Attended clinic2025-07-17asplanned.",
+  "similarity": 60.0
+ },
+ {
+  "id": "3bce3b2ebb83",
+  "field": "diagnosis",
+  "predicted": "L4-L5 disc herniahon",
+  "reference": "L4-L5 disc herniation",
+  "source": "Clinical Encounter Summary\n1.The next step we propose isL4.L5 epidural steroid injection\n2.Findings are consistent with L4-L5 dischermiation.\n3.NEUROLOGIC:Motor and sensory areintact to the extremities.\n4.Pages may be missing:call i so.\n5Heart:Aegularrate and rhythmwithoutobvousgallopsormurmurs.\n6NEuROLOGiC..CranalnervesH throughXllare grossty iniact.\n7.Return visit pencled in tor March25.2026\n8.Thematterremansunderreview.\n9.Pages maybe missing:call il so\n10.L4-L5 disc herniahon,codedM51.26\n11.Peripheral puiseswerentact and capilary rehilwasbnsk\n12.Attended clnicSeptember 4.2025asplanned\n13.Chanmantained at BaytrontMedical Center\n14.ABDOMEN:Soft,nontenderwith no visceromegaly\n15.We represent Rafaei Lombardi in this matter.",
+  "similarity": 92.7
+ },
+ {
+  "id": "4ad88f1e3a84",
+  "field": "diagnosis",
+  "predicted": "lungs are clear to auscultation and percussion",
+  "reference": "closed fracture of two left ribs",
+  "source": "Diagnostic Imaging Findings\n1. Collision deductible on the policy: $51.50\n2. The testes are descended and nontender.\n3. Copying charge for this chart: $23.41\n4. Calendar has been updated accordingly.\n5. PHYSICAL EXAMINATION,GENERAL:  Well-developed, well-nourished adult Caucasian male in no acute distress.\n6. Gait was steady and mood was appropriate.\n7. CHEST:  Lungs are clear to auscultation and percussion.\n8. Clinical conclusion - closed fracture of two left ribs\n9. Skin supple and intact with positive hair growth.\n10. The hard and soft palates are intact.",
+  "similarity": 41.0
+ },
+ {
+  "id": "4c5fd01f9265",
+  "field": "incident_description",
+  "predicted": "Zara proceeded onto Orchard Lane and was broadsided by Tallgrass Delivery Services.",
+  "reference": "With a green signal, Zara proceeded onto Orchard Lane and was broadsided by Tallgrass Delivery Services.",
+  "source": "Spoke by telephone\n1. Warm regards from our team.\n2. Interpreter services were not required.\n3. Calendar has been updated accordingly.\n4. The matter remains under review.\n5. Phone tag with the front desk again.\n6. Pages may be missing; call if so.\n7. Warm regards from our team.\n8. Phone tag with the front desk again.\n9. Gait was steady and mood was appropriate.\n10. Nothing herein waives any right or defense.\n11. Gait was steady and mood was appropriate.\n12. Pages may be missing; call if so.\n13. Phone tag with the front desk again.\n14. Reply requested no later than 11 Feb 2025.\n15. Phone tag with the front desk again.\n16. Interpreter services were not required.\n17. Account of events - With a green signal, Zara proceeded onto Orchard Lane and was broadsided by Tallgrass Delivery Services.\n18. Warm regards from our team.\n19. Interpreter services were not required.\n20. Gait was steady and mood was appropriate.\n21. Pages may be missing; call if so.\n22. Nothing herein waives any right or defense.",
+  "similarity": 89.1
+ },
+ {
+  "id": "52820e53e3d2",
+  "field": "diagnosis",
+  "predicted": "Head is normocephalic and atraumatic",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 40.0
+ },
+ {
+  "id": "5c0fbe97981b",
+  "field": "diagnosis",
+  "predicted": "The examination supports right wrist distal radius fracture",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 73.1
+ },
+ {
+  "id": "5fe8817f0414",
+  "field": "diagnosis",
+  "predicted": "Vital signs were wihin normai limts",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 43.5
+ },
+ {
+  "id": "60f2ecd7e468",
+  "field": "incident_description",
+  "predicted": "With a green signal, Lucia proceeded onto Quary Road and was broadsided by Priya Kettering.",
+  "reference": "With a green signal, Lucia proceeded onto Quarry Road and was broadsided by Priya Kettering.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n>Adverse party-PriryaKattenng\n>Coverage is written through Northgate Assurance.\n>Injuries stem from the evem ot March 13.2023.\n>Copying charge for this chan:S67.14\n>D08...Apnl12.1961\n>As we understand it,With a green signai, Lucia proceeded onto Quary Road and was broadsided by Priya\nKettering.",
+  "similarity": 99.4
+ },
+ {
+  "id": "62847173428e",
+  "field": "diagnosis",
+  "predicted": "intact finger to nose. no ataxia",
+  "reference": "right shoulder superior labral tear",
+  "source": "Dlagnostic Imaging Findings\nGailwas steady and moodwas appropriale.\nClhinicalconclusion·rightshouldersuperiorlabral tear\nColision deductible on the policy:$302.83\nNotting herein waivesany right or defense.\n1Encounterdate·27Jul2024\nCalendarhasbeen updaled accordingly.!\nThe anterior chest is of normal contour and is intact.\nGhan mantained al RedtemMedical Group.\nName of mjuredparty-EliasVliareal\nCerebelar;intact tinger lo nose.no ataxia.i\nAs such.the Perclose was never deployed and was removed intaci over the wire from the system.\n1Cardiac:Regularraie andrhythmwittoutmurmur.",
+  "similarity": 39.4
+ },
+ {
+  "id": "68dd3f6efb7d",
+  "field": "diagnosis",
+  "predicted": "MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 34.8
+ },
+ {
+  "id": "68e73cedbc16",
+  "field": "incident_description",
+  "predicted": "Idris proceeded onto Orchard Lane and was broadsided by Imani Pellegrino with a green signal.",
+  "reference": "With a green signal, Idris proceeded onto Orchard Lane and was broadsided by Imani Pellegrino.",
+  "source": "Spoke by telephone\n| Account of events - With a green signal, Idris proceeded onto Orchard Lane and was broadsided by Imani Pellegrino. |\n| Reply requested no later than 2026-01-23. |\n| Warm regards from our team. |\n| Income forfeited during the absence amounts to $5,803.16. |\n| Care was rendered by Silverbrook Pain Management. |\n| Pre-existing: a fractured left wrist |\n| Gait was steady and mood was appropriate. |\n| Return visit pencilled in for 2025-12-04. |\n| Phone tag with the front desk again. |",
+  "similarity": 100.0
+ },
+ {
+  "id": "6c58b9369b78",
+  "field": "diagnosis",
+  "predicted": "closed fractureof two left ribs",
+  "reference": "closed fracture of two left ribs",
+  "source": "Clinical EncounterSummary\n1.Attended clinic2/17/2025asplanned.\n2.closed fractureof two left ribs,coded S22.42XA\n3.NEUROLOGIC:,The cranial nerves two through twelve are grossly intact.\n4.Care was rendered by Wrenfield Urgent Care.\n5.Chest:Clear to auscultation and percussion,easy respirations\n6.Ocular motility exam reveals muscles are intact.\n7.Nothing herein waives any right or defense.\n8.Copying charge for this chart:$53.36\n9.Oldrecords,predating theloss,showafractured leftwrist.\n10.Awaiting authorization for intercostalnerve block.\n11.TMs are unremarkable and canals are patent.\n12.Replyrequestednolater than 10/17/2025.\n13.Collision deductible on the policy:$659.56\n14.Liver function tests arewithin normal limits.",
+  "similarity": 92.1
+ },
+ {
+  "id": "6fe65500ce09",
+  "field": "diagnosis",
+  "predicted": "Quadriceps tendon as well as the infrapatellar ligament both look intact",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 35.8
+ },
+ {
+  "id": "73040452fac5",
+  "field": "prior_condition",
+  "predicted": "neck pain",
+  "reference": "neck pain treated by a chiropractor",
+  "source": "Quick update for the file\n> Pre-existing: neck pain treated by a chiropractor\n> An earlier matter, ZZ-928546, has no bearing here.\n> Pages may be missing; call if so.\n> Awaiting authorization for right shoulder arthroscopy with labral repair.\n> Per-claimant ceiling .... $50,000.00 (aggregate $100,000)\n> Reply requested no later than 2026-08-01.",
+  "similarity": 40.9
+ },
+ {
+  "id": "73d94a93aabe",
+  "field": "diagnosis",
+  "predicted": "Crantal nerves intact",
+  "reference": "C5-C6 disc protrusion",
+  "source": "Diagnostic imaging Findings\n1.Thebicepscomplexwas otherwise iritact\n2.Name ot injuredparty·Zara Ostrowsh\n3.NEURO:Crantal nerves ll thyoughXli are grossty intact.\n4.Gait was sleady and mood was appropriale.\n5.Pagos may be missing:call i so.\n6.Reply requesled no later than August23.2025.\n7.Nothng herein waives ary righl or detense.\n8.He isafebrie,hemodynamicaly stabte\n9.Chnical conclusion-C5-C6 discprotrusion",
+  "similarity": 33.3
+ },
+ {
+  "id": "7573d1788bd9",
+  "field": "incident_description",
+  "predicted": "Traffichad halted on Harbor Drive;Daniel Merriweather did not,and ran into thebackof Daniel'scar.",
+  "reference": "Traffic had halted on Harbor Drive; Daniel Merriweather did not, and ran into the back of Daniel's car.",
+  "source": "Proposal to Resolve Claim\n>Warmregardsfrom our team.\n>Charges accruedwithMossbankNeurologyPartnersnow stand at20,052.32.\n>Warmregards from our team.\n>Nothing herein waives anyright or defense.\n>QuoteAD-44-314880 on allcorrespondence about this loss.\n>Ourclientwill resolve all claimsuponpayment of $199,500.00.\n>Account of events-Traffichad halted on Harbor Drive;Daniel Merriweather did not,and ran into thebackof\nDaniel'scar.\n>Gait was steady andmoodwas appropriate",
+  "similarity": 85.7
+ },
+ {
+  "id": "78cacccc0c93",
+  "field": "recommended_procedure",
+  "predicted": "right shoulder arthroscopywith labral repair",
+  "reference": "right shoulder arthroscopy with labral repair",
+  "source": "Clinical EncounterSummary\n|The next step wepropose isright shoulder arthroscopywith labral repair.\n|.Calendar hasbeen updated accordingly.|\n|The paranasal sinuses are nontender.|\n|19Feb2025:patientpresented andwas examined.|\nIPages may bemissing;call if so.|\n|Rendering organization-Valemont Chiropractic|\n|HEENT:Extraocular muscles are intact.|\n|She reports the accident occurred28Nov2024.|\n|Interpreter serviceswere not required.|\n|Operative event-right shoulder arthroscopywith labral repair|\n|Pages may be missing;call if so.|\n|right shoulder superiorlabral tear,codedS43.431A|\n|Printed9Mar2025|",
+  "similarity": 89.9
+ },
+ {
+  "id": "7b89384ca94c",
+  "field": "diagnosis",
+  "predicted": "concussion without loss of consciousness, coded S06.0X0A",
+  "reference": "concussion without loss of consciousness",
+  "source": "Clinical Encounter Summary\n| HEENT:  Head normocephalic. |\n| DOB .... 03/26/1981 |\n| RESPIRATORY: Clear to auscultation. |\n| Attended clinic 09/29/2025 as planned. |\n| concussion without loss of consciousness, coded S06.0X0A |\n| The nasal bone is intact. |\n| Old records, predating the loss, show low back strain from a lifting injury. |\n| Awaiting authorization for vestibular therapy. |\n| Extraocular movements were within normal limits. |\n| Subject of this file: Owen Engstrom |\n| Nothing herein waives any right or defense. |\n| Lungs:  Clear to auscultation throughout. |\n| Chart maintained at Redfern Medical Center. |",
+  "similarity": 84.2
+ },
+ {
+  "id": "829655489318",
+  "field": "diagnosis",
+  "predicted": "rotator cuff tear",
+  "reference": "left shoulder rotator cuff tear",
+  "source": "Diagnostic Imaging Findings\nHEENT:Head atraumaticand normocephaic.\nThe splenicparenchymas darkredmaroon and unremarkable.\nPHYSICALEXAMiNATION:GENERAL:Wellbuil.welinounishedwhile lemaleIn no acute distress.}\nClincal concusion.letl shoulderrotatorcufftear\nIName otinjured party·Dmin: Duane;\nReplyrequestednolaterthan2024-03.18.\nBody shop quoteds8.156.01 for thebumper.i\n:Calondar hasbeen tupdatedaccordingly.!\nHEENT.Headnormocephalc.!\nChart maintanedatYarrowbyMedical Group.i\nWamregards fron our leam.!\nPagesmay be mssing:call d so.!\nAttendedchnic202407-05asplanned.",
+  "similarity": 70.8
+ },
+ {
+  "id": "83e5f7dbd2ca",
+  "field": "diagnosis",
+  "predicted": "right shoulder superiorlabral tear",
+  "reference": "right shoulder superior labral tear",
+  "source": "Clinical EncounterSummary\n|The next step wepropose isright shoulder arthroscopywith labral repair.\n|.Calendar hasbeen updated accordingly.|\n|The paranasal sinuses are nontender.|\n|19Feb2025:patientpresented andwas examined.|\nIPages may bemissing;call if so.|\n|Rendering organization-Valemont Chiropractic|\n|HEENT:Extraocular muscles are intact.|\n|She reports the accident occurred28Nov2024.|\n|Interpreter serviceswere not required.|\n|Operative event-right shoulder arthroscopywith labral repair|\n|Pages may be missing;call if so.|\n|right shoulder superiorlabral tear,codedS43.431A|\n|Printed9Mar2025|",
+  "similarity": 81.2
+ },
+ {
+  "id": "849dfcdec2a3",
+  "field": "diagnosis",
+  "predicted": "posterior talofibular ligament remains intact",
+  "reference": "right shoulder superior labral tear",
+  "source": "Diagnostic Imaging Findings\n1. PHYSICAL EXAMINATION,GENERAL APPEARANCE: , Well developed, well nourished, in no acute distress.\n2. Body shop quoted $5,350.64 for the bumper.\n3. Heart:  Regular rate and rhythm without obvious gallops or murmurs.\n4. Encounter date - 01/21/2023\n5. The examination supports right shoulder superior labral tear.\n6. Warm regards from our team.\n7. The posterior talofibular ligament remains intact.\n8. GENERAL:  He is alert and appeared to be in no acute distress.\n9. Gait was steady and mood was appropriate.\n10. Subject of this file: Anya Lombardi\n11. Phone tag with the front desk again.\n12. Chart maintained at Westmarch Orthopedic Associates.\n13. Abdomen:  Soft, nontender, flabby, no organomegaly.",
+  "similarity": 42.5
+ },
+ {
+  "id": "85e389e813c3",
+  "field": "incident_description",
+  "predicted": "Lucia Holloway ran into the back of Jonah's car while traffic had halted on Station Parkway.",
+  "reference": "Traffic had halted on Station Parkway; Lucia Holloway did not, and ran into the back of Jonah's car.",
+  "source": "Quick update for the file\n| Warm regards from our team. |\n| Account of events - Traffic had halted on Station Parkway; Lucia Holloway did not, and ran into the back of Jonah's car. |\n| Return visit pencilled in for 16 Jul 2023. |",
+  "similarity": 90.4
+ },
+ {
+  "id": "87177964a98f",
+  "field": "incident_description",
+  "predicted": "Zara had the right of way on Beacon Waywhen Elena Nwosu swung left in front of them at HarborDrive.",
+  "reference": "Zara had the right of way on Beacon Way when Elena Nwosu swung left in front of them at Harbor Drive.",
+  "source": "COLLISIONINFORMATIONEXCHANGEFORM\n1.Nothinghereinwaivesanyright or defense.\n2.Account of events-Zara had the right of way on Beacon Waywhen Elena Nwosu swung left in front of them\natHarborDrive.\n3.Printed21Sep2025\n4.Paymentsandadjustments...$3,769.21\n5.Injuriesstemfromtheeventof7Oct2024.\n6.Collisiondeductibleon thepolicy:$607.59\n7.Subject of thisfile:Zara Duarte\n8.The policyholder in question is Elena Nwosu.\n9.Interpreter serviceswerenot required.\n10.Insuring company-Graystone Casualty",
+  "similarity": 93.9
+ },
+ {
+  "id": "8a6d53339c97",
+  "field": "diagnosis",
+  "predicted": "well-developed, well-nourished adult Caucasian male in no acute distress",
+  "reference": "closed fracture of two left ribs",
+  "source": "Diagnostic Imaging Findings\n1. Collision deductible on the policy: $51.50\n2. The testes are descended and nontender.\n3. Copying charge for this chart: $23.41\n4. Calendar has been updated accordingly.\n5. PHYSICAL EXAMINATION,GENERAL:  Well-developed, well-nourished adult Caucasian male in no acute distress.\n6. Gait was steady and mood was appropriate.\n7. CHEST:  Lungs are clear to auscultation and percussion.\n8. Clinical conclusion - closed fracture of two left ribs\n9. Skin supple and intact with positive hair growth.\n10. The hard and soft palates are intact.",
+  "similarity": 38.8
+ },
+ {
+  "id": "9573f0ec26d5",
+  "field": "incident_description",
+  "predicted": "Elena Nwosu swung left in front of Zara at Harbor Drive.",
+  "reference": "Zara had the right of way on Beacon Way when Elena Nwosu swung left in front of them at Harbor Drive.",
+  "source": "Spoke by telephone\n1. Calendar has been updated accordingly.\n2. As we understand it, Zara had the right of way on Beacon Way when Elena Nwosu swung left in front of them at Harbor Drive.",
+  "similarity": 71.0
+ },
+ {
+  "id": "9c0db61049d6",
+  "field": "diagnosis",
+  "predicted": "Interpreter services were not required",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 38.9
+ },
+ {
+  "id": "9dd6ac93b7dc",
+  "field": "diagnosis",
+  "predicted": "Left Carpal Tunnel Syndrome",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 32.8
+ },
+ {
+  "id": "9fbe1703058e",
+  "field": "incident_description",
+  "predicted": "Zara Duarte did not, and ran into the back of Theo's car.",
+  "reference": "Traffic had halted on Quarry Road; Zara Duarte did not, and ran into the back of Theo's car.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n> Responsibility for the loss lies with Zara Duarte.\n> Warm regards from our team.\n> Return visit pencilled in for 2025-04-15.\n> Subject of this file: Theo Ostrowski\n> Interpreter services were not required.\n> Account of events - Traffic had halted on Quarry Road; Zara Duarte did not, and ran into the back of Theo's car.\n> DOB .... 1951-06-20\n> She reports the accident occurred 2024-10-28.",
+  "similarity": 76.4
+ },
+ {
+  "id": "a6a626935c41",
+  "field": "incident_description",
+  "predicted": "Idris proceeded onto Orchard Lane with a green signal and was broadsided by Imani Pellegrino.",
+  "reference": "With a green signal, Idris proceeded onto Orchard Lane and was broadsided by Imani Pellegrino.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n1. As we understand it, With a green signal, Idris proceeded onto Orchard Lane and was broadsided by Imani Pellegrino.\n2. The matter remains under review.\n3. The policyholder in question is Imani Pellegrino.\n4. Loss date .... 2025-03-15\n5. Return visit pencilled in for 2026-02-20.\n6. Pages may be missing; call if so.\n7. Insuring company - Graystone Casualty\n8. An earlier matter, ZZ-390080, has no bearing here.",
+  "similarity": 100.0
+ },
+ {
+  "id": "a72ff629378a",
+  "field": "diagnosis",
+  "predicted": "skin supple and intact with positive hair growth",
+  "reference": "closed fracture of two left ribs",
+  "source": "Diagnostic Imaging Findings\n1. Collision deductible on the policy: $51.50\n2. The testes are descended and nontender.\n3. Copying charge for this chart: $23.41\n4. Calendar has been updated accordingly.\n5. PHYSICAL EXAMINATION,GENERAL:  Well-developed, well-nourished adult Caucasian male in no acute distress.\n6. Gait was steady and mood was appropriate.\n7. CHEST:  Lungs are clear to auscultation and percussion.\n8. Clinical conclusion - closed fracture of two left ribs\n9. Skin supple and intact with positive hair growth.\n10. The hard and soft palates are intact.",
+  "similarity": 35.0
+ },
+ {
+  "id": "a7817b8da5db",
+  "field": "incident_description",
+  "predicted": "Tralfchad halted on Stalon Parkway. Rosa Lombardi did not, and ran into the back of Fehx's car.",
+  "reference": "Traffic had halted on Station Parkway; Rosa Lombardi did not, and ran into the back of Felix's car.",
+  "source": "COLLISION INFORMATIONEXCHANGEFORM\nAswe understandit.Tralfchad haltedonStalon Parkway.Rosa Lombardi did not,and ran into the backol\nFehx'scar.\nPagesmay he missing.call il so\nAn oarer matter.Zz.777800.hasno bearmghere.\nnuresstem trom tho evenl of Seplember5.2023.\nIPages may be mssng.callif so\nAdverse party.Rosa Lombard",
+  "similarity": 91.5
+ },
+ {
+  "id": "aabd4f503b33",
+  "field": "diagnosis",
+  "predicted": "hard and soft palates are intact",
+  "reference": "closed fracture of two left ribs",
+  "source": "Diagnostic Imaging Findings\n1. Collision deductible on the policy: $51.50\n2. The testes are descended and nontender.\n3. Copying charge for this chart: $23.41\n4. Calendar has been updated accordingly.\n5. PHYSICAL EXAMINATION,GENERAL:  Well-developed, well-nourished adult Caucasian male in no acute distress.\n6. Gait was steady and mood was appropriate.\n7. CHEST:  Lungs are clear to auscultation and percussion.\n8. Clinical conclusion - closed fracture of two left ribs\n9. Skin supple and intact with positive hair growth.\n10. The hard and soft palates are intact.",
+  "similarity": 40.6
+ },
+ {
+  "id": "ad4b3b27d819",
+  "field": "incident_description",
+  "predicted": "Imani Villareal ran into the back of Kenji's car while traffic had halted on Elm Court.",
+  "reference": "Traffic had halted on Elm Court; Imani Villareal did not, and ran into the back of Kenji's car.",
+  "source": "COLLISIONINFORMATIONEXCHANGEFORM\n|Responsibility for theloss lieswith ImaniVillareal.|\nCorrespondencefromLanternfieldMutual follows.|\n|Paymentsandadjustments.$S5,521.30|\n|Nothing herein waives anyright or defense.|\nLossdate..06/25/2024|\n|Pagesmaybe missing;call if so.|\nAccount of events-Traffichad halted on Elm Court；Imani Villareal did not,and ran into the backof Kenji's\ncar.\n|Anearliermatter,ZZ-904724,hasnobearinghere.|",
+  "similarity": 89.9
+ },
+ {
+  "id": "b144be146989",
+  "field": "incident_description",
+  "predicted": "Traffic had halted on Quarry Road; Zara Duarte did not stop and ran into the back of Theo's car.",
+  "reference": "Traffic had halted on Quarry Road; Zara Duarte did not, and ran into the back of Theo's car.",
+  "source": "Spoke by telephone\n1. Reply requested no later than 7 Oct 2025.\n2. The matter remains under review.\n3. Interpreter services were not required.\n4. Account of events - Traffic had halted on Quarry Road; Zara Duarte did not, and ran into the back of Theo's car.\n5. Pre-existing: right knee surgery\n6. Rendering organization - Silverbrook Orthopedic Associates\n7. Return visit pencilled in for 7 May 2025.",
+  "similarity": 97.3
+ },
+ {
+  "id": "b4fb962363e2",
+  "field": "diagnosis",
+  "predicted": "DOB .... April 12, 1961",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 23.5
+ },
+ {
+  "id": "ba08bbcafdbf",
+  "field": "diagnosis",
+  "predicted": "fractured left wrist",
+  "reference": "lumbar sprain",
+  "source": "Clinical Encounter Summary\n> Body shop quoted $7,484.28 for the bumper.\n> NEUROLOGICAL: Cranial nerves II through XII grossly intact.\n> CARDIOVASCULAR:  Heart has regular rate and rhythm.\n> The heart size and pulmonary vessels appear unremarkable.\n> Awaiting authorization for lumbar medial branch block.\n> Neck:  Supple without lymphadenopathy or thyromegaly.\n> Pages may be missing; call if so.\n> Phone tag with the front desk again.\n> Warm regards from our team.\n> Warm regards from our team.\n> Printed 2024-01-19\n> lumbar sprain, coded S33.5XXA\n> Old records, predating the loss, show a fractured left wrist.\n> Rendering organization - Silverbrook Neurology Partners\n> DOB .... 1993-01-29\n> 2023-07-12: patient presented and was examined.\n> Ocular motility exam reveals muscles are intact.",
+  "similarity": 30.3
+ },
+ {
+  "id": "bf412af1064f",
+  "field": "diagnosis",
+  "predicted": "Unremarkable",
+  "reference": "right wrist distal radius fracture",
+  "source": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+  "similarity": 21.7
+ },
+ {
+  "id": "c7a4dc7854ca",
+  "field": "diagnosis",
+  "predicted": "no acute distress",
+  "reference": "closed fracture of two left ribs",
+  "source": "Diagnostic Imaging Findings\n> Phone tag with the front desk again.\n> Rendering organization - Redfern Imaging\n> Pages may be missing; call if so.\n> Interpreter services were not required.\n> GENERAL:  In no acute distress.\n> Interpreter services were not required.\n> Interpreter services were not required.\n> Calendar has been updated accordingly.\n> DOB .... 1952-09-03\n> Pages may be missing; call if so.\n> Phone tag with the front desk again.\n> Warm regards from our team.\n> Printed 2023-12-19\n> Pages may be missing; call if so.\n> He has intact sensation to light touch in a DP, SP, and tibial nerve distribution.\n> Gait was steady and mood was appropriate.\n> Calendar has been updated accordingly.\n> Calendar has been updated accordingly.\n> Calendar has been updated accordingly.\n> Pages may be missing; call if so.\n> Interpreter services were not required.\n> Calendar has been updated accordingly.\n> Warm regards from our team.\n> Gait was steady and mood was appropriate.\n> The matter remains under review.\n> Attended clinic 2023-12-29 as planned.\n> The examination supports closed fracture of two left ribs.\n> Calendar has been updated accordingly.\n> PHYSICAL EXAMINATION:  , GENERAL:  Pleasant male in no acute distress.",
+  "similarity": 40.8
+ },
+ {
+  "id": "c9ad48669875",
+  "field": "prior_condition",
+  "predicted": "fractured leftwrist",
+  "reference": "a fractured left wrist",
+  "source": "Clinical EncounterSummary\n1.Attended clinic2/17/2025asplanned.\n2.closed fractureof two left ribs,coded S22.42XA\n3.NEUROLOGIC:,The cranial nerves two through twelve are grossly intact.\n4.Care was rendered by Wrenfield Urgent Care.\n5.Chest:Clear to auscultation and percussion,easy respirations\n6.Ocular motility exam reveals muscles are intact.\n7.Nothing herein waives any right or defense.\n8.Copying charge for this chart:$53.36\n9.Oldrecords,predating theloss,showafractured leftwrist.\n10.Awaiting authorization for intercostalnerve block.\n11.TMs are unremarkable and canals are patent.\n12.Replyrequestednolater than 10/17/2025.\n13.Collision deductible on the policy:$659.56\n14.Liver function tests arewithin normal limits.",
+  "similarity": 92.7
+ },
+ {
+  "id": "ca620046383d",
+  "field": "incident_description",
+  "predicted": "Elias was broadsided by Tallgrass Delivery Services while proceeding onto Elm Court with a green signal.",
+  "reference": "With a green signal, Elias proceeded onto Elm Court and was broadsided by Tallgrass Delivery Services.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n| Gait was steady and mood was appropriate. |\n| Printed 4 Jun 2024 |\n| Reply requested no later than 27 Sep 2024. |\n| As we understand it, With a green signal, Elias proceeded onto Elm Court and was broadsided by Tallgrass Delivery Services. |\n| Correspondence from Lanternfield Mutual follows. |\n| The policyholder in question is Tallgrass Delivery Services. |\n| Collision deductible on the policy: $654.31 |\n| Loss date .... 8 Apr 2024 |",
+  "similarity": 92.6
+ },
+ {
+  "id": "cab8ae79cb47",
+  "field": "incident_description",
+  "predicted": "Rosa Cavanaugh ran into the back of Amara's car while traffic had halted on Elm Court.",
+  "reference": "Traffic had halted on Elm Court; Rosa Cavanaugh did not, and ran into the back of Amara's car.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n> Gait was steady and mood was appropriate.\n> Interpreter services were not required.\n> Calendar has been updated accordingly.\n> Account of events - Traffic had halted on Elm Court; Rosa Cavanaugh did not, and ran into the back of Amara's car.\n> An earlier matter, ZZ-432598, has no bearing here.\n> The matter remains under review.\n> Loss date .... 27 Dec 2024\n> Gait was steady and mood was appropriate.\n> Subject of this file: Amara Merriweather\n> Calendar has been updated accordingly.\n> Pages may be missing; call if so.\n> Gait was steady and mood was appropriate.\n> Interpreter services were not required.\n> Warm regards from our team.\n> Nothing herein waives any right or defense.\n> Pages may be missing; call if so.\n> Gait was steady and mood was appropriate.\n> Phone tag with the front desk again.\n> Warm regards from our team.\n> The matter remains under review.\n> Warm regards from our team.\n> The policyholder in question is Rosa Cavanaugh.\n> Pages may be missing; call if so.\n> Warm regards from our team.\n> Pages may be missing; call if so.",
+  "similarity": 89.8
+ },
+ {
+  "id": "d3e01f3299a1",
+  "field": "diagnosis",
+  "predicted": "Musculoskeletal:  Inspection and palpation of bones, joints and muscles is unremarkable.",
+  "reference": "L4-L5 disc herniation",
+  "source": "Diagnostic Imaging Findings\n> It was noted to be solid and intact.\n> Encounter date - 02/29/2024\n> Calendar has been updated accordingly.\n> Clinical conclusion - L4-L5 disc herniation\n> Fortunately, the humeral component stayed intact.\n> Payments and adjustments .... $972.97\n> Musculoskeletal:  Inspection and palpation of bones, joints and muscles is unremarkable.\n> CARDIOVASCULAR:  Regular rate and rhythm without murmur.\n> The uterus is nontender and small, and there is no evidence of any adnexal masses or tenderness.",
+  "similarity": 24.8
+ },
+ {
+  "id": "d435063a9107",
+  "field": "incident_description",
+  "predicted": "Arjun proceeded onto Orchard Lane and was broadsided by Tallgrass Delivery Services.",
+  "reference": "With a green signal, Arjun proceeded onto Orchard Lane and was broadsided by Tallgrass Delivery Services.",
+  "source": "Quick update for the file\n| Payments and adjustments .... $3,872.42 |\n| Charges accrued with Valemont Orthopedic Associates now stand at 22,355.83. |\n| As we understand it, With a green signal, Arjun proceeded onto Orchard Lane and was broadsided by Tallgrass Delivery Services. |\n| Patient is a candidate for right knee ligament reconstruction. |",
+  "similarity": 89.2
+ },
+ {
+  "id": "d64933a8b028",
+  "field": "diagnosis",
+  "predicted": "Hemodynamically stable",
+  "reference": "C5-C6 disc protrusion",
+  "source": "Diagnostic imaging Findings\n1.Thebicepscomplexwas otherwise iritact\n2.Name ot injuredparty·Zara Ostrowsh\n3.NEURO:Crantal nerves ll thyoughXli are grossty intact.\n4.Gait was sleady and mood was appropriale.\n5.Pagos may be missing:call i so.\n6.Reply requesled no later than August23.2025.\n7.Nothng herein waives ary righl or detense.\n8.He isafebrie,hemodynamicaly stabte\n9.Chnical conclusion-C5-C6 discprotrusion",
+  "similarity": 23.3
+ },
+ {
+  "id": "d8f9022bddd0",
+  "field": "performed_procedure",
+  "predicted": "lumbar medial branch biock",
+  "reference": "lumbar medial branch block",
+  "source": "Clinical Encounter Summary\n1.Encounterdate-6Oct2025\n2.HEENT:Head isnomocephalic,atraumatic\n3.Colksion deductible on thepolicy:S821.39\n4.Calendat has been updated accordingiy\n5.lnterprelerserviceswerenotrequired.\n6.NEUROLOGIC:Alert,cranialnervesntact.\n7.Neck:supple.withou1 increasedJVp.lymphadenopathyorbruits\n8.NEUROLOGiC:Motorand sensory areintactto theextremities\n9.Abdomen:Softand nontender,nondistendedwithpositive bowel sounds\n10.Replyrequestedna iater than 11 Oct2025.\n11.Calendar has been updated accordingty.\n12.Care was rendered by MossbankPhysical Therapy.\n13.The examination supportslumbar sprain,\n14.Operative event-lumbar medial branch biock",
+  "similarity": 96.2
+ },
+ {
+  "id": "dd5dbcc3b3db",
+  "field": "incident_description",
+  "predicted": "Hana proceeded onto Elm Court and was broadsided by Tomas Pellegrino.",
+  "reference": "With a green signal, Hana proceeded onto Elm Court and was broadsided by Tomas Pellegrino.",
+  "source": "Proposal to Resolve Claim\n1. Interpreter services were not required.\n2. Interpreter services were not required.\n3. Earnings missed .... $3,321.07\n4. Quote GW-74-228090 on all correspondence about this loss.\n5. Phone tag with the front desk again.\n6. Account of events - With a green signal, Hana proceeded onto Elm Court and was broadsided by Tomas Pellegrino.\n7. Our statement for services comes to $11,580.67.\n8. Gait was steady and mood was appropriate.\n9. Opening figure put to the carrier: $114,000\n10. The matter remains under review.",
+  "similarity": 87.2
+ },
+ {
+  "id": "f4bbaddab6c7",
+  "field": "diagnosis",
+  "predicted": "Gait was steady and mood was appropriate",
+  "reference": "C5-C6 disc protrusion",
+  "source": "Diagnostic imaging Findings\n1.Thebicepscomplexwas otherwise iritact\n2.Name ot injuredparty·Zara Ostrowsh\n3.NEURO:Crantal nerves ll thyoughXli are grossty intact.\n4.Gait was sleady and mood was appropriale.\n5.Pagos may be missing:call i so.\n6.Reply requesled no later than August23.2025.\n7.Nothng herein waives ary righl or detense.\n8.He isafebrie,hemodynamicaly stabte\n9.Chnical conclusion-C5-C6 discprotrusion",
+  "similarity": 26.2
+ },
+ {
+  "id": "f77362e3a62e",
+  "field": "incident_description",
+  "predicted": "Lucia proceeded onto Quary Road and was broadsided by Priya Kettering.",
+  "reference": "With a green signal, Lucia proceeded onto Quarry Road and was broadsided by Priya Kettering.",
+  "source": "COLLISION INFORMATION EXCHANGE FORM\n>Adverse party-PriryaKattenng\n>Coverage is written through Northgate Assurance.\n>Injuries stem from the evem ot March 13.2023.\n>Copying charge for this chan:S67.14\n>D08...Apnl12.1961\n>As we understand it,With a green signai, Lucia proceeded onto Quary Road and was broadsided by Priya\nKettering.",
+  "similarity": 86.8
+ },
+ {
+  "id": "f8614b34d5bd",
+  "field": "diagnosis",
+  "predicted": "nontender testes",
+  "reference": "closed fracture of two left ribs",
+  "source": "Diagnostic Imaging Findings\n1. Collision deductible on the policy: $51.50\n2. The testes are descended and nontender.\n3. Copying charge for this chart: $23.41\n4. Calendar has been updated accordingly.\n5. PHYSICAL EXAMINATION,GENERAL:  Well-developed, well-nourished adult Caucasian male in no acute distress.\n6. Gait was steady and mood was appropriate.\n7. CHEST:  Lungs are clear to auscultation and percussion.\n8. Clinical conclusion - closed fracture of two left ribs\n9. Skin supple and intact with positive hair growth.\n10. The hard and soft palates are intact.",
+  "similarity": 33.3
+ },
+ {
+  "id": "f8bfa223e9b9",
+  "field": "diagnosis",
+  "predicted": "NOS",
+  "reference": "L4-L5 disc herniation",
+  "source": "Diagnostic Imaging Findings\n> It was noted to be solid and intact.\n> Encounter date - 02/29/2024\n> Calendar has been updated accordingly.\n> Clinical conclusion - L4-L5 disc herniation\n> Fortunately, the humeral component stayed intact.\n> Payments and adjustments .... $972.97\n> Musculoskeletal:  Inspection and palpation of bones, joints and muscles is unremarkable.\n> CARDIOVASCULAR:  Regular rate and rhythm without murmur.\n> The uterus is nontender and small, and there is no evidence of any adnexal masses or tenderness.",
+  "similarity": 16.7
+ },
+ {
+  "id": "f92698d82d3f",
+  "field": "incident_description",
+  "predicted": "Owen Holloway ran into the back of Owen's car while traffic had halted on Calder Boulevard.",
+  "reference": "Traffic had halted on Calder Boulevard; Owen Holloway did not, and ran into the back of Owen's car.",
+  "source": "Quick update for the file\n| Account of events - Traffic had halted on Calder Boulevard; Owen Holloway did not, and ran into the back of Owen's car. |\n| Patient is a candidate for vestibular therapy. |",
+  "similarity": 90.3
+ }
+]

@@ -1,0 +1,239 @@
+{
+ "system": "qwen3-4b-fewshot",
+ "split": "test-seen",
+ "sources": 360,
+ "cases": 20,
+ "metrics": {
+  "grounded_f1": 0.587,
+  "field_f1": 0.5886,
+  "precision": 0.4807,
+  "recall": 0.7587,
+  "citation_precision": 0.9507,
+  "money_exact": 0.9365,
+  "json_validity": 0.6
+ },
+ "latency_p50_s": null,
+ "latency_p95_s": null,
+ "case_counts": {
+  "test-seen-0000": {
+   "units": 18,
+   "valid_json": 11,
+   "predicted": 84,
+   "gold": 54,
+   "correct": 48,
+   "grounded": 48,
+   "cited": 83,
+   "gold_money": 8,
+   "correct_money": 8
+  },
+  "test-seen-0001": {
+   "units": 18,
+   "valid_json": 10,
+   "predicted": 74,
+   "gold": 48,
+   "correct": 39,
+   "grounded": 39,
+   "cited": 71,
+   "gold_money": 13,
+   "correct_money": 13
+  },
+  "test-seen-0002": {
+   "units": 18,
+   "valid_json": 8,
+   "predicted": 88,
+   "gold": 48,
+   "correct": 41,
+   "grounded": 41,
+   "cited": 85,
+   "gold_money": 8,
+   "correct_money": 7
+  },
+  "test-seen-0003": {
+   "units": 18,
+   "valid_json": 13,
+   "predicted": 76,
+   "gold": 45,
+   "correct": 35,
+   "grounded": 35,
+   "cited": 70,
+   "gold_money": 9,
+   "correct_money": 9
+  },
+  "test-seen-0004": {
+   "units": 18,
+   "valid_json": 9,
+   "predicted": 59,
+   "gold": 47,
+   "correct": 31,
+   "grounded": 31,
+   "cited": 57,
+   "gold_money": 7,
+   "correct_money": 6
+  },
+  "test-seen-0005": {
+   "units": 18,
+   "valid_json": 10,
+   "predicted": 83,
+   "gold": 46,
+   "correct": 35,
+   "grounded": 35,
+   "cited": 81,
+   "gold_money": 10,
+   "correct_money": 10
+  },
+  "test-seen-0006": {
+   "units": 18,
+   "valid_json": 11,
+   "predicted": 71,
+   "gold": 54,
+   "correct": 40,
+   "grounded": 40,
+   "cited": 69,
+   "gold_money": 10,
+   "correct_money": 9
+  },
+  "test-seen-0007": {
+   "units": 18,
+   "valid_json": 12,
+   "predicted": 98,
+   "gold": 50,
+   "correct": 34,
+   "grounded": 34,
+   "cited": 95,
+   "gold_money": 7,
+   "correct_money": 7
+  },
+  "test-seen-0008": {
+   "units": 18,
+   "valid_json": 14,
+   "predicted": 87,
+   "gold": 55,
+   "correct": 46,
+   "grounded": 46,
+   "cited": 84,
+   "gold_money": 9,
+   "correct_money": 8
+  },
+  "test-seen-0009": {
+   "units": 18,
+   "valid_json": 10,
+   "predicted": 75,
+   "gold": 57,
+   "correct": 40,
+   "grounded": 40,
+   "cited": 74,
+   "gold_money": 11,
+   "correct_money": 11
+  },
+  "test-seen-0010": {
+   "units": 18,
+   "valid_json": 13,
+   "predicted": 70,
+   "gold": 45,
+   "correct": 33,
+   "grounded": 33,
+   "cited": 70,
+   "gold_money": 7,
+   "correct_money": 6
+  },
+  "test-seen-0011": {
+   "units": 18,
+   "valid_json": 12,
+   "predicted": 72,
+   "gold": 47,
+   "correct": 37,
+   "grounded": 37,
+   "cited": 69,
+   "gold_money": 8,
+   "correct_money": 8
+  },
+  "test-seen-0012": {
+   "units": 18,
+   "valid_json": 12,
+   "predicted": 84,
+   "gold": 59,
+   "correct": 44,
+   "grounded": 44,
+   "cited": 84,
+   "gold_money": 13,
+   "correct_money": 10
+  },
+  "test-seen-0013": {
+   "units": 18,
+   "valid_json": 9,
+   "predicted": 110,
+   "gold": 53,
+   "correct": 43,
+   "grounded": 43,
+   "cited": 85,
+   "gold_money": 7,
+   "correct_money": 7
+  },
+  "test-seen-0014": {
+   "units": 18,
+   "valid_json": 11,
+   "predicted": 70,
+   "gold": 52,
+   "correct": 39,
+   "grounded": 39,
+   "cited": 66,
+   "gold_money": 12,
+   "correct_money": 11
+  },
+  "test-seen-0015": {
+   "units": 18,
+   "valid_json": 11,
+   "predicted": 73,
+   "gold": 47,
+   "correct": 35,
+   "grounded": 35,
+   "cited": 69,
+   "gold_money": 10,
+   "correct_money": 10
+  },
+  "test-seen-0016": {
+   "units": 18,
+   "valid_json": 11,
+   "predicted": 79,
+   "gold": 44,
+   "correct": 32,
+   "grounded": 32,
+   "cited": 68,
+   "gold_money": 11,
+   "correct_money": 9
+  },
+  "test-seen-0017": {
+   "units": 18,
+   "valid_json": 10,
+   "predicted": 68,
+   "gold": 51,
+   "correct": 32,
+   "grounded": 32,
+   "cited": 66,
+   "gold_money": 9,
+   "correct_money": 8
+  },
+  "test-seen-0018": {
+   "units": 18,
+   "valid_json": 9,
+   "predicted": 83,
+   "gold": 50,
+   "correct": 43,
+   "grounded": 42,
+   "cited": 83,
+   "gold_money": 10,
+   "correct_money": 10
+  },
+  "test-seen-0019": {
+   "units": 18,
+   "valid_json": 10,
+   "predicted": 79,
+   "gold": 51,
+   "correct": 34,
+   "grounded": 33,
+   "cited": 76,
+   "gold_money": 10,
+   "correct_money": 10
+  }
+ }
+}

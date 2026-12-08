@@ -1,0 +1,52 @@
+{
+ "system": "qwen3-4b-fewshot",
+ "split": "test-large@3",
+ "sources": 54,
+ "cases": 3,
+ "metrics": {
+  "grounded_f1": 0.5375,
+  "field_f1": 0.5375,
+  "precision": 0.4674,
+  "recall": 0.6324,
+  "citation_precision": 0.9891,
+  "money_exact": 0.7333,
+  "json_validity": 0.6481
+ },
+ "latency_p50_s": null,
+ "latency_p95_s": null,
+ "case_counts": {
+  "test-large-0000": {
+   "units": 18,
+   "valid_json": 11,
+   "predicted": 56,
+   "gold": 44,
+   "correct": 25,
+   "grounded": 25,
+   "cited": 56,
+   "gold_money": 8,
+   "correct_money": 6
+  },
+  "test-large-0001": {
+   "units": 18,
+   "valid_json": 9,
+   "predicted": 59,
+   "gold": 41,
+   "correct": 29,
+   "grounded": 29,
+   "cited": 58,
+   "gold_money": 11,
+   "correct_money": 8
+  },
+  "test-large-0002": {
+   "units": 18,
+   "valid_json": 15,
+   "predicted": 69,
+   "gold": 51,
+   "correct": 32,
+   "grounded": 32,
+   "cited": 68,
+   "gold_money": 11,
+   "correct_money": 8
+  }
+ }
+}

@@ -75,7 +75,9 @@ def table(results: list[dict[str, Any]], compare_to: str | None = None) -> str:
         header.append(f"grounded F1 vs {compare_to} (95% CI)")
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     for r in rows:
-        cells = [r["system"], *(f"{r['metrics'][c]:.3f}" for c in COLUMNS)]
+        money = any(c.get("gold_money") for c in r["case_counts"].values())  # contracts and receipts have none
+        cells = [r["system"]]
+        cells += ["n/a" if c == "money_exact" and not money else f"{r['metrics'][c]:.3f}" for c in COLUMNS]
         if base:
             if r is base:
                 cells.append("-")

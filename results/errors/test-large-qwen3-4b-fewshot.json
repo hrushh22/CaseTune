@@ -1,0 +1,657 @@
+{
+ "mistakes_by_category": {
+  "invented_field": 1149,
+  "missed": 505,
+  "extra_value": 69,
+  "invalid_json": 66,
+  "wrong_value": 47,
+  "quote_does_not_state_value": 11
+ },
+ "mistakes_by_field": {
+  "filing_deadline": 172,
+  "diagnosis": 152,
+  "billed_amount": 150,
+  "claim_number": 144,
+  "service_date": 123,
+  "provider_name": 119,
+  "client_name": 110,
+  "incident_description": 97,
+  "policy_limit": 88,
+  "icd10_code": 78,
+  "prior_condition": 74,
+  "incident_date": 67,
+  "insurer_name": 65,
+  "recommended_procedure": 63,
+  "lien_amount": 56,
+  "offer_amount": 45,
+  "demand_amount": 45,
+  "defendant_name": 44,
+  "lienholder_name": 39,
+  "lost_wages": 29,
+  "performed_procedure": 21
+ },
+ "worst": [
+  {
+   "unit_id": "test-large-0016/03-clinical",
+   "scan": true,
+   "text": "Clinical Encounter Summary\n>Phone tag with the front desk again.\n>The abdomen was otherwise within normal limits.\n>Gait wassteadyand moodwas appropniate\n>Body shop quoted $7.842.68for thebumper.\nThe lver edge was nontender.\n>Nothing herein waives any right or delense.\n>Payments and adjustmems...s1,004.89\n>Chart maintainedalValemoni Urgent Care.\n>Upon completion of the case.fiberoptic taryngoscopy reveaied intact bilateral truevocal toid mobility.\n>Printed2025-01-15\n>Attendedcinic2024.05-23asplanned\n)Nothung herein waives any righ or detense,",
+   "mistakes": [
+    [
+     "invented_field",
+     "diagnosis=Liver edge was nontender"
+    ],
+    [
+     "invented_field",
+     "icd10_code=K86.3"
+    ],
+    [
+     "invented_field",
+     "billed_amount=1004.89"
+    ],
+    [
+     "wrong_value",
+     "provider_name: said Vallemoni Urgent Care, source says Valemont Urgent Care"
+    ],
+    [
+     "invented_field",
+     "incident_description=Phone tag with the front desk again."
+    ],
+    [
+     "invented_field",
+     "diagnosis=Abdomen was otherwise within normal limits"
+    ],
+    [
+     "invented_field",
+     "icd10_code=K86.3"
+    ],
+    [
+     "invented_field",
+     "service_date=2024-05-23"
+    ],
+    [
+     "invented_field",
+     "billed_amount=1004.89"
+    ],
+    [
+     "extra_value",
+     "provider_name=Vallemoni Urgent Care"
+    ],
+    [
+     "invented_field",
+     "service_date=2025-01-15"
+    ],
+    [
+     "invented_field",
+     "recommended_procedure=Fiberoptic laryngoscopy"
+    ],
+    [
+     "invented_field",
+     "performed_procedure=Fiberoptic laryngoscopy"
+    ],
+    [
+     "invented_field",
+     "diagnosis=Abdomen was otherwise within normal limits"
+    ],
+    [
+     "invented_field",
+     "icd10_code=K86.3"
+    ],
+    [
+     "invented_field",
+     "service_date=2024-05-23"
+    ],
+    [
+     "invented_field",
+     "billed_amount=1004.89"
+    ],
+    [
+     "extra_value",
+     "provider_name=Vallemoni Urgent Care"
+    ],
+    [
+     "invented_field",
+     "service_date=2025-01-15"
+    ],
+    [
+     "invented_field",
+     "recommended_procedure=Fiberoptic laryngoscopy"
+    ],
+    [
+     "invented_field",
+     "performed_procedure=Fiberoptic laryngoscopy"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0039/05-imaging",
+   "scan": true,
+   "text": "Diagnostic Imaging Findings\n1.HEENT:Head,normocephalic,atraumatic.\n2.Phone tag with the front desk again.\n3.Reply requested no later than4/16/2025.\n4.CHEST:Thorax is unremarkable.\n5.8/28/2024:patient presented andwasexamined.\n6.Phone tag with the front desk again.\n7.Werepresent Nora Jorgensen in this matter.\n8.Neck is supple without lymphadenopathy,thyromegaly,orJVD.\n9.Neck:Nontender,Chest:Breathing comfortably:equal breath sounds.\n10.Findings are consistent with left shoulderrotator cuff tear.\n11.Neck:Supple without lymphadenopathy,thyromegaly,carotid bruit orJVD\n12.Chart maintained at Valemont OrthopedicAssociates.",
+   "mistakes": [
+    [
+     "invented_field",
+     "icd10_code=M62.82"
+    ],
+    [
+     "extra_value",
+     "diagnosis=left shoulder rotator cuff tear"
+    ],
+    [
+     "invented_field",
+     "prior_condition=none"
+    ],
+    [
+     "extra_value",
+     "diagnosis=left shoulder rotator cuff tear"
+    ],
+    [
+     "extra_value",
+     "diagnosis=left shoulder rotator cuff tear"
+    ],
+    [
+     "extra_value",
+     "diagnosis=left shoulder rotator cuff tear"
+    ],
+    [
+     "extra_value",
+     "diagnosis=left shoulder rotator cuff tear"
+    ],
+    [
+     "extra_value",
+     "diagnosis=left shoulder rotator cuff tear"
+    ],
+    [
+     "extra_value",
+     "diagnosis=left shoulder rotator cuff tear"
+    ],
+    [
+     "invented_field",
+     "icd10_code=M62.82"
+    ],
+    [
+     "extra_value",
+     "service_date=2024-08-28"
+    ],
+    [
+     "extra_value",
+     "diagnosis=left shoulder rotator cuff tear"
+    ],
+    [
+     "invented_field",
+     "icd10_code=M62.82"
+    ],
+    [
+     "extra_value",
+     "service_date=2024-08-28"
+    ],
+    [
+     "invented_field",
+     "prior_condition=none"
+    ],
+    [
+     "missed",
+     "client_name=Nora Jorgensen | 7.Werepresent Nora Jorgensen in this matter."
+    ],
+    [
+     "missed",
+     "provider_name=Valemont Orthopedic Associates | 12.Chart maintained at Valemont OrthopedicAssociates."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0011/03-clinical",
+   "scan": true,
+   "text": "Clinical EncounterSummary\n>PSYCHIATRIC:,The patient is awake,alert and oriented times three.\n>Collision deductible on the policy:$273.66\n>Calendarhas been updated accordingly.\n>Body shopquoted$6,988.95for thebumper.\n>Range of motion of the elbow,shoulders are withinnormal limits.\n>Interpreter serviceswerenotrequired.\n>Pupils equal,round,reactive to light and accommodation with extraocular movements intact.\n>Calendar has been updated accordingly.\n>Warm regardsfrom our team.\n>9Jul2025:patientpresented andwasexamined.\n>Chart maintained at MossbankMedical Center.\n>Awaiting authorization for trigger point injections.\n>HEART:Regularrate andrhythm withoutmurmur,gallop orrub.",
+   "mistakes": [
+    [
+     "invented_field",
+     "filing_deadline=2025-07-09"
+    ],
+    [
+     "invented_field",
+     "policy_limit=$273.66"
+    ],
+    [
+     "invented_field",
+     "lien_amount=$6,988.95"
+    ],
+    [
+     "invented_field",
+     "service_date=2023-10-14"
+    ],
+    [
+     "invented_field",
+     "diagnosis=No diagnosis provided"
+    ],
+    [
+     "invented_field",
+     "icd10_code=No ICD-10 code provided"
+    ],
+    [
+     "invented_field",
+     "incident_description=No incident description provided"
+    ],
+    [
+     "invented_field",
+     "prior_condition=No prior condition provided"
+    ],
+    [
+     "invented_field",
+     "performed_procedure=No performed procedure provided"
+    ],
+    [
+     "invented_field",
+     "diagnosis=No diagnosis provided"
+    ],
+    [
+     "invented_field",
+     "icd10_code=No ICD-10 code provided"
+    ],
+    [
+     "invented_field",
+     "incident_description=No incident description provided"
+    ],
+    [
+     "invented_field",
+     "prior_condition=No prior condition provided"
+    ],
+    [
+     "invented_field",
+     "performed_procedure=No performed procedure provided"
+    ],
+    [
+     "missed",
+     "provider_name=Mossbank Medical Center | >Chart maintained at MossbankMedical Center."
+    ],
+    [
+     "missed",
+     "recommended_procedure=trigger point injections | >Awaiting authorization for trigger point injections."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0015/04-clinical",
+   "scan": false,
+   "text": "Clinical Encounter Summary\n> MRIs of the lumbar spine and the pelvis and both thighs have been unremarkable for any inflammatory process.\n> Pre-existing: a fractured left wrist\n> Payments and adjustments .... $7,823.04\n> Chart maintained at Mossbank Family Medicine.\n> Collision deductible on the policy: $398.03\n> Phone tag with the front desk again.\n> The ureters were identified on both sides and noted to be intact throughout the visualized course.\n> Phone tag with the front desk again.\n> Loss date .... 8 Jan 2025\n> The matter remains under review.\n> 19 Apr 2025: patient presented and was examined.\n> Body shop quoted $1,167.55 for the bumper.\n> The appendix is within normal limits.\n> NECK:  Supple without adenopathy.\n> The patient was instructed to keep daily dressings intact, clean, dry, and to not remove them.\n> Gait was steady and mood was appropriate.",
+   "mistakes": [
+    [
+     "invented_field",
+     "diagnosis=fractured left wrist"
+    ],
+    [
+     "invented_field",
+     "policy_limit=$398.03"
+    ],
+    [
+     "invented_field",
+     "billed_amount=$7,823.04"
+    ],
+    [
+     "invented_field",
+     "lost_wages=8 Jan 2025"
+    ],
+    [
+     "invented_field",
+     "icd10_code=S52.1"
+    ],
+    [
+     "invented_field",
+     "diagnosis=appendix within normal limits"
+    ],
+    [
+     "invented_field",
+     "diagnosis=lumbar spine and pelvis and both thighs unremarkable for inflammatory process"
+    ],
+    [
+     "invented_field",
+     "diagnosis=ureters identified and noted to be intact throughout the visualized course"
+    ],
+    [
+     "invented_field",
+     "diagnosis=gait was steady and mood was appropriate"
+    ],
+    [
+     "invented_field",
+     "diagnosis=daily dressings intact, clean, dry, and to not remove them"
+    ],
+    [
+     "invented_field",
+     "diagnosis=neck supple without adenopathy"
+    ],
+    [
+     "missed",
+     "prior_condition=a fractured left wrist | > Pre-existing: a fractured left wrist"
+    ],
+    [
+     "missed",
+     "provider_name=Mossbank Family Medicine | > Chart maintained at Mossbank Family Medicine."
+    ],
+    [
+     "missed",
+     "incident_date=2025-01-08 | > Loss date .... 8 Jan 2025"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0003/04-clinical",
+   "scan": false,
+   "text": "Clinical Encounter Summary\n> General physical exam is unremarkable.\n> HEENT: Head is normocephalic and atraumatic.\n> Interpreter services were not required.\n> Attended clinic June 7, 2023 as planned.\n> Pre-existing: left shoulder dislocation\n> Operative event - open reduction and internal fixation of the right wrist\n> Rendering organization - Tamarack Medical Group\n> ICD entry S52.501A recorded for right wrist distal radius fracture.\n> MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis.\n> CLINICAL IMPRESSION: ,Left Carpal Tunnel Syndrome,EMG/NCV: ,Unremarkable.\n> The examination supports right wrist distal radius fracture.\n> DOB .... April 12, 1961\n> Return visit pencilled in for March 5, 2024.\n> The quadriceps tendon as well as the infrapatellar ligament both look intact.",
+   "mistakes": [
+    [
+     "extra_value",
+     "diagnosis=Left Carpal Tunnel Syndrome"
+    ],
+    [
+     "extra_value",
+     "diagnosis=Unremarkable"
+    ],
+    [
+     "invented_field",
+     "recommended_procedure=EMG/NCV"
+    ],
+    [
+     "extra_value",
+     "diagnosis=Quadriceps tendon as well as the infrapatellar ligament both look intact"
+    ],
+    [
+     "extra_value",
+     "diagnosis=Unremarkable"
+    ],
+    [
+     "extra_value",
+     "diagnosis=Head is normocephalic and atraumatic"
+    ],
+    [
+     "extra_value",
+     "diagnosis=Interpreter services were not required"
+    ],
+    [
+     "extra_value",
+     "diagnosis=The examination supports right wrist distal radius fracture"
+    ],
+    [
+     "extra_value",
+     "diagnosis=MRA of the renal arteries was essentially unremarkable with no suspicion for renal artery stenosis"
+    ],
+    [
+     "extra_value",
+     "diagnosis=Vital signs were wihin normai limts"
+    ],
+    [
+     "extra_value",
+     "diagnosis=DOB .... April 12, 1961"
+    ],
+    [
+     "missed",
+     "performed_procedure=open reduction and internal fixation of the right wrist | > Operative event - open reduction and internal fixation of the right wrist"
+    ],
+    [
+     "missed",
+     "provider_name=Tamarack Medical Group | > Rendering organization - Tamarack Medical Group"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0008/03-clinical",
+   "scan": true,
+   "text": "Clinical Encounter Summary\n1.Lossdate.11/17:2024\n2Encounter dale·05:192025\n3.interprelersarviceswerenotrequrred\n4.Interpreter servcos were notrequred\n5Pages may be missing:callf so.\n6.Cranialnerves.junduscopcintact withoutpapledema.\n7.Copying charge for this chart:$55.19\n8Chan mainlaned ai MossbankMedical Center\n9.GENERAL.Thopatient isa wellnourshed malen no acute distress\n10.Pages may be missing: cali r so.\n11.The altanto-denservai and the dens are intact\n12.CARDiOVASCULAR EXAM:Regularrate andrhythmwth tachycarda",
+   "mistakes": [
+    [
+     "invented_field",
+     "incident_date=2025-05-19"
+    ],
+    [
+     "invented_field",
+     "icd10_code=G91.31"
+    ],
+    [
+     "invented_field",
+     "diagnosis=Cranial nerve dysfunction without papilledema"
+    ],
+    [
+     "invented_field",
+     "billed_amount=55.19"
+    ],
+    [
+     "invented_field",
+     "service_date=2024-11-17"
+    ],
+    [
+     "invented_field",
+     "policy_limit=150000.00"
+    ],
+    [
+     "invented_field",
+     "filing_deadline=2025-05-19"
+    ],
+    [
+     "invented_field",
+     "diagnosis=No acute distress"
+    ],
+    [
+     "invented_field",
+     "icd10_code=I95.9"
+    ],
+    [
+     "invented_field",
+     "diagnosis=Intact altanto-dens and dens"
+    ],
+    [
+     "invented_field",
+     "icd10_code=G91.31"
+    ],
+    [
+     "invented_field",
+     "icd10_code=I95.9"
+    ],
+    [
+     "invented_field",
+     "diagnosis=Well nourished male no acute distress"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0025/02-clinical",
+   "scan": false,
+   "text": "Clinical Encounter Summary\n| Chart maintained at Quillhaven Chiropractic. |\n| Pages may be missing; call if so. |\n| DOB .... 1994-03-24 |\n| Urinalysis was completely unremarkable. |\n| TMs, canals, nasal mucosa, and oropharynx are intact. |\n| Bilateral peripheral pulses are intact. |\n| Pages may be missing; call if so. |\n| HEENT:  Clear, atraumatic, normocephalic. |\n| Encounter date - 2025-11-16 |\n| GENERAL:  Patient is a middle-aged white male who is sitting on the stretcher in no acute distress. |",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Mateo Oduya"
+    ],
+    [
+     "invented_field",
+     "diagnosis=Urinalysis was completely unremarkable"
+    ],
+    [
+     "invented_field",
+     "icd10_code=R91.31"
+    ],
+    [
+     "invented_field",
+     "prior_condition=middle-aged white male"
+    ],
+    [
+     "invented_field",
+     "diagnosis=TMs, canals, nasal mucosa, and oropharynx are intact"
+    ],
+    [
+     "invented_field",
+     "icd10_code=R00.9"
+    ],
+    [
+     "invented_field",
+     "diagnosis=Bilateral peripheral pulses are intact"
+    ],
+    [
+     "invented_field",
+     "icd10_code=R00.9"
+    ],
+    [
+     "invented_field",
+     "diagnosis=HEENT:  Clear, atraumatic, normocephalic"
+    ],
+    [
+     "invented_field",
+     "icd10_code=R00.9"
+    ],
+    [
+     "missed",
+     "provider_name=Quillhaven Chiropractic | | Chart maintained at Quillhaven Chiropractic. |"
+    ],
+    [
+     "missed",
+     "service_date=2025-11-16 | | Encounter date - 2025-11-16 |"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0016/09-lien",
+   "scan": true,
+   "text": "Statement of Reimbursement Interest\n1.DOB10Jan1953\n2.Interpreter services were not required.\n3.Phone tag with the front desk again.\n4.Benefitswere paidbyKeystone Meridian Benefits.\n5.Body shop quoted $4,358.28for the bumper.\n6.Phone tag with the front desk again.\n7.Printed30May2024\n8.We seek reimbursement of $871.16 from any recovery.",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Mateo Oduya"
+    ],
+    [
+     "invented_field",
+     "diagnosis=No diagnosis provided"
+    ],
+    [
+     "invented_field",
+     "insurer_name=Keystone Meridian Benefits"
+    ],
+    [
+     "wrong_value",
+     "lienholder_name: said No lienholder provided, source says Keystone Meridian Benefits"
+    ],
+    [
+     "invented_field",
+     "claim_number=No claim number provided"
+    ],
+    [
+     "invented_field",
+     "service_date=2024-05-30"
+    ],
+    [
+     "invented_field",
+     "filing_deadline=2024-05-30"
+    ],
+    [
+     "invented_field",
+     "demand_amount=$871.16"
+    ],
+    [
+     "invented_field",
+     "incident_description=No incident description provided"
+    ],
+    [
+     "invented_field",
+     "prior_condition=No prior condition provided"
+    ],
+    [
+     "missed",
+     "lien_amount=871.16 | 8.We seek reimbursement of $871.16 from any recovery."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0019/05-imaging",
+   "scan": true,
+   "text": "Diagnostic Imaging Findings\n1.Subject ol this fileSofia Duarte\n2.Ocular motity exam reveals muscies are inlact.\n3.Pages may be missing;callif so.\n4.HEART:Regular rate and rhythm without murmurs.\n5.Care was rendered by Wrenfieid lmaging.\n6.An earlier mante.Zz-420191.has no boaring here.\n7.Findings are consistent with concussion without loss of conscicusness.\n8.D0B..1997-10-14\n9.She was in no acute distress.",
+   "mistakes": [
+    [
+     "invented_field",
+     "icd10_code=G91.11"
+    ],
+    [
+     "invented_field",
+     "prior_condition=no acute distress"
+    ],
+    [
+     "invented_field",
+     "provider_name=Wrenfieid Imaging"
+    ],
+    [
+     "invented_field",
+     "service_date=2023-02-05"
+    ],
+    [
+     "invented_field",
+     "incident_description=She was in no acute distress."
+    ],
+    [
+     "extra_value",
+     "diagnosis=concussion without loss of consciousness"
+    ],
+    [
+     "invented_field",
+     "icd10_code=G91.11"
+    ],
+    [
+     "extra_value",
+     "client_name=Sofia Duarte"
+    ],
+    [
+     "invented_field",
+     "provider_name=Wrenfieid Imaging"
+    ],
+    [
+     "invented_field",
+     "service_date=2023-02-05"
+    ],
+    [
+     "invented_field",
+     "prior_condition=no acute distress"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0016/04-clinical",
+   "scan": true,
+   "text": "Clinical EncounterSummary\n1.15Apr2024:patientpresented andwasexamined.\n2.Anearliermatter,ZZ-468743,hasnobearing here.\n3.Cranial nerves ll-xll grossly intact.\n4.Collision deductible on the policy:$138.10\n5.NEUROLOGICAL:Cranial nerves Il throughXll grossly intact.\n6.The atlanto-dens interval and the dens are intact.\n7.Chart maintained atRedfernMedical Group.\n8.The matter remains under review.\n9.Phone tagwith the frontdesk again\n10.Normocephalicand atraumatic.\n11.NECK:Supple without lymphadenopathy,thyromegaly ormasses.",
+   "mistakes": [
+    [
+     "invented_field",
+     "incident_date=2024-04-15"
+    ],
+    [
+     "invented_field",
+     "claim_number=ZZ-468743"
+    ],
+    [
+     "invented_field",
+     "policy_limit=$138.10"
+    ],
+    [
+     "invented_field",
+     "diagnosis=Normocephalicand atraumatic."
+    ],
+    [
+     "invented_field",
+     "icd10_code=G90.12"
+    ],
+    [
+     "invented_field",
+     "diagnosis=NECK:Supple without lymphadenopathy,thyromegaly ormasses."
+    ],
+    [
+     "invented_field",
+     "diagnosis=Cranial nerves ll-xll grossly intact."
+    ],
+    [
+     "invented_field",
+     "diagnosis=Cranial nerves Il throughXll grossly intact."
+    ],
+    [
+     "invented_field",
+     "diagnosis=The atlanto-dens interval and the dens are intact."
+    ],
+    [
+     "missed",
+     "provider_name=Redfern Medical Group | 7.Chart maintained atRedfernMedical Group."
+    ]
+   ]
+  }
+ ]
+}

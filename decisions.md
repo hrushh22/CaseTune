@@ -47,3 +47,9 @@ Each entry: options, choice, why, and what would change it.
   classes in TRL, and need no vision stack in vLLM or llama.cpp.
 - **Would change if:** the 4B model plateaus well below the hosted baseline and a Qwen3.5 model of the same size, tried
   on `dev`, does clearly better.
+
+## Note: the base model's malformed JSON (2026-12-08)
+
+Qwen3-4B with three examples often writes `"quote">...` where `"quote":"...` belongs. The scorer stays strict, as
+fixed before training. Repairing that one slip would raise the base model's grounded F1 on `test-large` from 0.547
+to 0.562, so it does not explain its distance from other systems.

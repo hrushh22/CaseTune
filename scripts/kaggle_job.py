@@ -1,0 +1,127 @@
+"""Writes and submits one Kaggle GPU job. No secrets go to Kaggle: code comes from the public repository, data and
+adapters come from earlier jobs' outputs.
+
+    python scripts/kaggle_job.py baseline --model Qwen/Qwen3-4B --size 4b
+    python scripts/kaggle_job.py sft      --model Qwen/Qwen3-4B --size 4b
+    python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-4B --size 4b
+    python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-1.7B --size 2b --ablate grounding
+
+Needs the Kaggle CLI and KAGGLE_API_TOKEN. `--dry-run` writes the job folder without submitting it.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+USER = "hmehta1199"
+REPO = "https://github.com/hrushh22/CaseTune.git"
+PACKAGES = [
+    "trl==1.19.0",
+    "transformers==5.27.0",
+    "peft==0.22.0",
+    "bitsandbytes==0.50.2",
+    "accelerate",
+    "rapidfuzz==3.*",
+]
+SPLITS = ["dev", "test-seen", "test-large", "contracts-test", "receipts-test"]
+DATA_JOB = f"{USER}/casetune-data"
+
+TEMPLATE = """import json, os, shutil, subprocess, sys
+from pathlib import Path
+
+REPO, COMMIT, PACKAGES, STEPS = json.loads({payload!r})
+
+
+def sh(*cmd, cwd=None):
+    print("+", " ".join(cmd), flush=True)
+    subprocess.run(cmd, check=True, cwd=cwd)
+
+
+sh("git", "clone", "-q", REPO, "/tmp/casetune")
+sh("git", "checkout", "-q", COMMIT, cwd="/tmp/casetune")
+sh(sys.executable, "-m", "pip", "install", "-q", *PACKAGES)
+os.environ["PYTHONPATH"] = "/tmp/casetune/src"
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+inputs = Path("/kaggle/input")
+paths = {{"units": str(next(inputs.rglob("train.jsonl")).parent), "out": "/kaggle/working"}}
+adapters = [p.parent for p in inputs.rglob("adapter_config.json") if p.parent.name == "adapter"]
+if adapters:
+    paths["adapter"] = str(adapters[0])
+shutil.copy(next(inputs.rglob("data_checks_ocr.json")), "/kaggle/working/data_checks_ocr.json")
+for module, args in STEPS:
+    sh(sys.executable, "-m", module, *(a.format(**paths) for a in args))
+shutil.rmtree("/kaggle/working/checkpoints", ignore_errors=True)
+"""
+
+
+def predict_step(model: str, adapter: str | None, folder: str, shots: bool = False) -> list[object]:
+    args = ["--units", "{units}", "--model", model, "--out", "{out}/" + folder]
+    for split in SPLITS:
+        args += ["--split", split]
+    if adapter:
+        args += ["--adapter", adapter]
+    if shots:
+        args.append("--shots")
+    return ["casetune.train.predict", args]
+
+
+def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list[str], list[list[object]]]:
+    """(kernel name, jobs whose outputs it reads, steps to run)."""
+    if job == "baseline":
+        return f"casetune-base-{size}", [DATA_JOB], [predict_step(model, None, "predictions", shots=True)]
+    if job == "sft":
+        train = ["casetune.train.sft", ["--units", "{units}", "--model", model, "--out", "{out}"]]
+        return f"casetune-sft-{size}", [DATA_JOB], [train, predict_step(model, "{out}/adapter", "predictions")]
+    name = f"casetune-grpo-{size}" + ("-noground" if ablate else "")
+    args = ["--units", "{units}", "--model", model, "--adapter", "{adapter}", "--out", "{out}"]
+    if ablate:
+        args += ["--ablate", ablate]
+    steps = [["casetune.train.grpo", args], predict_step(model, "{out}/adapter", "predictions")]
+    return name, [DATA_JOB, f"{USER}/casetune-sft-{size}"], steps
+
+
+def write_job(folder: Path, name: str, sources: list[str], steps: list[list[object]], commit: str) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps([REPO, commit, PACKAGES, steps])
+    (folder / "job.py").write_text(TEMPLATE.format(payload=payload), encoding="utf-8")
+    metadata = {
+        "id": f"{USER}/{name}",
+        "title": name,
+        "code_file": "job.py",
+        "language": "python",
+        "kernel_type": "script",
+        "is_private": True,
+        "enable_gpu": True,
+        "enable_internet": True,
+        "dataset_sources": [],
+        "competition_sources": [],
+        "kernel_sources": sources,
+    }
+    (folder / "kernel-metadata.json").write_text(json.dumps(metadata, indent=1), encoding="utf-8")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("job", choices=["baseline", "sft", "grpo"])
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
+    ap.add_argument("--ablate", choices=["grounding"])
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    commit = subprocess.run(["git", "rev-parse", "origin/main"], check=True, capture_output=True, text=True)
+    name, sources, steps = plan(args.job, args.model, args.size, args.ablate)
+    folder = Path("runs/jobs") / name
+    write_job(folder, name, sources, steps, commit.stdout.strip())
+    print(f"{name}: code at {commit.stdout.strip()[:7]}, inputs {sources}")
+    if not args.dry_run:
+        subprocess.run(["kaggle", "kernels", "push", "-p", str(folder)], check=True)
+
+
+if __name__ == "__main__":
+    main()

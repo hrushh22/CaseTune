@@ -39,3 +39,11 @@ Each entry: options, choice, why, and what would change it.
 - **Choice:** both, with quotes capped at 40 words.
 - **Why:** otherwise any real sentence would ground any claim.
 - **Would change if:** never after training starts.
+
+## 7. Qwen3 1.7B and 4B as base models
+- **Options:** Qwen3 (text only) or Qwen3.5 (multimodal) small models; both Apache-2.0.
+- **Choice:** Qwen3-1.7B for iteration and the browser demo, Qwen3-4B for the main result.
+- **Why:** the task is text in, text out. Text-only weights are smaller to serve, load with the standard causal-LM
+  classes in TRL, and need no vision stack in vLLM or llama.cpp.
+- **Would change if:** the 4B model plateaus well below the hosted baseline and a Qwen3.5 model of the same size, tried
+  on `dev`, does clearly better.

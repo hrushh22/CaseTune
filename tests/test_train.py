@@ -25,3 +25,22 @@ def test_reward_functions_total_and_components() -> None:
     ids = [u.unit_id for u in UNITS]
     assert min(funcs[0](completions=completions, unit_id=ids, prompts=None)) == 1.0
     assert funcs[0](completions=["nonsense"], unit_id=ids[:1]) == [0.0]
+
+
+def test_an_answer_ends_at_its_closing_bracket() -> None:
+    from casetune.train.predict import ends_answer
+
+    item = '{"field":"diagnosis","value":"x","quote":"x","source_id":"d","page":1}'
+    assert ends_answer(f"[{item}]") and ends_answer("[]") and ends_answer(f"  [{item}]\n")
+    assert not ends_answer(f"[{item}")  # still open
+    assert not ends_answer('[{"field":"diagnosis","quote":"see [1]')  # a bracket inside a string
+    assert not ends_answer(f"[{item}] more")
+
+
+def test_a_repeated_item_counts_as_a_loop() -> None:
+    from casetune.train.predict import LOOP, stuck
+
+    item = '{"field":"diagnosis","value":"x"'
+    assert stuck("[" + "},{".join([item] * (LOOP + 2)))  # the first piece carries the "["
+    assert not stuck("[" + "},{".join([item] * (LOOP + 1)))  # the last piece may still change
+    assert not stuck("[" + "},{".join(f'{{"field":"f{i}"' for i in range(LOOP + 2)))

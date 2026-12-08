@@ -6,6 +6,8 @@ adapters come from earlier jobs' outputs.
     python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-4B --size 4b
     python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-1.7B --size 2b --ablate grounding
     python scripts/kaggle_job.py serve    --model Qwen/Qwen3-4B --size 4b
+    python scripts/kaggle_job.py predict  --model Qwen/Qwen3-1.7B --size 2b   # again from a finished SFT adapter
+    python scripts/kaggle_job.py probe    --model Qwen/Qwen3-1.7B --size 2b   # 150 steps, then 32 answers, raw
 
 Needs the Kaggle CLI and KAGGLE_API_TOKEN. `--dry-run` writes the job folder without submitting it.
 """
@@ -92,6 +94,14 @@ def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list
         args += ["--vllm-python", "/tmp/vllm/bin/python", "--gguf"]
         args += ["--clearcase", "/tmp/clearcase", "--clearcase-python", "/tmp/cc/bin/python"]
         return f"casetune-serve-{size}", [DATA_JOB, f"{USER}/casetune-grpo-{size}"], [["casetune.serve.run", args]]
+    if job == "predict":  # predictions again from a finished SFT run's adapter
+        steps = [predict_step(model, "{adapter}", "predictions")]
+        return f"casetune-sft-{size}-predict", [DATA_JOB, f"{USER}/casetune-sft-{size}"], steps
+    if job == "probe":  # a few minutes of training, then a few answers: do they stop, and how long are they?
+        train = ["casetune.train.sft", ["--units", "{units}", "--model", model, "--out", "{out}", "--max-steps", "150"]]
+        args = ["--units", "{units}", "--model", model, "--adapter", "{out}/adapter", "--out", "{out}/predictions"]
+        args += ["--split", "dev", "--split", "contracts-test", "--limit", "16"]
+        return f"casetune-probe-{size}", [DATA_JOB], [train, ["casetune.train.predict", args]]
     name = f"casetune-grpo-{size}" + ("-noground" if ablate else "")
     args = ["--units", "{units}", "--model", model, "--adapter", "{adapter}", "--out", "{out}"]
     if ablate:
@@ -122,7 +132,7 @@ def write_job(folder: Path, name: str, sources: list[str], steps: list[list[obje
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("job", choices=["baseline", "sft", "grpo", "serve"])
+    ap.add_argument("job", choices=["baseline", "sft", "grpo", "serve", "probe", "predict"])
     ap.add_argument("--model", required=True)
     ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
     ap.add_argument("--ablate", choices=["grounding"])

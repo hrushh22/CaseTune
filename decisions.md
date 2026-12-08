@@ -53,3 +53,18 @@ Each entry: options, choice, why, and what would change it.
 Qwen3-4B with three examples often writes `"quote">...` where `"quote":"...` belongs. The scorer stays strict, as
 fixed before training. Repairing that one slip would raise the base model's grounded F1 on `test-large` from 0.547
 to 0.562, so it does not explain its distance from other systems.
+
+## Note: stopping rules for local predictions (2026-12-08)
+
+The first fine-tuned run (Qwen3-1.7B after SFT) took 130 seconds for every batch of eight answers, about the time it
+takes to write the full 1,200-token limit, while the untrained 4B needed 15 to 70 seconds per batch. So in each batch
+at least one answer kept going. The untrained 4B never wrote anything after a finished list, and its few
+limit-length answers repeat one item over and over.
+
+- **Decision:** each local answer now stops at the end of its JSON list, like a stop sequence, and an answer that
+  writes the same item six times in a row is cut off and stays invalid, exactly as if it had reached the limit.
+  Every prediction row records why it stopped: `done`, `loop` or `limit`.
+- **Why:** the output contract is a JSON list and nothing else, so text after the list can never count; and greedy
+  decoding does not leave a loop, so cutting one changes no score, only the hours it costs.
+- **Open:** which of the two the fine-tuned model was doing. Its raw answers settle it, and if it never wrote the
+  end-of-turn token, the training data needs a fix too.

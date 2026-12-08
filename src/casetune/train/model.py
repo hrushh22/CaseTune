@@ -1,0 +1,34 @@
+"""Loading a base model in 4-bit for a 16 GB GPU (T4 has no bfloat16)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+
+def load(model_id: str, adapter: str | None = None, four_bit: bool = True) -> tuple[Any, Any]:
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    tokenizer = AutoTokenizer.from_pretrained(model_id)
+    kwargs: dict[str, Any] = {"dtype": torch.float16, "device_map": {"": 0}, "attn_implementation": "sdpa"}
+    if four_bit:
+        kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_use_double_quant=True,
+        )
+    model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
+    if adapter:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, adapter)
+    return model, tokenizer
+
+
+def lora_config(rank: int = 16) -> Any:
+    from peft import LoraConfig
+
+    return LoraConfig(
+        r=rank, lora_alpha=2 * rank, lora_dropout=0.05, target_modules="all-linear", task_type="CAUSAL_LM"
+    )

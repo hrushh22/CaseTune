@@ -35,6 +35,6 @@ files = ["src", "tests"]
 testpaths = ["tests"]
 
 [[tool.mypy.overrides]]
-module = ["pyarrow.*", "huggingface_hub", "cv2", "numpy.*", "rapidocr_onnxruntime", "casegen.*"]
+module = ["torch", "transformers", "peft", "trl", "datasets", "pyarrow.*", "huggingface_hub", "cv2", "numpy.*", "rapidocr_onnxruntime", "casegen.*"]
 ignore_missing_imports = true
 follow_imports = "skip"

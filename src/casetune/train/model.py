@@ -10,8 +10,11 @@ def load(model_id: str, adapter: str | None = None, four_bit: bool = True) -> tu
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     tokenizer = AutoTokenizer.from_pretrained(model_id)
-    kwargs: dict[str, Any] = {"dtype": torch.float16, "device_map": {"": 0}, "attn_implementation": "sdpa"}
-    if four_bit:
+    gpu = torch.cuda.is_available()  # without one (smoke tests) everything runs on the CPU in float32
+    kwargs: dict[str, Any] = {"dtype": torch.float16 if gpu else torch.float32, "attn_implementation": "sdpa"}
+    if gpu:
+        kwargs["device_map"] = {"": 0}
+    if four_bit and gpu:
         kwargs["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",

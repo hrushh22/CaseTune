@@ -28,16 +28,16 @@
  },
  "dev": {
   "sources": 360,
-  "gold_items": 1041,
-  "empty_share": 0.056,
+  "gold_items": 997,
+  "empty_share": 0.064,
   "gold_scored_against_itself": 1.0,
   "near_duplicate_sources": 0,
   "names_shared_with_train": 0
  },
  "holdout-large": {
   "sources": 720,
-  "gold_items": 2057,
-  "empty_share": 0.056,
+  "gold_items": 1953,
+  "empty_share": 0.06,
   "gold_scored_against_itself": 1.0,
   "near_duplicate_sources": 0,
   "names_shared_with_train": 0
@@ -64,22 +64,22 @@
  },
  "test-large": {
   "sources": 720,
-  "gold_items": 2094,
-  "empty_share": 0.056,
+  "gold_items": 1977,
+  "empty_share": 0.061,
   "gold_scored_against_itself": 1.0,
   "near_duplicate_sources": 0,
   "names_shared_with_train": 0
  },
  "test-seen": {
   "sources": 360,
-  "gold_items": 1054,
-  "empty_share": 0.056,
+  "gold_items": 1003,
+  "empty_share": 0.058,
   "gold_scored_against_itself": 1.0
  },
  "train": {
   "sources": 3960,
-  "gold_items": 11453,
-  "empty_share": 0.056,
+  "gold_items": 10953,
+  "empty_share": 0.058,
   "gold_scored_against_itself": 1.0
  },
  "clearcase_pages_found_in_train": 0

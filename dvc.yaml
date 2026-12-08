@@ -6,7 +6,9 @@ stages:
     outs:
       - data/raw
   build:
-    cmd: python -m casetune.gen.build --out data/units
+    cmd:
+      - python -m casetune.gen.build --out data/units
+      - python -m casetune.gen.ocr --out data/units  # about 3 hours on a free CPU
     deps:
       - data/raw
       - src/casetune/gen

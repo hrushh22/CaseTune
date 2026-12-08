@@ -53,7 +53,9 @@ def main(argv: list[str] | None = None) -> None:
             for i in range(0, len(todo), args.batch):
                 group = todo[i : i + args.batch]
                 prompts = [render(messages(u, shots_by_task.get(u.task))) for u in group]
-                inputs = tokenizer(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(0)
+                inputs = tokenizer(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(
+                    model.device
+                )
                 start = time.time()
                 with torch.inference_mode():
                     ids = model.generate(

@@ -12,7 +12,7 @@ from ..prompt import answer, messages
 from ..schema import Unit
 
 TRAIN_FILES = ("train", "contracts-train", "receipts-train")
-END = "<|im_end|>\n"
+END = "<|im_end|>"  # the chat end token; the trainer adds nothing after it
 
 Render = Callable[[list[dict[str, str]]], str]
 

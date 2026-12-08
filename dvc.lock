@@ -5,8 +5,8 @@ stages:
     deps:
     - path: scripts/fetch_data.py
       hash: md5
-      md5: ee9a363fff70a25a3bda3879e0acbc01
-      size: 3069
+      md5: 0005c35832aea7d790b5ce3545f33c47
+      size: 3140
       isexec: true
     outs:
     - path: data/raw
@@ -15,7 +15,9 @@ stages:
       size: 62412474
       nfiles: 5
   build:
-    cmd: python -m casetune.gen.build --out data/units
+    cmd:
+    - python -m casetune.gen.build --out data/units
+    - python -m casetune.gen.ocr --out data/units
     deps:
     - path: data/raw
       hash: md5
@@ -24,8 +26,8 @@ stages:
       nfiles: 5
     - path: src/casetune/gen
       hash: md5
-      md5: 02687fa620556e7f6fe054103c2fa36e.dir
-      size: 111030
+      md5: ebcf90493e0264e0037cc816f74869cb.dir
+      size: 111274
       nfiles: 14
     - path: src/casetune/leakage.py
       hash: md5
@@ -40,16 +42,16 @@ stages:
     outs:
     - path: data/units
       hash: md5
-      md5: ebb5659531614dd2fa73cd1ff66b4716.dir
-      size: 18383666
+      md5: e5c0b32f6bae41cb9e630486f0124aeb.dir
+      size: 18335192
       nfiles: 12
   checks:
     cmd: python scripts/check_data.py
     deps:
     - path: data/units
       hash: md5
-      md5: ebb5659531614dd2fa73cd1ff66b4716.dir
-      size: 18383666
+      md5: e5c0b32f6bae41cb9e630486f0124aeb.dir
+      size: 18335192
       nfiles: 12
     - path: scripts/check_data.py
       hash: md5
@@ -59,6 +61,6 @@ stages:
     outs:
     - path: results/data_checks.json
       hash: md5
-      md5: 06bd3f8116b20a0da22ef21b2b330698
-      size: 1865
+      md5: 97d11721799ad3f824f7302855c0a6c7
+      size: 1863
       isexec: true

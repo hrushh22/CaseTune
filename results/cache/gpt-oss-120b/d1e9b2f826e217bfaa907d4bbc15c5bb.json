@@ -1,0 +1,1 @@
+{"completion": "[{\"field\":\"billed_amount\",\"value\":\"4036.54\",\"quote\":\"Payments and adjustments .... $4,036.54\",\"source_id\":\"doc-16\",\"page\":2},{\"field\":\"filing_deadline\",\"value\":\"2025-01-20\",\"quote\":\"Reply requested no later than 01/20/2025.\",\"source_id\":\"doc-16\",\"page\":2}]", "seconds": 1.721, "prompt_tokens": 1285, "completion_tokens": 171}

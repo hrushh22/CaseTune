@@ -53,3 +53,9 @@ def test_client_caches_and_retries(tmp_path: Path) -> None:
     assert client.complete(UNITS[0], [])["completion"] == "[]"
     assert client.complete(UNITS[0], [])["completion"] == "[]"
     assert len(calls) == 2
+
+
+def test_subset_scores_are_kept_apart() -> None:
+    first = report.subset(UNITS, 2)
+    assert {u.case_id for u in first} == {u.case_id for u in UNITS[: len(first)]}
+    assert first[0].split == "test-large@2" and UNITS[0].split == "test-large"

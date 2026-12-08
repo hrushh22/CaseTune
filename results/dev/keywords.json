@@ -1,0 +1,239 @@
+{
+ "system": "keywords",
+ "split": "dev",
+ "sources": 360,
+ "cases": 20,
+ "metrics": {
+  "grounded_f1": 0.1063,
+  "field_f1": 0.1063,
+  "precision": 0.9825,
+  "recall": 0.0562,
+  "citation_precision": 1.0,
+  "money_exact": 0.0,
+  "json_validity": 1.0
+ },
+ "latency_p50_s": 0.00017741700867190957,
+ "latency_p95_s": 0.00045716698514297605,
+ "case_counts": {
+  "dev-0000": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 4,
+   "gold": 54,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 4,
+   "gold_money": 8,
+   "correct_money": 0
+  },
+  "dev-0001": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 2,
+   "gold": 56,
+   "correct": 2,
+   "grounded": 2,
+   "cited": 2,
+   "gold_money": 9,
+   "correct_money": 0
+  },
+  "dev-0002": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 2,
+   "gold": 46,
+   "correct": 2,
+   "grounded": 2,
+   "cited": 2,
+   "gold_money": 8,
+   "correct_money": 0
+  },
+  "dev-0003": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 3,
+   "gold": 47,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 3,
+   "gold_money": 8,
+   "correct_money": 0
+  },
+  "dev-0004": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 3,
+   "gold": 51,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 3,
+   "gold_money": 9,
+   "correct_money": 0
+  },
+  "dev-0005": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 3,
+   "gold": 48,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 3,
+   "gold_money": 9,
+   "correct_money": 0
+  },
+  "dev-0006": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 3,
+   "gold": 59,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 3,
+   "gold_money": 10,
+   "correct_money": 0
+  },
+  "dev-0007": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 2,
+   "gold": 51,
+   "correct": 2,
+   "grounded": 2,
+   "cited": 2,
+   "gold_money": 12,
+   "correct_money": 0
+  },
+  "dev-0008": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 2,
+   "gold": 52,
+   "correct": 2,
+   "grounded": 2,
+   "cited": 2,
+   "gold_money": 12,
+   "correct_money": 0
+  },
+  "dev-0009": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 3,
+   "gold": 47,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 3,
+   "gold_money": 10,
+   "correct_money": 0
+  },
+  "dev-0010": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 2,
+   "gold": 56,
+   "correct": 2,
+   "grounded": 2,
+   "cited": 2,
+   "gold_money": 11,
+   "correct_money": 0
+  },
+  "dev-0011": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 3,
+   "gold": 46,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 3,
+   "gold_money": 8,
+   "correct_money": 0
+  },
+  "dev-0012": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 3,
+   "gold": 43,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 3,
+   "gold_money": 10,
+   "correct_money": 0
+  },
+  "dev-0013": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 6,
+   "gold": 58,
+   "correct": 6,
+   "grounded": 6,
+   "cited": 6,
+   "gold_money": 11,
+   "correct_money": 0
+  },
+  "dev-0014": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 5,
+   "gold": 47,
+   "correct": 5,
+   "grounded": 5,
+   "cited": 5,
+   "gold_money": 8,
+   "correct_money": 0
+  },
+  "dev-0015": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 1,
+   "gold": 47,
+   "correct": 1,
+   "grounded": 1,
+   "cited": 1,
+   "gold_money": 10,
+   "correct_money": 0
+  },
+  "dev-0016": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 3,
+   "gold": 43,
+   "correct": 3,
+   "grounded": 3,
+   "cited": 3,
+   "gold_money": 9,
+   "correct_money": 0
+  },
+  "dev-0017": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 2,
+   "gold": 48,
+   "correct": 2,
+   "grounded": 2,
+   "cited": 2,
+   "gold_money": 9,
+   "correct_money": 0
+  },
+  "dev-0018": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 1,
+   "gold": 47,
+   "correct": 1,
+   "grounded": 1,
+   "cited": 1,
+   "gold_money": 12,
+   "correct_money": 0
+  },
+  "dev-0019": {
+   "units": 18,
+   "valid_json": 18,
+   "predicted": 4,
+   "gold": 51,
+   "correct": 4,
+   "grounded": 4,
+   "cited": 4,
+   "gold_money": 10,
+   "correct_money": 0
+  }
+ }
+}

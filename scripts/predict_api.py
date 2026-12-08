@@ -27,6 +27,7 @@ def main() -> None:
     ap.add_argument("--model", default="qwen/qwen3.8-27b")
     ap.add_argument("--base-url", default="https://api.groq.com/openai/v1")
     ap.add_argument("--min-interval", type=float, default=14.0, help="seconds between calls (free-tier tokens/min)")
+    ap.add_argument("--effort", default="none", help="reasoning_effort sent to the server")
     args = ap.parse_args()
 
     units = read(args.units / f"{args.split}.jsonl")
@@ -40,7 +41,7 @@ def main() -> None:
         Path("results/cache") / name,
         key_env="GROQ_API_KEY",
         min_interval=args.min_interval,
-        extra={"reasoning_effort": "none"},
+        extra={"reasoning_effort": args.effort},
     )
     out = Path("runs") / f"api-{name}" / f"{args.split}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)

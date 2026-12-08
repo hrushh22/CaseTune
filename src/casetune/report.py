@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -53,6 +54,12 @@ def score(units: list[Unit], predictions: dict[str, dict[str, Any]], name: str) 
         "latency_p95_s": percentile(seconds, 0.95),
         "case_counts": {k: dict(v) for k, v in sorted(cases.items())},
     }
+
+
+def subset(units: list[Unit], cases: int) -> list[Unit]:
+    """The first N cases, labeled as their own split so that tables never mix different sets of sources."""
+    wanted = set(sorted({u.case_id for u in units})[:cases])
+    return [replace(u, split=f"{u.split}@{cases}") for u in units if u.case_id in wanted]
 
 
 def load_results(split: str, folder: Path = RESULTS) -> list[dict[str, Any]]:
@@ -103,9 +110,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--name")
     ap.add_argument("--split")
     ap.add_argument("--compare-to")
+    ap.add_argument("--cases", type=int, help="score only the first N cases (for systems run on a subset)")
     args = ap.parse_args(argv)
     if args.command == "score":
         units = read(args.units)
+        if args.cases:
+            units = subset(units, args.cases)
         predictions = {p["unit_id"]: p for p in map(json.loads, args.predictions.read_text().splitlines())}
         result = score(units, predictions, args.name)
         out = RESULTS / result["split"] / f"{args.name}.json"

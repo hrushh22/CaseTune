@@ -34,6 +34,7 @@ TEMPLATE = """import json, os, shutil, subprocess, sys
 from pathlib import Path
 
 REPO, COMMIT, PACKAGES, STEPS = json.loads({payload!r})
+CLEARCASE = "https://github.com/hrushh22/ClearCase.git"
 
 
 def sh(*cmd, cwd=None):
@@ -58,6 +59,10 @@ if any(module == "casetune.serve.run" for module, _ in STEPS):  # vLLM pins its 
     sh(sys.executable, "-m", "pip", "install", "-q", "uv")
     sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/vllm", "--python", sys.executable)
     sh(sys.executable, "-m", "uv", "pip", "install", "-q", "--python", "/tmp/vllm/bin/python", "vllm", "bitsandbytes")
+    sh("git", "clone", "-q", "--depth", "1", "-b", "upgrade/casetune", CLEARCASE, "/tmp/clearcase")
+    sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/cc", "--python", "3.12")  # its OCR needs Python < 3.13
+    requirements = "/tmp/clearcase/backend/requirements.txt"
+    sh(sys.executable, "-m", "uv", "pip", "install", "-q", "--python", "/tmp/cc/bin/python", "-r", requirements)
 for module, args in STEPS:
     sh(sys.executable, "-m", module, *(a.format(**paths) for a in args))
 shutil.rmtree("/kaggle/working/checkpoints", ignore_errors=True)
@@ -85,6 +90,7 @@ def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list
     if job == "serve":  # measures the final model: GRPO's adapter
         args = ["--model", model, "--adapter", "{adapter}", "--units", "{units}", "--out", "{out}"]
         args += ["--vllm-python", "/tmp/vllm/bin/python", "--gguf"]
+        args += ["--clearcase", "/tmp/clearcase", "--clearcase-python", "/tmp/cc/bin/python"]
         return f"casetune-serve-{size}", [DATA_JOB, f"{USER}/casetune-grpo-{size}"], [["casetune.serve.run", args]]
     name = f"casetune-grpo-{size}" + ("-noground" if ablate else "")
     args = ["--units", "{units}", "--model", model, "--adapter", "{adapter}", "--out", "{out}"]

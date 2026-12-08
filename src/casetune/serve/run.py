@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -71,6 +72,15 @@ def answers(units: list[Unit], cache: Path) -> dict[str, dict[str, object]]:
         return {u.unit_id: {"unit_id": u.unit_id, **r} for u, r in zip(units, results, strict=True)}
 
 
+def clearcase_eval(args: argparse.Namespace) -> None:
+    """ClearCase's own pipeline and scorer on its test cases: its rules, then the same run reading with CaseTune."""
+    for name, url in (("rules", ""), ("casetune", BASE_URL)):
+        out = args.out.resolve() / f"clearcase-{name}-test.json"
+        command = [args.clearcase_python, "-m", "evals", "run", "--split", "test", "--ocr", "real", "--no-qa"]
+        env = {**os.environ, "CASETUNE_URL": url, "PYTHONPATH": ""}
+        subprocess.run([*command, "--out", str(out)], cwd=args.clearcase / "backend", env=env, check=True)
+
+
 def measure(args: argparse.Namespace, merged: Path, variant: str, units: list[Unit]) -> None:
     server = subprocess.Popen(server_command(args.vllm_python, merged, variant))
     try:
@@ -86,6 +96,8 @@ def measure(args: argparse.Namespace, merged: Path, variant: str, units: list[Un
         result["vllm_and_gpu"] = subprocess.run(version, capture_output=True, text=True).stdout.strip()
         (args.out / f"serving-{variant}.json").write_text(json.dumps(result, indent=1) + "\n")
         print(json.dumps(result, indent=1), flush=True)
+        if args.clearcase and variant == "fp16":
+            clearcase_eval(args)
     finally:
         server.terminate()
         server.wait(timeout=120)
@@ -115,6 +127,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--requests", type=int, default=144)
     ap.add_argument("--gpu-dollars-per-hour", type=float, default=0.35)
     ap.add_argument("--gguf", action="store_true")
+    ap.add_argument("--clearcase", type=Path, help="a ClearCase checkout with CaseTune support")
+    ap.add_argument("--clearcase-python", default=sys.executable)
     args = ap.parse_args(argv)
 
     merged = Path(tempfile.mkdtemp()) / "merged"

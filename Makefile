@@ -1,4 +1,4 @@
-.PHONY: setup lint types test check
+.PHONY: setup lint types test check data
 
 setup:
 	git submodule update --init --depth 1
@@ -15,3 +15,6 @@ test:
 	uv run pytest -q
 
 check: lint types test
+
+data:
+	uv run --group kaggle --group ocr --group data dvc repro

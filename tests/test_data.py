@@ -6,7 +6,7 @@ from casetune.gen.build import SPLITS, build_split, read, write
 from casetune.gen.ocr import relabel
 from casetune.leakage import near_duplicates, shared_names
 from casetune.metrics import score_unit, summarize
-from casetune.schema import FIELDS, Unit
+from casetune.schema import FIELDS, PI_FIELDS, Unit
 from casetune.values import quote_supports
 
 TRAIN = build_split("train", 40)
@@ -41,7 +41,7 @@ def test_every_slot_is_a_known_field() -> None:
 
 
 def test_all_fields_and_empty_sources_occur() -> None:
-    assert {i.field for u in TRAIN for i in u.gold} == set(FIELDS)
+    assert {i.field for u in TRAIN for i in u.gold} == set(PI_FIELDS)
     assert 0.03 < sum(not u.gold for u in TRAIN) / len(TRAIN) < 0.3
 
 

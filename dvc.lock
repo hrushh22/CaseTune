@@ -1,0 +1,64 @@
+schema: '2.0'
+stages:
+  fetch:
+    cmd: python scripts/fetch_data.py
+    deps:
+    - path: scripts/fetch_data.py
+      hash: md5
+      md5: ee9a363fff70a25a3bda3879e0acbc01
+      size: 3069
+      isexec: true
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: bb66a998a12c11bc192441c4d0dcd84a.dir
+      size: 62412474
+      nfiles: 5
+  build:
+    cmd: python -m casetune.gen.build --out data/units
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: bb66a998a12c11bc192441c4d0dcd84a.dir
+      size: 62412474
+      nfiles: 5
+    - path: src/casetune/gen
+      hash: md5
+      md5: 02687fa620556e7f6fe054103c2fa36e.dir
+      size: 111030
+      nfiles: 14
+    - path: src/casetune/leakage.py
+      hash: md5
+      md5: d4459f8761dec6455d33558c62a38d22
+      size: 1621
+      isexec: true
+    - path: src/casetune/schema.py
+      hash: md5
+      md5: 37aec8eb1d22752626610dc57c693252
+      size: 4656
+      isexec: true
+    outs:
+    - path: data/units
+      hash: md5
+      md5: ebb5659531614dd2fa73cd1ff66b4716.dir
+      size: 18383666
+      nfiles: 12
+  checks:
+    cmd: python scripts/check_data.py
+    deps:
+    - path: data/units
+      hash: md5
+      md5: ebb5659531614dd2fa73cd1ff66b4716.dir
+      size: 18383666
+      nfiles: 12
+    - path: scripts/check_data.py
+      hash: md5
+      md5: 8383aed929b160b1c92475c9652e4d04
+      size: 2630
+      isexec: true
+    outs:
+    - path: results/data_checks.json
+      hash: md5
+      md5: 06bd3f8116b20a0da22ef21b2b330698
+      size: 1865
+      isexec: true

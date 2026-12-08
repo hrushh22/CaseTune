@@ -67,6 +67,8 @@ def normalize(kind: Kind, raw: str) -> str:
         except ValueError:
             found = find_amounts(text)
             return found[0] if found else text.lower()
+    if kind == "number":  # receipts write thousands as "75,000" or "75.000"
+        return re.sub(r"\D", "", re.sub(r"[.,]00$", "", text))
     if kind == "code":
         return re.sub(r"[^A-Z0-9.]", "", text.upper()).rstrip(".")
     words = re.sub(r"[^a-z0-9]+", " ", text.lower())
@@ -94,6 +96,8 @@ def quote_supports(kind: Kind, value: str, quote: str) -> bool:
         return wanted in find_dates(quote)
     if kind == "money":
         return wanted in find_amounts(quote)
+    if kind == "number":
+        return wanted in [normalize("number", t) for t in re.findall(r"\d[\d.,]*", quote)]
     if kind == "code":
         return wanted in normalize("code", quote)
     # compared without spaces: OCR often runs words together ("neckpain")

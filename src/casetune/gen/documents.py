@@ -213,6 +213,7 @@ def build_unit(
     split: str,
     source_id: str,
     page: int | None,
+    clinical: list[str] | None = None,
 ) -> Unit:
     kind = KINDS[kind_name]
     pool = world.pool
@@ -242,6 +243,9 @@ def build_unit(
     for _ in range(n_filler):
         i = rng.randrange(len(P.FILLER[side]))
         body.append((f"f{i}", P.FILLER[side][i], ""))
+    if clinical and kind_name in ("clinical", "imaging"):  # real exam findings, which state no field
+        for line in rng.sample(clinical, rng.randint(2, 5)):
+            body.append(("m", line.replace("{", "(").replace("}", ")"), ""))
     rng.shuffle(body)
 
     layout = rng.randrange(len(LAYOUTS[pool]))

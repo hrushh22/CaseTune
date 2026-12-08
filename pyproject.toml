@@ -10,6 +10,7 @@ dependencies = ["rapidfuzz==3.*"]
 [dependency-groups]
 dev = ["ruff==0.16.*", "mypy==2.*", "pytest==9.*"]
 kaggle = ["kaggle==2.2.5", "six"]
+data = ["pyarrow", "huggingface_hub", "dvc"]
 ocr = ["pymupdf==2.2.*", "opencv-python-headless==5.1.*", "numpy==2.*", "rapidocr-onnxruntime==1.4.4"]
 
 [build-system]
@@ -34,6 +35,6 @@ files = ["src", "tests"]
 testpaths = ["tests"]
 
 [[tool.mypy.overrides]]
-module = ["cv2", "numpy.*", "rapidocr_onnxruntime", "casegen.*"]
+module = ["pyarrow.*", "huggingface_hub", "cv2", "numpy.*", "rapidocr_onnxruntime", "casegen.*"]
 ignore_missing_imports = true
 follow_imports = "skip"

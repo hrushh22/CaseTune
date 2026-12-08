@@ -4,11 +4,26 @@ from __future__ import annotations
 
 import json
 
-from .schema import FIELDS, Unit
+from .schema import TASKS, Unit
 
-_FIELD_LINES = "\n".join(f"- {name}: {meaning}" for name, (_, meaning) in FIELDS.items())
+_INTRO = {
+    "pi": "You read one source from a personal-injury case file and list the facts it states.",
+    "contracts": "You read one page of a commercial contract and list the clauses and terms it states.",
+    "receipts": "You read the text of one receipt and list the items and amounts it states.",
+}
+_EXTRA = {
+    "pi": (
+        "Dates of birth, letter dates, future appointments, fees, estimates and other amounts that match no field "
+        "are not facts."
+    ),
+    "contracts": "For clauses, the value is the clause wording itself (its first 40 words if longer).",
+    "receipts": "Copy prices as printed.",
+}
 
-SYSTEM = f"""You read one source from a personal-injury case file and list the facts it states.
+
+def system(task: str) -> str:
+    fields = "\n".join(f"- {name}: {meaning}" for name, (_, meaning) in TASKS[task].items())
+    return f"""{_INTRO[task]}
 
 Reply with a JSON list and nothing else. Each element has:
   "field": one of the fields below
@@ -17,10 +32,9 @@ Reply with a JSON list and nothing else. Each element has:
   "source_id" and "page": copied from the source header
 
 Fields:
-{_FIELD_LINES}
+{fields}
 
-List each distinct value once. Extract only what the source states. Dates of birth, letter dates, future
-appointments, fees, estimates and other amounts that match no field are not facts. If there is nothing, reply []."""
+List each distinct value once. Extract only what the source states. {_EXTRA[task]} If there is nothing, reply []."""
 
 
 def user_message(unit: Unit) -> str:
@@ -32,7 +46,7 @@ def answer(unit: Unit) -> str:
 
 
 def messages(unit: Unit, shots: list[Unit] | None = None) -> list[dict[str, str]]:
-    out = [{"role": "system", "content": SYSTEM}]
+    out = [{"role": "system", "content": system(unit.task)}]
     for shot in shots or []:
         out.append({"role": "user", "content": user_message(shot)})
         out.append({"role": "assistant", "content": answer(shot)})

@@ -6,8 +6,17 @@ An extension of [ClearCase](https://github.com/hrushh22/ClearCase), which turns 
 This repository adds the model behind it: data, post-training (SFT, then GRPO on a citation-grounding reward),
 evaluation and serving.
 
-**Status:** in progress. There are no results yet; numbers appear here only once a script has written them to
-`results/`. All case data is synthetic.
+**Status:** in progress. The data pipeline and scoring are built; no model results yet. Numbers appear here only once
+a script has written them to `results/`.
+
+## Data
+| Task | What | Real? |
+|---|---|---|
+| Case sources | notes, emails, fields and scanned pages of personal-injury files | synthetic (real ones are private) |
+| Contracts | CUAD, lawyer-labeled | real |
+| Receipts | CORD | real |
+
+See the [data card](docs/data_card.md) for splits and leakage checks.
 
 ## Why
 
@@ -20,10 +29,11 @@ large hosted model, at lower cost?
 ```bash
 make setup   # needs uv
 make check   # lint, types, tests
+make data    # download the real datasets and build every split (needs a Kaggle token)
 ```
 
 ## Documents
 
-[Plan](PLAN.md) · [Decisions](decisions.md) · [Licences and credits](THIRD_PARTY.md)
+[Plan](PLAN.md) · [Data card](docs/data_card.md) · [Decisions](decisions.md) · [Licences and credits](THIRD_PARTY.md)
 
 MIT licence.

@@ -20,3 +20,22 @@ Each entry: options, choice, why, and what would change it.
 - **Why:** 6 cases give intervals too wide to claim anything, and the rules pipeline already scores at the ceiling on
   several measures there.
 - **Would change if:** the headroom check shows the old splits already separate the systems.
+
+## 4. An own generator instead of ClearCase's case labels
+- **Options:** train on ClearCase's `gold.json`; write a generator that labels every value it writes.
+- **Choice:** own generator.
+- **Why:** ClearCase's gold lists only a case's key facts. Training on it would punish correct extractions that are
+  simply not listed.
+- **Would change if:** exhaustive per-page labels of real case files became available.
+
+## 5. Two real datasets next to the synthetic task
+- **Options:** synthetic only; add public legal and document datasets.
+- **Choice:** add CUAD (contracts) and CORD (receipts), reported separately; use MTSamples findings as page text.
+- **Why:** results on generated data alone invite the question "does it hold on real documents?".
+- **Would change if:** mixing tasks hurts the case-source score; then train per task and say so.
+
+## 6. When a quote counts as grounding
+- **Options:** the quote appears on the page; or it also has to state the value.
+- **Choice:** both, with quotes capped at 40 words.
+- **Why:** otherwise any real sentence would ground any claim.
+- **Would change if:** never after training starts.

@@ -1,0 +1,7 @@
+{
+ "pairs": 65,
+ "scorer_agreement": 0.8462,
+ "scorer_kappa": 0.6922,
+ "judge_agreement": 0.8308,
+ "judge_kappa": 0.6623
+}

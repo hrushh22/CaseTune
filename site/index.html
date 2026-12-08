@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaseTune results explorer</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--good:#047857;--goodbg:#d1fae5;--bad:#b91c1c;--badbg:#fee2e2;--mark:#fef08a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#111827;--ink:#e5e7eb;--mute:#94a3b8;--line:#1f2937;--good:#6ee7b7;--goodbg:#064e3b;--bad:#fca5a5;--badbg:#7f1d1d;--mark:#854d0e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{margin:0 0 4px;font-size:24px}p{color:var(--mute);margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+button{cursor:pointer}.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font:13px/1.7 ui-monospace,monospace}mark{background:var(--mark);color:inherit;border-radius:3px}
+.item{border-top:1px solid var(--line);padding:8px 0;cursor:pointer}.item:first-child{border:0}.field{color:var(--mute);font-size:12px}
+.chip{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;margin-left:6px}.ok{background:var(--goodbg);color:var(--good)}.no{background:var(--badbg);color:var(--bad)}
+.tabs button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>CaseTune results explorer</h1>
+<p>Each system reads the same source. Click an answer to see its quote highlighted. <b>Grounded</b> means the value is right and the quote states it. The sources are a fixed sample chosen by hash, not hand-picked.</p>
+<div class="bar"><select id="source" aria-label="Source"></select><button id="prev">Previous</button><button id="next">Next</button></div>
+<div class="bar tabs" id="tabs"></div>
+<div class="grid"><div class="card"><pre id="text"></pre></div><div class="card" id="answers"></div></div>
+<p style="margin-top:16px"><a href="https://github.com/hrushh22/CaseTune">Code, data card and evaluation</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+let data,at=0,system;
+function highlight(text,quote){
+  const box=$("text");box.textContent="";
+  const words=(quote||"").trim().split(/\s+/).filter(Boolean).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  const m=words.length?text.match(new RegExp(words.join("\\s+"),"i")):null;
+  if(!m){box.textContent=text;return}
+  box.append(text.slice(0,m.index),el("mark",null,m[0]),text.slice(m.index+m[0].length));
+}
+function show(){
+  const s=data.sources[at];$("source").value=at;highlight(s.text,"");
+  const names=[...data.systems.filter(n=>s.systems[n]),"Gold answer"];
+  if(!names.includes(system))system=names[0];
+  $("tabs").textContent="";
+  for(const n of names){const b=el("button",null,n+(s.systems[n]?` · ${s.systems[n].grounded_f1.toFixed(2)}`:""));b.setAttribute("aria-pressed",n===system);b.onclick=()=>{system=n;show()};$("tabs").append(b)}
+  const box=$("answers");box.textContent="";
+  const result=s.systems[system],items=result?result.items:s.gold;
+  if(result&&!result.valid)box.append(el("p",null,"The answer was not valid JSON."));
+  else if(!items.length)box.append(el("p",null,"No facts returned."));
+  for(const i of items){
+    const row=el("div","item");row.tabIndex=0;row.append(el("div","field",i.field.replaceAll("_"," ")),el("span",null,i.value));
+    if(result)row.append(el("span","chip "+(i.grounded?"ok":"no"),i.grounded?"grounded":!i.correct?"wrong value":i.cited?"quote does not state it":"quote not found"));
+    row.onclick=row.onfocus=()=>highlight(s.text,i.quote);box.append(row);
+  }
+}
+fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  data=d;
+  d.sources.forEach((s,n)=>{const o=el("option",null,`${s.task==="pi"?"case source":s.task} · ${s.id}${s.scan?" · scanned":""}`);o.value=n;$("source").append(o)});
+  $("source").onchange=e=>{at=+e.target.value;show()};
+  $("prev").onclick=()=>{at=(at+d.sources.length-1)%d.sources.length;show()};
+  $("next").onclick=()=>{at=(at+1)%d.sources.length;show()};
+  show();
+}).catch(()=>{$("text").textContent="Results are not published yet."});
+</script>
+</body>
+</html>

@@ -62,3 +62,28 @@ def test_model_card_reads_numbers_from_results() -> None:
     assert text.startswith("---\nlicense: apache-2.0\nbase_model: Qwen/Qwen3-4B")
     assert "| Case sources, unseen templates | 0.107 |" in text  # the keyword baseline's measured score
     assert "user/casetune-test-GGUF" in text
+
+
+def test_hub_upload_matches_the_in_browser_demo(tmp_path: Path) -> None:
+    import importlib.util
+    import re
+
+    root = Path(__file__).parents[1]
+    spec = importlib.util.spec_from_file_location("push_hub", root / "scripts" / "push_hub.py")
+    assert spec and spec.loader
+    hub = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hub)
+    adapter = tmp_path / "adapter"
+    adapter.mkdir()
+    for f in hub.ADAPTER_FILES:
+        (adapter / f).write_text("{}")
+    gguf = tmp_path / "casetune-q4_k_m.gguf"
+    gguf.write_bytes(b"GGUF")
+    repo = "hmehta9911/casetune-qwen3-1.7b"
+    uploads = hub.plan("keywords", "Qwen/Qwen3-1.7B", repo, adapter, gguf, tmp_path)
+    assert {r for r, _, _ in uploads} == {repo, f"{repo}-GGUF"}
+    page = (root / "site" / "try.html").read_text()
+    demo_repo = re.search(r'params.get\("repo"\) \|\| "([^"]+)"', page)
+    demo_file = re.search(r'params.get\("file"\) \|\| "([^"]+)"', page)
+    assert demo_repo and demo_file
+    assert (demo_repo[1], demo_file[1]) in {(r, remote) for r, _, remote in uploads}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaseTune label review</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  pre { white-space: pre-wrap; border: 1px solid #8886; border-radius: 8px; padding: 1rem; max-height: 18rem; overflow: auto; }
+  button { font: inherit; padding: .5rem 1.2rem; margin-right: .5rem; border-radius: 8px; cursor: pointer; }
+  button[aria-pressed="true"] { outline: 3px solid #2563eb; }
+</style>
+</head>
+<body>
+<h1>Same fact or different?</h1>
+<p>Different wording, word order or OCR spacing is the <b>same</b> fact. A different body part, side, procedure or
+event, or a fragment that drops an important detail, is <b>different</b>. Keys: <b>S</b> same, <b>D</b> different,
+arrow keys to move.</p>
+<p id="progress" role="status">Loading…</p>
+<dl><dt>Field</dt><dd id="field"></dd><dt>Reference</dt><dd id="reference"></dd><dt>Predicted</dt><dd id="predicted"></dd></dl>
+<p>
+  <button id="same">Same (S)</button><button id="different">Different (D)</button>
+  <button id="back">← Back</button><button id="next">Next →</button>
+  <button id="save">Download labels.json</button>
+</p>
+<details><summary>Source text</summary><pre id="source"></pre></details>
+<p>No file loaded? Pick <code>evals/judge/pairs.json</code>: <input type="file" id="file" accept=".json"></p>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY = "casetune-labels";
+let pairs = [], at = 0;
+const labels = JSON.parse(localStorage.getItem(KEY) || "{}");
+
+function show() {
+  if (!pairs.length) return;
+  const p = pairs[at];
+  for (const k of ["field", "reference", "predicted", "source"]) $(k).textContent = p[k];
+  const done = pairs.filter(x => x.id in labels).length;
+  $("progress").textContent = `Pair ${at + 1} of ${pairs.length}. Labeled ${done}.`;
+  $("same").setAttribute("aria-pressed", labels[p.id] === true);
+  $("different").setAttribute("aria-pressed", labels[p.id] === false);
+}
+function move(step) { at = Math.max(0, Math.min(pairs.length - 1, at + step)); show(); }
+function label(value) {
+  if (!pairs.length) return;
+  labels[pairs[at].id] = value;
+  localStorage.setItem(KEY, JSON.stringify(labels));
+  move(1);
+}
+function save() {
+  const mine = Object.fromEntries(pairs.filter(p => p.id in labels).map(p => [p.id, labels[p.id]]));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(mine, null, 1) + "\n"], {type: "application/json"}));
+  a.download = "labels.json";
+  a.click();
+}
+$("same").onclick = () => label(true);
+$("different").onclick = () => label(false);
+$("back").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("save").onclick = save;
+document.addEventListener("keydown", e => {
+  if (e.key === "s") label(true);
+  else if (e.key === "d") label(false);
+  else if (e.key === "ArrowLeft") move(-1);
+  else if (e.key === "ArrowRight") move(1);
+});
+$("file").onchange = async e => { pairs = JSON.parse(await e.target.files[0].text()); at = 0; show(); };
+fetch("../evals/judge/pairs.json").then(r => r.json()).then(d => { pairs = d; show(); })
+  .catch(() => { $("progress").textContent = "Choose the pairs file below."; });
+</script>
+</body>
+</html>

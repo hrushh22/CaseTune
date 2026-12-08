@@ -51,9 +51,12 @@ class Client:
         self._last = 0.0
 
     def complete(self, unit: Unit, shots: list[Unit]) -> dict[str, Any]:
+        return self.chat(messages(unit, shots))
+
+    def chat(self, turns: list[dict[str, str]]) -> dict[str, Any]:
         payload = {
             "model": self.model,
-            "messages": messages(unit, shots),
+            "messages": turns,
             "temperature": 0,
             "max_tokens": 1500,
             **self.extra,

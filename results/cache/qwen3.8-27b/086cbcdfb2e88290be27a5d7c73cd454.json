@@ -1,0 +1,1 @@
+{"completion": "[{\"field\":\"service_date\",\"value\":\"2025-02-05\",\"quote\":\"Encounter date - 2/5/2025\",\"source_id\":\"doc-2\",\"page\":1},{\"field\":\"provider_name\",\"value\":\"Mossbank Pain Management\",\"quote\":\"Rendering organization - Mossbank Pain Management\",\"source_id\":\"doc-2\",\"page\":1}]", "seconds": 0.914, "prompt_tokens": 1398, "completion_tokens": 82}

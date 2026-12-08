@@ -1,0 +1,1 @@
+{"completion": "[{\"field\":\"demand_amount\",\"value\":\"247000.00\",\"quote\":\"Our client will resolve all claims upon payment of $247,000.\",\"source_id\":\"doc-10\",\"page\":3},{\"field\":\"lost_wages\",\"value\":\"21470.06\",\"quote\":\"Earningsmissed...$21,470.06\",\"source_id\":\"doc-10\",\"page\":3}]", "seconds": 0.362, "prompt_tokens": 1324, "completion_tokens": 99}

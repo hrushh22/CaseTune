@@ -1,0 +1,1 @@
+{"completion": "[{\"field\":\"provider_name\",\"value\":\"Tamarack Medical Group\",\"quote\":\"Chartmaintained at TamarackMedical Group.\",\"source_id\":\"doc-2\",\"page\":1},{\"field\":\"service_date\",\"value\":\"2023-04-30\",\"quote\":\"Encounter date-April30,2023\",\"source_id\":\"doc-2\",\"page\":1}]", "seconds": 0.454, "prompt_tokens": 1509, "completion_tokens": 83}

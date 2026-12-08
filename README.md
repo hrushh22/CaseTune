@@ -9,6 +9,8 @@ evaluation and serving.
 **Status:** in progress. Baselines are measured; fine-tuned models are training. Their rows appear when a script has
 written them to `results/`.
 
+**[Try the results explorer →](https://hrushh22.github.io/CaseTune/)** See what each system returned on the same sources, with every quote highlighted.
+
 ## Why
 A law firm's case files hold medical records. A model that runs on the firm's own hardware never sends them to an API.
 The question: how close can a 2–4B model, trained with verifiable rewards, get to a large hosted model at citing facts?

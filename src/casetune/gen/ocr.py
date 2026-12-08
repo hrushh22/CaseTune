@@ -97,6 +97,8 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
     scanner = Scanner()
     for path in sorted(args.out.glob("*.jsonl")):
+        if path.stem.startswith(("receipts", "contracts")):
+            continue
         units = apply(read(path)[: args.limit], scanner)
         write(units, path)
         scans = [u for u in units if u.scan]

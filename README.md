@@ -2,9 +2,9 @@
 
 **A small open model, post-trained to pull facts out of personal-injury case files and quote the exact line each fact came from.**
 
-Built on [ClearCase](https://github.com/hrushh22/ClearCase), a hackathon project that turns a case file into a cited
-dashboard. This repository holds the work on top of it: data, post-training (SFT, then GRPO on a citation-grounding
-reward), evaluation and serving.
+An extension of [ClearCase](https://github.com/hrushh22/ClearCase), which turns a case file into a cited dashboard.
+This repository adds the model behind it: data, post-training (SFT, then GRPO on a citation-grounding reward),
+evaluation and serving.
 
 **Status:** in progress. There are no results yet; numbers appear here only once a script has written them to
 `results/`. All case data is synthetic.

@@ -96,4 +96,6 @@ def quote_supports(kind: Kind, value: str, quote: str) -> bool:
         return wanted in find_amounts(quote)
     if kind == "code":
         return wanted in normalize("code", quote)
-    return fuzz.partial_ratio(wanted, normalize(kind, quote)) >= (90 if kind == "name" else 70)
+    # compared without spaces: OCR often runs words together ("neckpain")
+    found = normalize(kind, quote).replace(" ", "")
+    return fuzz.partial_ratio(wanted.replace(" ", ""), found) >= (90 if kind == "name" else 70)

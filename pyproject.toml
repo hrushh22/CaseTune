@@ -8,6 +8,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["rapidfuzz==3.*"]
 
 [dependency-groups]
+tracking = ["mlflow-skinny", "sqlalchemy", "alembic"]
 dev = ["ruff==0.16.*", "mypy==2.*", "pytest==9.*"]
 kaggle = ["kaggle==2.2.5", "six"]
 rules = ["fastapi", "opentelemetry-sdk", "cryptography", "pydantic>=2", "python-dotenv", "httpx", "numpy", "pymupdf==2.2.*"]

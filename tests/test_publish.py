@@ -30,3 +30,12 @@ def test_ci_gate_catches_a_changed_number(tmp_path: Path) -> None:
     changed["metrics"]["grounded_f1"] = 0.5
     out.write_text(json.dumps(changed))
     assert len(rescore.check(tmp_path, results)) == 1
+
+
+def test_training_log_becomes_a_tracked_run(tmp_path: Path) -> None:
+    log = tmp_path / "grpo-2b" / "grpo_log.json"
+    log.parent.mkdir()
+    log.write_text(json.dumps({"model": "m", "ablate": None, "history": [{"step": 10, "reward": 0.5, "note": "x"}]}))
+    name, params, history = load("log_mlflow").training_run(log)
+    assert name == "grpo-2b-grpo" and params == {"model": "m", "stage": "grpo"}
+    assert history == [(10, {"reward": 0.5})]

@@ -5,7 +5,7 @@ description = "Post-training a small open model to extract cited facts from pers
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["rapidfuzz==3.*"]
 
 [dependency-groups]
 dev = ["ruff==0.16.*", "mypy==2.*", "pytest==9.*"]

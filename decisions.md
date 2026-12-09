@@ -86,3 +86,19 @@ LoRA weight became NaN. Only the last checkpoint was kept, so nothing usable sur
 - **Why:** this is the standard QLoRA setup on a T4, and the guard turns a silent 12-hour loss into a stop at the
   first bad step with the last good checkpoint still on disk.
 - **Cost:** 12 Kaggle GPU hours (3.5 h of training, 8.5 h predicting `!`). The 1.7B SFT runs again.
+
+## Note: the fine-tuned 1.7B misses half the money amounts on unseen templates (2026-12-08)
+
+On test-large the 1.7B after SFT finds 82% of the gold fields but only 52% of the money amounts, fewer than the
+untrained 4B (63%). By kind of field (recall, SFT 1.7B vs untrained 4B): codes 0.95 vs 0.82, names 0.91 vs 0.53,
+text 0.87 vs 0.65, dates 0.84 vs 0.70, money 0.52 vs 0.63. Money is the only kind where fine-tuning lost ground.
+179 of the 186 missed amounts are fields the model never wrote; only 7 have the wrong number. The unseen templates
+word amounts in ways the training templates do not ("Sum of all line items .... $14,978.84", "The most we can extend
+at this time is $113,750.00", "We seek reimbursement of 7,718.39 from any recovery"). The likely cause is that SFT tied
+each money field to the wording it saw. (Contracts and receipts have no money fields, so their 0.0 means n/a.)
+
+- **Decision:** no change to the SFT data before the GRPO runs. GRPO rewards every grounded field it finds, so its
+  money recall on test-large is the test of whether reinforcement learning fixes what SFT memorised. If it does not,
+  the next step is more money wordings in the training templates, scored on test-large as before.
+- **Why:** test-large stays unseen only if its wordings are not copied into training; GRPO is already planned and
+  answers the question for free.

@@ -1,5 +1,5 @@
-"""Writes and submits one Kaggle GPU job. No secrets go to Kaggle: code comes from the public repository, data and
-adapters come from earlier jobs' outputs.
+"""Writes and submits one Kaggle job (on a GPU, except the serving rehearsal). No secrets go to Kaggle: code comes
+from the public repository, data and adapters come from earlier jobs' outputs.
 
     python scripts/kaggle_job.py baseline --model Qwen/Qwen3-4B --size 4b
     python scripts/kaggle_job.py sft      --model Qwen/Qwen3-4B --size 4b
@@ -7,6 +7,7 @@ adapters come from earlier jobs' outputs.
     python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-4B --size 4b
     python scripts/kaggle_job.py grpo     --model Qwen/Qwen3-1.7B --size 2b --ablate grounding
     python scripts/kaggle_job.py serve    --model Qwen/Qwen3-4B --size 4b
+    python scripts/kaggle_job.py servecheck --model Qwen/Qwen3-1.7B --size 2b   # its CPU steps, on a CPU, beforehand
     python scripts/kaggle_job.py predict  --model Qwen/Qwen3-1.7B --size 2b   # again from a finished SFT adapter
     python scripts/kaggle_job.py probe    --model Qwen/Qwen3-1.7B --size 2b   # 150 steps, then 32 answers, raw
 
@@ -74,10 +75,13 @@ if RESUME:  # a checkpoint saved elsewhere: the Trainer continues from the lates
     step, state = max((json.loads(p.read_text())["global_step"], p) for p in inputs.rglob("trainer_state.json"))
     shutil.copytree(state.parent, f"/kaggle/working/checkpoints/checkpoint-{{step}}")
     print("resuming from step", step, flush=True)
-if any(module == "casetune.serve.run" for module, _ in STEPS):  # vLLM pins its own torch
+serving = [args for module, args in STEPS if module == "casetune.serve.run"]
+if serving:
     sh(sys.executable, "-m", "pip", "install", "-q", "uv")
+if any("--no-vllm" not in args for args in serving):  # vLLM pins its own torch
     sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/vllm", "--python", sys.executable)
     sh(sys.executable, "-m", "uv", "pip", "install", "-q", "--python", "/tmp/vllm/bin/python", "vllm", "bitsandbytes")
+if serving:
     sh("git", "clone", "-q", "--depth", "1", "-b", "upgrade/casetune", CLEARCASE, "/tmp/clearcase")
     sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/cc", "--python", "3.12")  # its OCR needs Python < 3.13
     requirements = "/tmp/clearcase/backend/requirements.txt"
@@ -126,6 +130,10 @@ def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list
         args += ["--vllm-python", "/tmp/vllm/bin/python", "--gguf"]
         args += ["--clearcase", "/tmp/clearcase", "--clearcase-python", "/tmp/cc/bin/python"]
         return f"casetune-serve-{size}", [DATA_JOB, f"{USER}/casetune-grpo-{size}"], [["casetune.serve.run", args]]
+    if job == "servecheck":  # the serving job's merge, GGUF and ClearCase steps on a CPU, with the SFT adapter
+        args = ["--model", model, "--adapter", "{adapter}", "--units", "{units}", "--out", "{out}"]
+        args += ["--gguf", "--no-vllm", "--clearcase", "/tmp/clearcase", "--clearcase-python", "/tmp/cc/bin/python"]
+        return f"casetune-servecheck-{size}", [DATA_JOB, f"{USER}/casetune-sft-{size}"], [["casetune.serve.run", args]]
     if job == "predict":  # predictions again from a finished SFT run's adapter
         steps = [predict_step(model, "{adapter}", "predictions")]
         return f"casetune-sft-{size}-predict", [DATA_JOB, f"{USER}/casetune-sft-{size}"], steps
@@ -150,6 +158,7 @@ def write_job(
     commit: str,
     resume: str | None = None,
     hours: float = BUDGET_HOURS,
+    gpu: bool = True,
 ) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     payload = json.dumps([REPO, commit, PACKAGES, steps, bool(resume), hours * 3600])
@@ -161,7 +170,7 @@ def write_job(
         "language": "python",
         "kernel_type": "script",
         "is_private": True,
-        "enable_gpu": True,
+        "enable_gpu": gpu,
         "enable_internet": True,
         "dataset_sources": [resume] if resume else [],
         "competition_sources": [],
@@ -172,7 +181,7 @@ def write_job(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("job", choices=["baseline", "sft", "grpo", "serve", "probe", "predict"])
+    ap.add_argument("job", choices=["baseline", "sft", "grpo", "serve", "servecheck", "probe", "predict"])
     ap.add_argument("--model", required=True)
     ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
     ap.add_argument("--ablate", choices=["grounding"])
@@ -188,7 +197,7 @@ def main() -> None:
     commit = subprocess.run(["git", "rev-parse", "origin/main"], check=True, capture_output=True, text=True)
     name, sources, steps = plan(args.job, args.model, args.size, args.ablate)
     folder = Path("runs/jobs") / name
-    write_job(folder, name, sources, steps, commit.stdout.strip(), args.resume, args.hours)
+    write_job(folder, name, sources, steps, commit.stdout.strip(), args.resume, args.hours, args.job != "servecheck")
     print(f"{name}: code at {commit.stdout.strip()[:7]}, inputs {sources}")
     if not args.dry_run:
         subprocess.run(["kaggle", "kernels", "push", "-p", str(folder)], check=True)

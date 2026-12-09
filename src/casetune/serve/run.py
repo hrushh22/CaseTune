@@ -16,7 +16,9 @@ import sys
 import tempfile
 import time
 import urllib.request
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from ..api import Client
@@ -72,9 +74,9 @@ def answers(units: list[Unit], cache: Path) -> dict[str, dict[str, object]]:
         return {u.unit_id: {"unit_id": u.unit_id, **r} for u, r in zip(units, results, strict=True)}
 
 
-def clearcase_eval(args: argparse.Namespace) -> None:
+def clearcase_eval(args: argparse.Namespace, with_model: bool = True) -> None:
     """ClearCase's own pipeline and scorer on its test cases: its rules, then the same run reading with CaseTune."""
-    for name, url in (("rules", ""), ("casetune", BASE_URL)):
+    for name, url in (("rules", ""), ("casetune", BASE_URL))[: 2 if with_model else 1]:
         out = args.out.resolve() / f"clearcase-{name}-test.json"
         command = [args.clearcase_python, "-m", "evals", "run", "--split", "test", "--ocr", "real", "--no-qa"]
         env = {**os.environ, "CASETUNE_URL": url, "PYTHONPATH": ""}
@@ -97,7 +99,7 @@ def measure(args: argparse.Namespace, merged: Path, variant: str, units: list[Un
         (args.out / f"serving-{variant}.json").write_text(json.dumps(result, indent=1) + "\n")
         print(json.dumps(result, indent=1), flush=True)
         if args.clearcase and variant == "fp16":
-            clearcase_eval(args)
+            attempt(f"ClearCase with the {variant} server", lambda: clearcase_eval(args), args.out)
     finally:
         server.terminate()
         server.wait(timeout=120)
@@ -110,11 +112,25 @@ def export_gguf(merged: Path, out: Path) -> None:
     work = Path(tempfile.mkdtemp())
     repo, full = work / "llama.cpp", work / "model-f16.gguf"
     sh("git", "clone", "-q", "--depth", "1", LLAMA_CPP, str(repo))
-    sh(sys.executable, "-m", "pip", "install", "-q", "gguf", "sentencepiece")
+    # the converter on llama.cpp's main branch needs that branch's gguf package, often newer than the released one
+    sh(sys.executable, "-m", "pip", "install", "-q", str(repo / "gguf-py"), "sentencepiece")
     sh(sys.executable, str(repo / "convert_hf_to_gguf.py"), str(merged), "--outtype", "f16", "--outfile", str(full))
     sh("cmake", "-S", str(repo), "-B", str(work / "build"), "-DCMAKE_BUILD_TYPE=Release", "-DGGML_CUDA=OFF")
     sh("cmake", "--build", str(work / "build"), "--target", "llama-quantize", "-j", "4")
     sh(str(work / "build" / "bin" / "llama-quantize"), str(full), str(out / "casetune-q4_k_m.gguf"), "Q4_K_M")
+
+
+def attempt(what: str, step: Callable[[], None], out: Path) -> bool:
+    """Runs one part of the measurement; a failure is recorded in serve-errors.json and the other parts still run."""
+    try:
+        step()
+        return True
+    except Exception as e:  # each part needs different tools; one broken tool must not lose the others' results
+        print(f"FAILED: {what}: {e}", flush=True)
+        path = out / "serve-errors.json"
+        errors = json.loads(path.read_text()) if path.exists() else {}
+        path.write_text(json.dumps({**errors, what: f"{type(e).__name__}: {e}"}, indent=1) + "\n")
+        return False
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -129,6 +145,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--gguf", action="store_true")
     ap.add_argument("--clearcase", type=Path, help="a ClearCase checkout with CaseTune support")
     ap.add_argument("--clearcase-python", default=sys.executable)
+    ap.add_argument("--no-vllm", action="store_true", help="a CPU rehearsal: merge, GGUF and ClearCase's rules only")
     args = ap.parse_args(argv)
 
     merged = Path(tempfile.mkdtemp()) / "merged"
@@ -136,10 +153,17 @@ def main(argv: list[str] | None = None) -> None:
     subprocess.run([*merge, "--model", args.model, "--adapter", args.adapter, "--out", str(merged)], check=True)
     args.out.mkdir(parents=True, exist_ok=True)
     units = read(args.units / "test-large.jsonl")
+    ok = True
     if args.gguf:
-        export_gguf(merged, args.out)  # first, so a vLLM problem does not lose it
-    for variant in VARIANTS:
-        measure(args, merged, variant, units)
+        ok &= attempt("GGUF export", lambda: export_gguf(merged, args.out), args.out)
+    if args.no_vllm:
+        if args.clearcase:
+            ok &= attempt("ClearCase rules", lambda: clearcase_eval(args, with_model=False), args.out)
+    else:
+        for variant in VARIANTS:
+            ok &= attempt(f"vLLM {variant}", partial(measure, args, merged, variant, units), args.out)
+    if not ok or (args.out / "serve-errors.json").exists():  # the ClearCase run inside a measurement records its own
+        raise SystemExit("some parts failed: see serve-errors.json")
 
 
 if __name__ == "__main__":

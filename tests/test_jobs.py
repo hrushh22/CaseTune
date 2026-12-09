@@ -74,3 +74,11 @@ def test_grpo_can_continue_from_the_latest_checkpoint(tmp_path: Path) -> None:
     compile(text, name, "exec")
     assert json.loads((tmp_path / "kernel-metadata.json").read_text())["dataset_sources"] == ["u/grpo-ckpt"]
     assert 'max((json.loads(p.read_text())["global_step"], p)' in text
+
+
+def test_the_serving_rehearsal_runs_on_a_cpu_without_vllm(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("servecheck", "m", "2b", None)
+    assert sources[-1].endswith("casetune-sft-2b") and "--no-vllm" in steps[0][1]
+    job.write_job(tmp_path, name, sources, steps, "abc123", gpu=False)
+    assert json.loads((tmp_path / "kernel-metadata.json").read_text())["enable_gpu"] is False
+    compile((tmp_path / "job.py").read_text(), name, "exec")

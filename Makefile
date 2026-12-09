@@ -1,4 +1,4 @@
-.PHONY: setup lint types test gate check data site
+.PHONY: setup lint types test gate check data site final
 
 setup:
 	git submodule update --init --depth 1
@@ -29,3 +29,9 @@ SITE_SYSTEMS = "Qwen3-1.7B + SFT=runs/sft-2b" "Qwen3-4B untrained=runs/base-4b" 
 
 site:
 	uv run python scripts/build_demo.py $(foreach s,$(SITE_SYSTEMS),--system $(s))
+
+# Publish a finished job: make final JOB=grpo-2b (reads /Volumes/DevTools/scratch/casetune-$(JOB))
+JOB_DIR ?= /Volumes/DevTools/scratch/casetune-$(JOB)
+
+final:
+	uv run python scripts/finalize.py --job $(JOB) --from $(JOB_DIR) $(ARGS)

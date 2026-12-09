@@ -82,3 +82,24 @@ def test_the_serving_rehearsal_runs_on_a_cpu_without_vllm(tmp_path: Path) -> Non
     job.write_job(tmp_path, name, sources, steps, "abc123", gpu=False)
     assert json.loads((tmp_path / "kernel-metadata.json").read_text())["enable_gpu"] is False
     compile((tmp_path / "job.py").read_text(), name, "exec")
+
+
+def test_a_job_can_run_on_another_machine_and_restart(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("grpo", "m", "2b", None)
+    job.write_job(tmp_path, name, sources, steps, "abc123", hours=3.5)
+    text = (tmp_path / "job.py").read_text()
+    compile(text, name, "exec")
+    assert 'os.environ.get("CASETUNE_INPUT", "/kaggle/input")' in text  # Kaggle's folders unless told otherwise
+    assert 'os.environ.get("CASETUNE_WORK", "/kaggle/working")' in text
+    assert 'Path(WORK, "adapter", "adapter_config.json").exists()' in text  # finished training is not redone
+    assert "job-status.json" in text
+
+
+def test_a_lightning_run_fits_in_a_free_session() -> None:
+    spec = importlib.util.spec_from_file_location(
+        "lightning_job", Path(__file__).parents[1] / "scripts" / "lightning_job.py"
+    )
+    assert spec and spec.loader
+    lightning = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lightning)  # needs no lightning-sdk until a run starts
+    assert lightning.SESSION_HOURS == 4.0

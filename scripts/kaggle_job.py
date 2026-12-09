@@ -50,6 +50,8 @@ REPO, COMMIT, PACKAGES, STEPS, RESUME, BUDGET = json.loads({payload!r})
 CLEARCASE = "https://github.com/hrushh22/ClearCase.git"
 DEADLINE = time.time() + BUDGET
 PAUSED = 75  # a step that hit its time limit and saved a checkpoint to continue from
+inputs = Path(os.environ.get("CASETUNE_INPUT", "/kaggle/input"))  # Kaggle's folders, unless another machine says
+WORK = os.environ.get("CASETUNE_WORK", "/kaggle/working")
 
 
 def sh(*cmd, cwd=None):
@@ -57,6 +59,8 @@ def sh(*cmd, cwd=None):
     subprocess.run(cmd, check=True, cwd=cwd)
 
 
+for old in ("/tmp/casetune", "/tmp/clearcase", "/tmp/vllm", "/tmp/cc"):  # left by an earlier run on this machine
+    shutil.rmtree(old, ignore_errors=True)
 sh("git", "clone", "-q", REPO, "/tmp/casetune")
 sh("git", "checkout", "-q", COMMIT, cwd="/tmp/casetune")
 sh(sys.executable, "-m", "pip", "install", "-q", *PACKAGES)
@@ -65,15 +69,14 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["CASETUNE_STOP_AT"] = str(DEADLINE - 600)  # training pauses 10 minutes early, saving its last step
 
-inputs = Path("/kaggle/input")
-paths = {{"units": str(next(inputs.rglob("train.jsonl")).parent), "out": "/kaggle/working"}}
+paths = {{"units": str(next(inputs.rglob("train.jsonl")).parent), "out": WORK}}
 adapters = [p.parent for p in inputs.rglob("adapter_config.json") if p.parent.name == "adapter"]
 if adapters:
     paths["adapter"] = str(adapters[0])
-shutil.copy(next(inputs.rglob("data_checks_ocr.json")), "/kaggle/working/data_checks_ocr.json")
+shutil.copy(next(inputs.rglob("data_checks_ocr.json")), f"{{WORK}}/data_checks_ocr.json")
 if RESUME:  # a checkpoint saved elsewhere: the Trainer continues from the latest one
     step, state = max((json.loads(p.read_text())["global_step"], p) for p in inputs.rglob("trainer_state.json"))
-    shutil.copytree(state.parent, f"/kaggle/working/checkpoints/checkpoint-{{step}}")
+    shutil.copytree(state.parent, f"{{WORK}}/checkpoints/checkpoint-{{step}}")
     print("resuming from step", step, flush=True)
 serving = [args for module, args in STEPS if module == "casetune.serve.run"]
 if serving:
@@ -88,6 +91,10 @@ if serving:
     sh(sys.executable, "-m", "uv", "pip", "install", "-q", "--python", "/tmp/cc/bin/python", "-r", requirements)
 finished = True
 for module, args in STEPS:
+    trains = module.startswith("casetune.train.") and module != "casetune.train.predict"
+    if trains and Path(WORK, "adapter", "adapter_config.json").exists():  # saved only once training has finished
+        print("skipping", module, "(its adapter is already saved): this machine kept the folder", flush=True)
+        continue
     cmd = [sys.executable, "-m", module, *(a.format(**paths) for a in args)]
     print("+", " ".join(cmd), flush=True)
     try:
@@ -103,7 +110,8 @@ for module, args in STEPS:
         finished = False
         break
 if finished:
-    shutil.rmtree("/kaggle/working/checkpoints", ignore_errors=True)
+    shutil.rmtree(f"{{WORK}}/checkpoints", ignore_errors=True)
+Path(WORK, "job-status.json").write_text(json.dumps({{"finished": finished}}))
 """
 
 

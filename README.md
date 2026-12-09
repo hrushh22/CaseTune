@@ -70,6 +70,13 @@ above need no LLM.
 
 Each of these is written up with its evidence in [decisions](decisions.md).
 
+## Training on free GPUs
+Everything ran on free GPUs, $0: Kaggle (T4, 30 GPU hours a week, 12 hours per run) and a Lightning AI free Studio
+(T4, 4-hour sessions). A run pauses itself 10 minutes before its time budget, saves a checkpoint, exits with code 75
+and continues from it in the next session. A chain runner pushes the next job when quota allows. The 4B SFT run, for
+example, paused at step 1,097 of 1,980 and continues when Kaggle's quota resets. Design and commands:
+[Training on free GPUs](docs/free-gpus.md).
+
 ## How it works
 ```mermaid
 flowchart LR

@@ -48,6 +48,19 @@ Each entry: options, choice, why, and what would change it.
 - **Would change if:** the 4B model plateaus well below the hosted baseline and a Qwen3.5 model of the same size, tried
   on `dev`, does clearly better.
 
+## 8. Run on two free GPU services, and let training pause itself
+- **Options:** paid GPUs; Colab; one long run on one service; Kaggle plus a Lightning AI Studio with runs that pause.
+- **Choice:** Kaggle (T4, 30 GPU hours a week, 12 hours per run) and a Lightning free Studio (T4, 4-hour sessions).
+  Training stops itself 10 minutes before its time budget, saves a checkpoint, exits with code 75, and the job continues
+  from the latest checkpoint later. A chain runner starts the next job when quota allows. See
+  [Training on free GPUs](docs/free-gpus.md).
+- **Why:** the budget is $0, so paid GPUs are ruled out. Colab needs an open browser tab and cannot run in the
+  background; its free allowance also ended during the 4B run. One long run does not fit: Kaggle stops a run at 12
+  hours, a Studio at 4, and the weekly quota ran out in the middle of a run.
+- **Cost:** a chain runner and a pause path to maintain (Lightning, in its recovery mode, needed a script that runs
+  inside the Studio). A paused run waits for the next session, so wall-clock time is longer than GPU time.
+- **Would change if:** a funded GPU became available; then runs would not need to pause.
+
 ## Note: the base model's malformed JSON (2026-12-08)
 
 Qwen3-4B with three examples often writes `"quote">...` where `"quote":"...` belongs. The scorer stays strict, as

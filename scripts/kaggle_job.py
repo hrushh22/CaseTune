@@ -10,11 +10,12 @@ adapters come from earlier jobs' outputs.
     python scripts/kaggle_job.py predict  --model Qwen/Qwen3-1.7B --size 2b   # again from a finished SFT adapter
     python scripts/kaggle_job.py probe    --model Qwen/Qwen3-1.7B --size 2b   # 150 steps, then 32 answers, raw
 
-`--resume` names a private Kaggle dataset holding one Trainer checkpoint folder (trainer_state.json and the rest, at its
-top level), for example one saved by the Colab notebook: training continues from that step.
+Kaggle stops a run at 12 hours and may then keep none of its output, so the steps share an 11.5-hour budget, or less
+with `--hours` (the GPU quota left this week, say). SFT and GRPO pause 10 minutes before it runs out and save a
+checkpoint of their last step; a step that still runs out is stopped. Either way what was written is kept.
 
-Kaggle stops a run at 12 hours and may then keep none of its output, so the steps share an 11.5-hour budget: a step
-that runs out is stopped, and what it wrote (and the checkpoints, if training did not finish) is kept.
+`--resume` (sft, grpo) names a private Kaggle dataset holding Trainer checkpoint folders (trainer_state.json and the
+rest), such as a paused job's checkpoints: training continues from the latest one.
 
 Needs the Kaggle CLI and KAGGLE_API_TOKEN. `--dry-run` writes the job folder without submitting it.
 """
@@ -69,9 +70,8 @@ adapters = [p.parent for p in inputs.rglob("adapter_config.json") if p.parent.na
 if adapters:
     paths["adapter"] = str(adapters[0])
 shutil.copy(next(inputs.rglob("data_checks_ocr.json")), "/kaggle/working/data_checks_ocr.json")
-if RESUME:  # a checkpoint saved elsewhere: the Trainer continues from it
-    state = next(inputs.rglob("trainer_state.json"))
-    step = json.loads(state.read_text())["global_step"]
+if RESUME:  # a checkpoint saved elsewhere: the Trainer continues from the latest one
+    step, state = max((json.loads(p.read_text())["global_step"], p) for p in inputs.rglob("trainer_state.json"))
     shutil.copytree(state.parent, f"/kaggle/working/checkpoints/checkpoint-{{step}}")
     print("resuming from step", step, flush=True)
 if any(module == "casetune.serve.run" for module, _ in STEPS):  # vLLM pins its own torch
@@ -176,12 +176,12 @@ def main() -> None:
     ap.add_argument("--model", required=True)
     ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
     ap.add_argument("--ablate", choices=["grounding"])
-    ap.add_argument("--resume", help="sft only: Kaggle dataset with a Trainer checkpoint to continue from")
+    ap.add_argument("--resume", help="sft or grpo: Kaggle dataset with a Trainer checkpoint to continue from")
     ap.add_argument("--hours", type=float, default=BUDGET_HOURS, help="end the run by then, e.g. the GPU quota left")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
-    if args.resume and args.job != "sft":
-        ap.error("--resume is for the sft job")
+    if args.resume and args.job not in ("sft", "grpo"):
+        ap.error("--resume is for the sft and grpo jobs")
     if not 0.5 <= args.hours <= BUDGET_HOURS:
         ap.error(f"--hours must be between 0.5 and {BUDGET_HOURS}")
 

@@ -65,3 +65,12 @@ def test_a_run_can_end_before_the_gpu_quota_does(tmp_path: Path) -> None:
     assert "13500.0" in text  # 3.75 hours in seconds
     assert "CASETUNE_STOP_AT" in text and "e.returncode != PAUSED" in text
     compile(text, "job.py", "exec")
+
+
+def test_grpo_can_continue_from_the_latest_checkpoint(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("grpo", "m", "4b", None)
+    job.write_job(tmp_path, name, sources, steps, "abc123", resume="u/grpo-ckpt", hours=6)
+    text = (tmp_path / "job.py").read_text()
+    compile(text, name, "exec")
+    assert json.loads((tmp_path / "kernel-metadata.json").read_text())["dataset_sources"] == ["u/grpo-ckpt"]
+    assert 'max((json.loads(p.read_text())["global_step"], p)' in text

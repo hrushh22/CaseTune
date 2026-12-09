@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .. import reward
 from .data import chat_render, examples, load_train
-from .guard import nan_guard
+from .guard import STOPPED_FOR_TIME, nan_guard, stop_time, time_limit
 from .model import float32_adapters, load
 from .rewards import COMPONENTS, reward_functions
 
@@ -53,6 +53,7 @@ def main(argv: list[str] | None = None) -> None:
     weights = reward.NO_GROUNDING if args.ablate == "grounding" else reward.WEIGHTS
     batch = args.prompts * args.generations
     guard = nan_guard()
+    limit = time_limit(stop_time())  # as in sft.py: pause with a checkpoint before the job's time runs out
     trainer = GRPOTrainer(
         model=model,
         processing_class=tokenizer,
@@ -76,16 +77,18 @@ def main(argv: list[str] | None = None) -> None:
             report_to="none",
             seed=args.seed,
         ),
-        callbacks=[guard],
+        callbacks=[limit, guard],  # the NaN guard last: it can veto the time limit's save
     )
     float32_adapters(trainer.model)
     resume = any((args.out / "checkpoints").glob("checkpoint-*"))  # continue after a disconnect
     trainer.train(resume_from_checkpoint=resume or None)
     if guard.tripped:
         raise SystemExit("training broke (NaN weights); continue from the last checkpoint")
-    trainer.save_model(str(args.out / "adapter"))
     log = {"model": args.model, "ablate": args.ablate, "weights": dict(weights), "history": trainer.state.log_history}
     (args.out / "grpo_log.json").write_text(json.dumps(log, indent=1))
+    if limit.reached:  # no adapter: a half-trained one must not be mistaken for the finished model
+        raise SystemExit(STOPPED_FOR_TIME)
+    trainer.save_model(str(args.out / "adapter"))
 
 
 if __name__ == "__main__":

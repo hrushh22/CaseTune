@@ -31,6 +31,14 @@ def nan_guard() -> Any:
 
 
 STOPPED_FOR_TIME = 75  # exit code: training paused at its time limit, a checkpoint of the last step is saved
+STOP_AT = "CASETUNE_STOP_AT"  # environment variable: Unix time to pause at, set by a Kaggle job with a time budget
+
+
+def stop_time() -> float | None:
+    import os
+
+    value = os.environ.get(STOP_AT)
+    return float(value) if value else None
 
 
 def time_limit(stop_at: float | None) -> Any:

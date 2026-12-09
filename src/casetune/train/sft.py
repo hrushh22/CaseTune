@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 from .data import chat_render, examples, load_train
-from .guard import STOPPED_FOR_TIME, nan_guard, time_limit
+from .guard import STOPPED_FOR_TIME, nan_guard, stop_time, time_limit
 from .model import float32_adapters, load, lora_config
 
 
@@ -37,8 +36,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     print(f"{len(rows)} training examples", flush=True)
     guard = nan_guard()
-    stop_at = os.environ.get("CASETUNE_STOP_AT")  # set by a Kaggle job that must end before its time runs out
-    limit = time_limit(float(stop_at) if stop_at else None)
+    limit = time_limit(stop_time())  # a Kaggle job that must end before its time runs out sets a stop time
     trainer = SFTTrainer(
         model=model,
         processing_class=tokenizer,

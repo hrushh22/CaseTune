@@ -62,3 +62,26 @@ def test_one_nan_weight_breaks_the_model() -> None:
 
     assert finite([Weights(True), Weights(True)])
     assert not finite([Weights(True), Weights(False)])
+
+
+class Control:
+    should_training_stop = False
+    should_save = False
+
+
+class State:
+    global_step = 7
+
+
+def test_training_pauses_at_its_time_limit_with_a_checkpoint(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    import sys
+    import types
+
+    from casetune.train.guard import time_limit
+
+    monkeypatch.setitem(sys.modules, "transformers", types.SimpleNamespace(TrainerCallback=object))
+    later, now = time_limit(4e9), time_limit(0)
+    assert not later.on_step_end(None, State(), Control()).should_training_stop and not later.reached
+    control = now.on_step_end(None, State(), Control())
+    assert control.should_training_stop and control.should_save and now.reached
+    assert not time_limit(None).on_step_end(None, State(), Control()).should_save

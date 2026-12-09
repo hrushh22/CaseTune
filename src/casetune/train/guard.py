@@ -28,3 +28,27 @@ def nan_guard() -> Any:
             return control
 
     return NanGuard()
+
+
+STOPPED_FOR_TIME = 75  # exit code: training paused at its time limit, a checkpoint of the last step is saved
+
+
+def time_limit(stop_at: float | None) -> Any:
+    """Ends training at `stop_at` (Unix time) with a checkpoint of that exact step, so a run that must end before a
+    GPU quota or session limit loses no steps and continues later from where it stopped."""
+    import time
+
+    from transformers import TrainerCallback
+
+    class TimeLimit(TrainerCallback):  # type: ignore[misc]
+        reached = False
+
+        def on_step_end(self, args: Any, state: Any, control: Any, **kwargs: Any) -> Any:
+            if stop_at is not None and time.time() >= stop_at:
+                print(f"PAUSED at step {state.global_step}: time limit; saving a checkpoint", flush=True)
+                self.reached = True
+                control.should_training_stop = True
+                control.should_save = True
+            return control
+
+    return TimeLimit()

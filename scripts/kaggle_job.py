@@ -47,6 +47,7 @@ from pathlib import Path
 REPO, COMMIT, PACKAGES, STEPS, RESUME, BUDGET = json.loads({payload!r})
 CLEARCASE = "https://github.com/hrushh22/ClearCase.git"
 DEADLINE = time.time() + BUDGET
+PAUSED = 75  # a step that hit its time limit and saved a checkpoint to continue from
 
 
 def sh(*cmd, cwd=None):
@@ -60,6 +61,7 @@ sh(sys.executable, "-m", "pip", "install", "-q", *PACKAGES)
 os.environ["PYTHONPATH"] = "/tmp/casetune/src"
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
+os.environ["CASETUNE_STOP_AT"] = str(DEADLINE - 600)  # training pauses 10 minutes early, saving its last step
 
 inputs = Path("/kaggle/input")
 paths = {{"units": str(next(inputs.rglob("train.jsonl")).parent), "out": "/kaggle/working"}}
@@ -88,6 +90,12 @@ for module, args in STEPS:
         subprocess.run(cmd, check=True, timeout=max(60, DEADLINE - time.time()))
     except subprocess.TimeoutExpired:
         print("STOPPED: out of time; keeping what was written so far", flush=True)
+        finished = False
+        break
+    except subprocess.CalledProcessError as e:
+        if e.returncode != PAUSED:
+            raise
+        print("PAUSED: time limit reached; the checkpoint to continue from is in checkpoints/", flush=True)
         finished = False
         break
 if finished:
@@ -135,10 +143,16 @@ def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list
 
 
 def write_job(
-    folder: Path, name: str, sources: list[str], steps: list[list[object]], commit: str, resume: str | None = None
+    folder: Path,
+    name: str,
+    sources: list[str],
+    steps: list[list[object]],
+    commit: str,
+    resume: str | None = None,
+    hours: float = BUDGET_HOURS,
 ) -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps([REPO, commit, PACKAGES, steps, bool(resume), BUDGET_HOURS * 3600])
+    payload = json.dumps([REPO, commit, PACKAGES, steps, bool(resume), hours * 3600])
     (folder / "job.py").write_text(TEMPLATE.format(payload=payload), encoding="utf-8")
     metadata = {
         "id": f"{USER}/{name}",
@@ -163,15 +177,18 @@ def main() -> None:
     ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
     ap.add_argument("--ablate", choices=["grounding"])
     ap.add_argument("--resume", help="sft only: Kaggle dataset with a Trainer checkpoint to continue from")
+    ap.add_argument("--hours", type=float, default=BUDGET_HOURS, help="end the run by then, e.g. the GPU quota left")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.resume and args.job != "sft":
         ap.error("--resume is for the sft job")
+    if not 0.5 <= args.hours <= BUDGET_HOURS:
+        ap.error(f"--hours must be between 0.5 and {BUDGET_HOURS}")
 
     commit = subprocess.run(["git", "rev-parse", "origin/main"], check=True, capture_output=True, text=True)
     name, sources, steps = plan(args.job, args.model, args.size, args.ablate)
     folder = Path("runs/jobs") / name
-    write_job(folder, name, sources, steps, commit.stdout.strip(), args.resume)
+    write_job(folder, name, sources, steps, commit.stdout.strip(), args.resume, args.hours)
     print(f"{name}: code at {commit.stdout.strip()[:7]}, inputs {sources}")
     if not args.dry_run:
         subprocess.run(["kaggle", "kernels", "push", "-p", str(folder)], check=True)

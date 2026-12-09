@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from .data import chat_render, examples, load_train
-from .guard import nan_guard
+from .guard import STOPPED_FOR_TIME, nan_guard, time_limit
 from .model import float32_adapters, load, lora_config
 
 
@@ -36,6 +37,8 @@ def main(argv: list[str] | None = None) -> None:
     )
     print(f"{len(rows)} training examples", flush=True)
     guard = nan_guard()
+    stop_at = os.environ.get("CASETUNE_STOP_AT")  # set by a Kaggle job that must end before its time runs out
+    limit = time_limit(float(stop_at) if stop_at else None)
     trainer = SFTTrainer(
         model=model,
         processing_class=tokenizer,
@@ -60,16 +63,18 @@ def main(argv: list[str] | None = None) -> None:
             report_to="none",
             seed=args.seed,
         ),
-        callbacks=[guard],
+        callbacks=[limit, guard],  # the NaN guard last: it can veto the time limit's save
     )
     float32_adapters(trainer.model)
     resume = any((args.out / "checkpoints").glob("checkpoint-*"))  # continue after a disconnect
     result = trainer.train(resume_from_checkpoint=resume or None)
     if guard.tripped:
         raise SystemExit("training broke (NaN weights); continue from the last checkpoint")
-    trainer.save_model(str(args.out / "adapter"))
     log = {"model": args.model, "examples": len(rows), "metrics": result.metrics, "history": trainer.state.log_history}
     (args.out / "sft_log.json").write_text(json.dumps(log, indent=1))
+    if limit.reached:  # no adapter: a half-trained one must not be mistaken for the finished model
+        raise SystemExit(STOPPED_FOR_TIME)
+    trainer.save_model(str(args.out / "adapter"))
 
 
 if __name__ == "__main__":

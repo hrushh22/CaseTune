@@ -56,3 +56,12 @@ def test_every_step_stops_before_kaggle_does(tmp_path: Path) -> None:
     text = (tmp_path / "job.py").read_text()
     assert "timeout=" in text and job.BUDGET_HOURS < 12
     assert json.loads((tmp_path / "kernel-metadata.json").read_text())["dataset_sources"] == []
+
+
+def test_a_run_can_end_before_the_gpu_quota_does(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("sft", "m", "4b", None)
+    job.write_job(tmp_path, name, sources, steps, "abc123", hours=3.75)
+    text = (tmp_path / "job.py").read_text()
+    assert "13500.0" in text  # 3.75 hours in seconds
+    assert "CASETUNE_STOP_AT" in text and "e.returncode != PAUSED" in text
+    compile(text, "job.py", "exec")

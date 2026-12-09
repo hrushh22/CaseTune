@@ -92,10 +92,13 @@ LoRA weight became NaN. Only the last checkpoint was kept, so nothing usable sur
 On test-large the 1.7B after SFT finds 82% of the gold fields but only 52% of the money amounts, fewer than the
 untrained 4B (63%). By kind of field (recall, SFT 1.7B vs untrained 4B): codes 0.95 vs 0.82, names 0.91 vs 0.53,
 text 0.87 vs 0.65, dates 0.84 vs 0.70, money 0.52 vs 0.63. Money is the only kind where fine-tuning lost ground.
-179 of the 186 missed amounts are fields the model never wrote; only 7 have the wrong number. The unseen templates
-word amounts in ways the training templates do not ("Sum of all line items .... $14,978.84", "The most we can extend
-at this time is $113,750.00", "We seek reimbursement of 7,718.39 from any recovery"). The likely cause is that SFT tied
-each money field to the wording it saw. (Contracts and receipts have no money fields, so their 0.0 means n/a.)
+Of the 186 missed amounts, 64 were found but filed under the wrong money field, mostly the three a negotiation
+letter can hold: a demand read as an offer (21), an offer as a lien (13), a lien as a demand (13). The other 122 were
+not extracted at all. The unseen templates word these roles in ways the training templates do not ("Opening figure put
+to the carrier: $243,500" is the demand, "The most we can extend at this time is $208,000" the offer, "We seek
+reimbursement of $9,550.89 from any recovery" the lien), and the model also takes decoy amounts such as a body-shop
+quote or a copying charge. The likely cause is that SFT tied each money field to the wording it saw rather than to who
+is asking whom for the money. (Contracts and receipts have no money fields, so their 0.0 means n/a.)
 
 - **Decision:** no change to the SFT data before the GRPO runs. GRPO rewards every grounded field it finds, so its
   money recall on test-large is the test of whether reinforcement learning fixes what SFT memorised. If it does not,

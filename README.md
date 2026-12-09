@@ -6,8 +6,8 @@ An extension of [ClearCase](https://github.com/hrushh22/ClearCase), which turns 
 This repository adds the model behind it: data, post-training (SFT, then GRPO on a citation-grounding reward),
 evaluation and serving.
 
-**Status:** in progress. Baselines are measured; fine-tuned models are training. Their rows appear when a script has
-written them to `results/`.
+**Status:** in progress. Baselines, the scorer check and the first fine-tuned model (Qwen3-1.7B + SFT) are done; the
+4B and the GRPO runs are training. Their rows appear when a script has written them to `results/`.
 
 **[Try the results explorer →](https://hrushh22.github.io/CaseTune/)** See what each system returned on the same sources, with every quote highlighted.
 
@@ -42,6 +42,33 @@ Hosted models run on free quotas, so they were scored on fewer cases. All rows b
 - The untrained 4B model finds many facts but also returns many that were never asked for, and 30% of its
   answers on unseen case sources are not usable as the requested JSON.
 - The large hosted model is the bar to approach.
+
+**What fine-tuning shows so far**
+- SFT takes Qwen3-1.7B from below the untrained 4B to 0.837 on unseen templates: +0.298 over the 4B on the same 12
+  cases, with a confidence interval far from zero. On case sources every quote it gives is on the source it cites,
+  and 99.7% of its answers are valid JSON.
+- It is still 0.10 short of the hosted 27B model.
+- Its weak spot is money: it finds 52% of the amounts on unseen templates, fewer than the untrained 4B (63%), the only
+  kind of field where fine-tuning lost ground. A third of the misses are the right amount under the wrong field: a
+  demand read as an offer, an offer as a lien. GRPO is the next test of this ([details](decisions.md)).
+
+**Can the scorer be trusted?** Free-text values, such as a diagnosis, can be worded differently and still mean the
+same thing; the scorer decides that with a fuzzy-match rule. A person labeled 65 such value pairs, sampled across
+similarity levels, without seeing either automatic verdict. The scorer agreed with the person on 84.6% of them (Cohen's
+κ 0.69), an LLM judge (Qwen3.8-27B) on 83.1% (κ 0.66). The cheap rule is as reliable as the LLM judge, so the scores
+above need no LLM.
+
+## What failed
+- **12 GPU hours lost to NaN.** The first 1.7B SFT run trained in float16 without a loss scaler. One overflowing step at
+  step 1,200 turned every LoRA weight into NaN, and all 1,896 answers came out as `!!!!`: `!` is token 0, which argmax
+  picks when every logit is NaN. Training now uses mixed precision, whose loss scaler skips such a step, and a guard
+  stops a run at the first NaN weight, before it overwrites a good checkpoint.
+- **The fix failed at step 1.** TRL stores a 4-bit model's LoRA weights in bfloat16, which a T4 GPU lacks and the
+  float16 loss scaler refuses. The weights are cast back to float32 after the trainer is built.
+- **Free GPU time runs out mid-run.** Colab's free GPU allowance ended during the 4B run, and Kaggle gives 30 GPU hours a
+  week. Runs now pause at a set time with a checkpoint of their last step and continue in the next session.
+
+Each of these is written up with its evidence in [decisions](decisions.md).
 
 ## How it works
 ```mermaid

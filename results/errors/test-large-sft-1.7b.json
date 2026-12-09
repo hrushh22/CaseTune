@@ -1,0 +1,273 @@
+{
+ "mistakes_by_category": {
+  "missed": 309,
+  "invented_field": 199,
+  "wrong_value": 47,
+  "quote_does_not_state_value": 6,
+  "extra_value": 5,
+  "invalid_json": 2
+ },
+ "mistakes_by_field": {
+  "billed_amount": 97,
+  "offer_amount": 54,
+  "demand_amount": 51,
+  "lien_amount": 50,
+  "service_date": 47,
+  "filing_deadline": 39,
+  "provider_name": 38,
+  "client_name": 33,
+  "policy_limit": 27,
+  "prior_condition": 24,
+  "incident_date": 24,
+  "lost_wages": 16,
+  "diagnosis": 13,
+  "defendant_name": 11,
+  "lienholder_name": 10,
+  "performed_procedure": 8,
+  "insurer_name": 8,
+  "recommended_procedure": 5,
+  "incident_description": 4,
+  "claim_number": 4,
+  "icd10_code": 3
+ },
+ "worst": [
+  {
+   "unit_id": "test-large-0007/10-demand",
+   "scan": false,
+   "text": "Proposal to Resolve Claim\n> Interpreter services were not required.\n> An earlier matter, ZZ-186980, has no bearing here.\n> We represent Sofia Abernathy in this matter.\n> Pages may be missing; call if so.\n> Warm regards from our team.\n> Interpreter services were not required.\n> Reply requested no later than 2024-11-13.\n> Earnings missed .... $16,016.10\n> Opening figure put to the carrier: $243,500\n> Quote PL-31-659646 on all correspondence about this loss.\n> Sum of all line items .... $19,409.35\n> Warm regards from our team.",
+   "mistakes": [
+    [
+     "invented_field",
+     "filing_deadline=2024-11-13"
+    ],
+    [
+     "invented_field",
+     "offer_amount=243500.00"
+    ],
+    [
+     "missed",
+     "lost_wages=16016.10 | > Earnings missed .... $16,016.10"
+    ],
+    [
+     "missed",
+     "demand_amount=243500.00 | > Opening figure put to the carrier: $243,500"
+    ],
+    [
+     "missed",
+     "billed_amount=19409.35 | > Sum of all line items .... $19,409.35"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0032/09-lien",
+   "scan": false,
+   "text": "Statement of Reimbursement Interest\n1. Reimbursement claimant - Keystone Meridian Benefits\n2. We seek reimbursement of $9,550.89 from any recovery.\n3. Body shop quoted $1,885.30 for the bumper.\n4. Name of injured party - Ines Merriweather\n5. Copying charge for this chart: $21.98\n6. The matter remains under review.\n7. She reports the accident occurred 8/5/2023.",
+   "mistakes": [
+    [
+     "extra_value",
+     "client_name=Keystone Meridian Benefits"
+    ],
+    [
+     "invented_field",
+     "demand_amount=9550.89"
+    ],
+    [
+     "invented_field",
+     "billed_amount=1885.30"
+    ],
+    [
+     "missed",
+     "lienholder_name=Keystone Meridian Benefits | 1. Reimbursement claimant - Keystone Meridian Benefits"
+    ],
+    [
+     "missed",
+     "lien_amount=9550.89 | 2. We seek reimbursement of $9,550.89 from any recovery."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0006/13-note",
+   "scan": false,
+   "text": "Quick update for the file\n> Calendar has been updated accordingly.\n> Loss date .... 23 Mar 2025\n> Patient is a candidate for left shoulder rotator cuff repair.\n> Old records, predating the loss, show migraine headaches.\n> Reply requested no later than 14 Jul 2025.\n> An earlier matter, ZZ-443529, has no bearing here.\n> Copying charge for this chart: $37.46\n> The most we can extend at this time is $208,000.",
+   "mistakes": [
+    [
+     "invented_field",
+     "filing_deadline=2025-07-14"
+    ],
+    [
+     "invented_field",
+     "billed_amount=37.46"
+    ],
+    [
+     "invented_field",
+     "lien_amount=208000.00"
+    ],
+    [
+     "missed",
+     "offer_amount=208000.00 | > The most we can extend at this time is $208,000."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0008/06-bill",
+   "scan": false,
+   "text": "Patient Account Summary\n> Body shop quoted $6,017.90 for the bumper.\n> Calendar has been updated accordingly.\n> An earlier matter, ZZ-604437, has no bearing here.\n> ICD entry S83.242A recorded for left knee medial meniscus tear.\n> Gait was steady and mood was appropriate.\n> Payments and adjustments .... $2,826.72\n> 2024-12-04: patient presented and was examined.\n> Care was rendered by Wrenfield Urgent Care.\n> Charges accrued with Wrenfield Urgent Care now stand at $18,000.58.",
+   "mistakes": [
+    [
+     "quote_does_not_state_value",
+     "billed_amount=18000.58 | quote: > Care was rendered by Wrenfield Urgent Care."
+    ],
+    [
+     "missed",
+     "icd10_code=S83.242A | > ICD entry S83.242A recorded for left knee medial meniscus tear."
+    ],
+    [
+     "missed",
+     "diagnosis=left knee medial meniscus tear | > ICD entry S83.242A recorded for left knee medial meniscus tear."
+    ],
+    [
+     "missed",
+     "service_date=2024-12-04 | > 2024-12-04: patient presented and was examined."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0008/10-demand",
+   "scan": false,
+   "text": "Proposal to Resolve Claim\n| Payments and adjustments .... $4,545.25 |\n| Income forfeited during the absence amounts to $1,968.09. |\n| The matter remains under review. |\n| Phone tag with the front desk again. |\n| The policyholder in question is Talia Fontaine. |\n| Account of events - Talia had the right of way on Beacon Way when Talia Fontaine swung left in front of them at Station Parkway. |\n| Phone tag with the front desk again. |\n| Nothing herein waives any right or defense. |\n| The matter remains under review. |\n| Warm regards from our team. |\n| Gait was steady and mood was appropriate. |\n| Pages may be missing; call if so. |\n| Calendar has been updated accordingly. |\n| Phone tag with the front desk again. |\n| Gait was steady and mood was appropriate. |\n| Our client will resolve all claims upon payment of $410,500. |\n| Reply requested no later than 12/19/2025. |\n| Phone tag with the front desk again. |\n| Interpreter services were not required. |\n| Gait was steady and mood was appropriate. |\n| CLM REF ND-49-320738 |\n| Gait was steady and mood was appropriate. |\n| Warm regards from our team. |\n| Calendar has been updated accordingly. |\n| Nothing herein waives any right or defense. |\n| Interpreter services were not required. |",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Our client"
+    ],
+    [
+     "invented_field",
+     "lien_amount=410500.00"
+    ],
+    [
+     "missed",
+     "lost_wages=1968.09 | | Income forfeited during the absence amounts to $1,968.09. |"
+    ],
+    [
+     "missed",
+     "demand_amount=410500.00 | | Our client will resolve all claims upon payment of $410,500. |"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0009/09-lien",
+   "scan": true,
+   "text": "Statement of Reimbursement Interest\n|Warmregardsfromourteam.|\n|We seek reimbursement of $5,487.50 from any recovery.|\n|Lossdate..2024-10-07|\n|Reimbursement claimant-Keystone Meridian Benefits|\n|Printed2025-07-101\n|Gait was steady and moodwasappropriate.|",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Keystone Meridian"
+    ],
+    [
+     "missed",
+     "lien_amount=5487.50 | |We seek reimbursement of $5,487.50 from any recovery.|"
+    ],
+    [
+     "missed",
+     "incident_date=2024-10-07 | |Lossdate..2024-10-07|"
+    ],
+    [
+     "missed",
+     "lienholder_name=Keystone Meridian Benefits | |Reimbursement claimant-Keystone Meridian Benefits|"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0009/12-note",
+   "scan": false,
+   "text": "Quick update for the file\n1. Per-claimant ceiling .... $100,000.00 (aggregate $200,000)\n2. Loss date .... 7 Oct 2024\n3. Interpreter services were not required.\n4. The matter remains under review.\n5. The most we can extend at this time is $65,750.00.\n6. Charges accrued with Westmarch Imaging now stand at $1,922.56.",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Per-claimant"
+    ],
+    [
+     "wrong_value",
+     "provider_name: said Westmarth Imaging, source says Westmarch Imaging"
+    ],
+    [
+     "missed",
+     "policy_limit=100000.00 | 1. Per-claimant ceiling .... $100,000.00 (aggregate $200,000)"
+    ],
+    [
+     "missed",
+     "offer_amount=65750.00 | 5. The most we can extend at this time is $65,750.00."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0016/08-coverage",
+   "scan": false,
+   "text": "Response to Request for Declarations\n> An earlier matter, ZZ-719231, has no bearing here.\n> CLM REF PS-37-986219\n> Interpreter services were not required.\n> Correspondence from Lanternfield Mutual follows.\n> Per-claimant ceiling .... $500,000.00 (aggregate $1,000,000)\n> The matter remains under review.\n> Loss date .... 2024-03-29\n> The policyholder in question is Kofi Merriweather.\n> Payments and adjustments .... $8,327.04",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Kofi Merriweather"
+    ],
+    [
+     "missed",
+     "policy_limit=500000.00 | > Per-claimant ceiling .... $500,000.00 (aggregate $1,000,000)"
+    ],
+    [
+     "missed",
+     "incident_date=2024-03-29 | > Loss date .... 2024-03-29"
+    ],
+    [
+     "missed",
+     "defendant_name=Kofi Merriweather | > The policyholder in question is Kofi Merriweather."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0017/09-lien",
+   "scan": false,
+   "text": "Statement of Reimbursement Interest\n1. Loss date .... 01/04/2025\n2. Phone tag with the front desk again.\n3. Return visit pencilled in for 08/24/2025.\n4. Reimbursement claimant - Keystone Meridian Benefits\n5. Body shop quoted $2,127.75 for the bumper.\n6. We represent Kofi Bouchard in this matter.\n7. Keystone Meridian Benefits has a recovery interest presently valued at $11,210.95.\n8. Collision deductible on the policy: $547.95",
+   "mistakes": [
+    [
+     "extra_value",
+     "client_name=Keystone Meridian Benefits"
+    ],
+    [
+     "invented_field",
+     "billed_amount=2127.75"
+    ],
+    [
+     "invented_field",
+     "provider_name=Keystone Meridian Benefits"
+    ],
+    [
+     "missed",
+     "lienholder_name=Keystone Meridian Benefits | 4. Reimbursement claimant - Keystone Meridian Benefits"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0021/13-note",
+   "scan": false,
+   "text": "Quick update for the file\n> Our client will resolve all claims upon payment of $275,500.00.\n> Warm regards from our team.\n> Printed March 29, 2025\n> DOB .... December 30, 1983\n> Phone tag with the front desk again.\n> We seek reimbursement of 7,718.39 from any recovery.\n> Patient is a candidate for right shoulder arthroscopy with labral repair.",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Our client"
+    ],
+    [
+     "wrong_value",
+     "lien_amount: said 275500.00, source says 7718.39"
+    ],
+    [
+     "invented_field",
+     "lost_wages=7718.39"
+    ],
+    [
+     "missed",
+     "demand_amount=275500.00 | > Our client will resolve all claims upon payment of $275,500.00."
+    ]
+   ]
+  }
+ ]
+}

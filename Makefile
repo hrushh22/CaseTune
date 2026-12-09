@@ -24,7 +24,7 @@ data:
 	uv run --group kaggle --group ocr --group data dvc repro
 
 # The results explorer's sample; each system is a folder of <split>.jsonl predictions.
-SITE_SYSTEMS = "Qwen3-4B untrained=runs/base-4b" "Qwen3.8-27B hosted=runs/api-qwen3.8-27b" \
+SITE_SYSTEMS = "Qwen3-1.7B + SFT=runs/sft-2b" "Qwen3-4B untrained=runs/base-4b" "Qwen3.8-27B hosted=runs/api-qwen3.8-27b" \
 	"Keyword rules=runs/keywords" "ClearCase rules=runs/rules"
 
 site:

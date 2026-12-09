@@ -93,6 +93,7 @@ def test_a_job_can_run_on_another_machine_and_restart(tmp_path: Path) -> None:
     assert 'os.environ.get("CASETUNE_WORK", "/kaggle/working")' in text
     assert 'Path(WORK, "adapter", "adapter_config.json").exists()' in text  # finished training is not redone
     assert "job-status.json" in text
+    assert 'os.environ.get("CASETUNE_HOURS"' in text  # a machine with shorter sessions sets its own budget
 
 
 def test_a_lightning_run_fits_in_a_free_session() -> None:
@@ -103,3 +104,12 @@ def test_a_lightning_run_fits_in_a_free_session() -> None:
     lightning = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(lightning)  # needs no lightning-sdk until a run starts
     assert lightning.SESSION_HOURS == 4.0
+
+
+def test_the_studio_chain_script_parses_and_reads_each_jobs_file() -> None:
+    import subprocess
+
+    script = Path(__file__).parents[1] / "scripts" / "lightning_chain.sh"
+    subprocess.run(["bash", "-n", str(script)], check=True)
+    text = script.read_text()
+    assert '"$SRC/jobs/$job.py"' in text and "CASETUNE_HOURS=" in text and "on_start.sh" in text

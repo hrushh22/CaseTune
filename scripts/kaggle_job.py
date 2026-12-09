@@ -48,7 +48,7 @@ from pathlib import Path
 
 REPO, COMMIT, PACKAGES, STEPS, RESUME, BUDGET = json.loads({payload!r})
 CLEARCASE = "https://github.com/hrushh22/ClearCase.git"
-DEADLINE = time.time() + BUDGET
+DEADLINE = time.time() + float(os.environ.get("CASETUNE_HOURS", BUDGET / 3600)) * 3600  # a machine may say less
 PAUSED = 75  # a step that hit its time limit and saved a checkpoint to continue from
 inputs = Path(os.environ.get("CASETUNE_INPUT", "/kaggle/input"))  # Kaggle's folders, unless another machine says
 WORK = os.environ.get("CASETUNE_WORK", "/kaggle/working")

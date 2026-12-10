@@ -113,3 +113,24 @@ def test_the_studio_chain_script_parses_and_reads_each_jobs_file() -> None:
     subprocess.run(["bash", "-n", str(script)], check=True)
     text = script.read_text()
     assert '"$SRC/jobs/$job.py"' in text and "CASETUNE_HOURS=" in text and "on_start.sh" in text
+
+
+def test_a_serving_rerun_redoes_only_the_parts_that_failed(tmp_path: Path) -> None:
+    from casetune.serve.run import done_before
+
+    for name in ("casetune-q4_k_m.gguf", "serving-fp16.json"):
+        (tmp_path / name).write_text("{}")
+    assert done_before(tmp_path, "GGUF export", clearcase=False)
+    assert done_before(tmp_path, "vLLM fp16", clearcase=False)
+    assert not done_before(tmp_path, "vLLM fp16", clearcase=True)  # its ClearCase run is still missing
+    (tmp_path / "clearcase-casetune-test.json").write_text("{}")
+    assert done_before(tmp_path, "vLLM fp16", clearcase=True)
+    assert not done_before(tmp_path, "vLLM 4bit", clearcase=True)
+
+
+def test_serving_installs_the_4bit_plugin_and_a_tested_vllm(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("serve", "m", "2b", None)
+    job.write_job(tmp_path, name, sources, steps, "abc123")
+    text = (tmp_path / "job.py").read_text()
+    # vLLM 0.35 moved bitsandbytes into a plugin
+    assert 'vllm = ["vllm==0.35.0", "vllm-bnb-plugin", "bitsandbytes"]' in text

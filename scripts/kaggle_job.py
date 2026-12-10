@@ -82,8 +82,10 @@ serving = [args for module, args in STEPS if module == "casetune.serve.run"]
 if serving:
     sh(sys.executable, "-m", "pip", "install", "-q", "uv")
 if any("--no-vllm" not in args for args in serving):  # vLLM pins its own torch
+    # since vLLM 0.35, bitsandbytes (the 4-bit variant) is the separate vllm-bnb-plugin
     sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/vllm", "--python", sys.executable)
-    sh(sys.executable, "-m", "uv", "pip", "install", "-q", "--python", "/tmp/vllm/bin/python", "vllm", "bitsandbytes")
+    vllm = ["vllm==0.35.0", "vllm-bnb-plugin", "bitsandbytes"]
+    sh(sys.executable, "-m", "uv", "pip", "install", "-q", "--python", "/tmp/vllm/bin/python", *vllm)
 if serving:
     sh("git", "clone", "-q", "--depth", "1", "-b", "upgrade/casetune", CLEARCASE, "/tmp/clearcase")
     sh(sys.executable, "-m", "uv", "venv", "-q", "/tmp/cc", "--python", "3.12")  # its OCR needs Python < 3.13

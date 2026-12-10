@@ -133,6 +133,17 @@ def attempt(what: str, step: Callable[[], None], out: Path) -> bool:
         return False
 
 
+def done_before(out: Path, part: str, clearcase: bool) -> bool:
+    """A part whose results a run on this machine already wrote: a rerun after one part failed redoes only that one."""
+    if part == "GGUF export":
+        return (out / "casetune-q4_k_m.gguf").exists()
+    variant = part.removeprefix("vLLM ")
+    finished = (out / f"serving-{variant}.json").exists()
+    if variant == "fp16" and clearcase:  # the ClearCase run is part of the fp16 measurement
+        finished &= (out / "clearcase-casetune-test.json").exists()
+    return finished
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", required=True)
@@ -153,15 +164,23 @@ def main(argv: list[str] | None = None) -> None:
     subprocess.run([*merge, "--model", args.model, "--adapter", args.adapter, "--out", str(merged)], check=True)
     args.out.mkdir(parents=True, exist_ok=True)
     units = read(args.units / "test-large.jsonl")
+    (args.out / "serve-errors.json").unlink(missing_ok=True)  # parts that failed before are tried again below
     ok = True
+
+    def run(what: str, step: Callable[[], None]) -> bool:
+        if done_before(args.out, what, bool(args.clearcase)):
+            print(f"skipping {what}: its results are already in {args.out}", flush=True)
+            return True
+        return attempt(what, step, args.out)
+
     if args.gguf:
-        ok &= attempt("GGUF export", lambda: export_gguf(merged, args.out), args.out)
+        ok &= run("GGUF export", lambda: export_gguf(merged, args.out))
     if args.no_vllm:
         if args.clearcase:
             ok &= attempt("ClearCase rules", lambda: clearcase_eval(args, with_model=False), args.out)
     else:
         for variant in VARIANTS:
-            ok &= attempt(f"vLLM {variant}", partial(measure, args, merged, variant, units), args.out)
+            ok &= run(f"vLLM {variant}", partial(measure, args, merged, variant, units))
     if not ok or (args.out / "serve-errors.json").exists():  # the ClearCase run inside a measurement records its own
         raise SystemExit("some parts failed: see serve-errors.json")
 

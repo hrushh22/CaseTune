@@ -10,12 +10,15 @@
 #
 # Inputs come from the teamspace Drive (uploads/casetune): jobs/<job>.py (kaggle_job.py's job files), inputs/data
 # (the data job's output) and inputs/sft-2b/adapter. Outputs stay in this Studio, in casetune/<job>/work.
+# jobs.txt on the Drive, if there, lists the jobs to run; a newer copy of this script on the Drive replaces the
+# installed one at the next start, so changes need no new install.
 set -u
 SRC=/teamspace/uploads/casetune
 STUDIO=/teamspace/studios/this_studio
 HERE=$STUDIO/casetune
 SESSION_HOURS=4
 JOBS="grpo-2b serve-2b grpo-2b-noground"
+[ -s "$SRC/jobs.txt" ] && JOBS=$(cat "$SRC/jobs.txt")
 
 if [ "${1:-}" = install ]; then
     mkdir -p "$HERE" "$STUDIO/.lightning_studio"
@@ -28,6 +31,9 @@ if [ "${1:-}" = install ]; then
     exit 0
 fi
 
+if [ -s "$SRC/lightning_chain.sh" ] && ! cmp -s "$SRC/lightning_chain.sh" "$HERE/chain.sh"; then
+    cp "$SRC/lightning_chain.sh" "$HERE/chain.sh" && exec bash "$HERE/chain.sh"
+fi
 exec >> "$HERE/chain.log" 2>&1
 start=$(( $(date +%s) - $(cut -d. -f1 /proc/uptime) ))  # the session began when this machine booted
 PY=$(cat "$HERE/python")
@@ -45,6 +51,7 @@ for job in $JOBS; do
     [ -d "$dir/input/data" ] || cp -r "$SRC/inputs/data" "$dir/input/data"
     case $job in
         serve-*) adapter=$HERE/${job/serve/grpo}/work/adapter need=3.2 ;;  # serving measures the GRPO model
+        clearcase-*) adapter=$HERE/${job/clearcase/grpo}/work/adapter need=1.0 ;;  # ClearCase with it, only
         *) adapter=$SRC/inputs/sft-2b/adapter need=1.0 ;;                  # GRPO starts from the SFT model
     esac
     rm -rf "$dir/input/model" && mkdir -p "$dir/input/model" && cp -r "$adapter" "$dir/input/model/adapter"

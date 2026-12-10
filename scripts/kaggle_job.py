@@ -140,6 +140,11 @@ def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list
         args += ["--vllm-python", "/tmp/vllm/bin/python", "--gguf"]
         args += ["--clearcase", "/tmp/clearcase", "--clearcase-python", "/tmp/cc/bin/python"]
         return f"casetune-serve-{size}", [DATA_JOB, f"{USER}/casetune-grpo-{size}"], [["casetune.serve.run", args]]
+    if job == "clearcase":  # ClearCase with the GRPO model again, e.g. after a fix on its upgrade/casetune branch
+        args = ["--model", model, "--adapter", "{adapter}", "--units", "{units}", "--out", "{out}"]
+        args += ["--vllm-python", "/tmp/vllm/bin/python", "--only-clearcase"]
+        args += ["--clearcase", "/tmp/clearcase", "--clearcase-python", "/tmp/cc/bin/python"]
+        return f"casetune-clearcase-{size}", [DATA_JOB, f"{USER}/casetune-grpo-{size}"], [["casetune.serve.run", args]]
     if job == "servecheck":  # the serving job's merge, GGUF and ClearCase steps on a CPU, with the SFT adapter
         args = ["--model", model, "--adapter", "{adapter}", "--units", "{units}", "--out", "{out}"]
         args += ["--gguf", "--no-vllm", "--clearcase", "/tmp/clearcase", "--clearcase-python", "/tmp/cc/bin/python"]
@@ -191,7 +196,7 @@ def write_job(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("job", choices=["baseline", "sft", "grpo", "serve", "servecheck", "probe", "predict"])
+    ap.add_argument("job", choices=["baseline", "sft", "grpo", "serve", "clearcase", "servecheck", "probe", "predict"])
     ap.add_argument("--model", required=True)
     ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
     ap.add_argument("--ablate", choices=["grounding"])

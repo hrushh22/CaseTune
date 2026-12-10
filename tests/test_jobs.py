@@ -134,3 +134,17 @@ def test_serving_installs_the_4bit_plugin_and_a_tested_vllm(tmp_path: Path) -> N
     text = (tmp_path / "job.py").read_text()
     # vLLM 0.35 moved bitsandbytes into a plugin
     assert 'vllm = ["vllm==0.35.0", "vllm-bnb-plugin", "bitsandbytes"]' in text
+
+
+def test_clearcase_can_run_again_alone_with_the_grpo_model(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("clearcase", "m", "2b", None)
+    assert name == "casetune-clearcase-2b" and sources[-1].endswith("casetune-grpo-2b")
+    assert "--only-clearcase" in steps[0][1] and "--gguf" not in steps[0][1]
+    job.write_job(tmp_path, name, sources, steps, "abc123")
+    compile((tmp_path / "job.py").read_text(), name, "exec")
+
+
+def test_the_lightning_chain_takes_its_job_list_and_updates_from_the_drive() -> None:
+    script = (Path(__file__).parents[1] / "scripts" / "lightning_chain.sh").read_text()
+    assert '"$SRC/jobs.txt"' in script and 'cmp -s "$SRC/lightning_chain.sh"' in script
+    assert "clearcase-*) adapter=$HERE/${job/clearcase/grpo}/work/adapter" in script

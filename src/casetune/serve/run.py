@@ -16,8 +16,9 @@ import sys
 import tempfile
 import time
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
 
@@ -79,14 +80,31 @@ def clearcase_eval(args: argparse.Namespace, with_model: bool = True) -> None:
     for name, url in (("rules", ""), ("casetune", BASE_URL))[: 2 if with_model else 1]:
         out = args.out.resolve() / f"clearcase-{name}-test.json"
         command = [args.clearcase_python, "-m", "evals", "run", "--split", "test", "--ocr", "real", "--no-qa"]
+        if args.only_clearcase:  # ClearCase's eval has this from its fix of how CaseTune's fields become facts
+            command += ["--dump-facts", str(args.out.resolve() / f"facts-{name}")]
         env = {**os.environ, "CASETUNE_URL": url, "PYTHONPATH": ""}
         subprocess.run([*command, "--out", str(out)], cwd=args.clearcase / "backend", env=env, check=True)
 
 
-def measure(args: argparse.Namespace, merged: Path, variant: str, units: list[Unit]) -> None:
+@contextmanager
+def serving(args: argparse.Namespace, merged: Path, variant: str) -> Iterator[None]:
     server = subprocess.Popen(server_command(args.vllm_python, merged, variant))
     try:
         wait_until_healthy(server)
+        yield
+    finally:
+        server.terminate()
+        server.wait(timeout=120)
+
+
+def clearcase_only(args: argparse.Namespace, merged: Path) -> None:
+    """ClearCase's pipeline reading through the fp16 server, without the serving benchmark."""
+    with serving(args, merged, "fp16"):
+        clearcase_eval(args)
+
+
+def measure(args: argparse.Namespace, merged: Path, variant: str, units: list[Unit]) -> None:
+    with serving(args, merged, variant):
         with tempfile.TemporaryDirectory() as cache:
             predictions = answers(units, Path(cache))
         served = args.out / f"served-{variant}"
@@ -100,9 +118,6 @@ def measure(args: argparse.Namespace, merged: Path, variant: str, units: list[Un
         print(json.dumps(result, indent=1), flush=True)
         if args.clearcase and variant == "fp16":
             attempt(f"ClearCase with the {variant} server", lambda: clearcase_eval(args), args.out)
-    finally:
-        server.terminate()
-        server.wait(timeout=120)
 
 
 def export_gguf(merged: Path, out: Path) -> None:
@@ -157,7 +172,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--clearcase", type=Path, help="a ClearCase checkout with CaseTune support")
     ap.add_argument("--clearcase-python", default=sys.executable)
     ap.add_argument("--no-vllm", action="store_true", help="a CPU rehearsal: merge, GGUF and ClearCase's rules only")
+    ap.add_argument("--only-clearcase", action="store_true", help="ClearCase's rules and its run with the model, only")
     args = ap.parse_args(argv)
+    if args.only_clearcase and not args.clearcase:
+        ap.error("--only-clearcase needs --clearcase")
 
     merged = Path(tempfile.mkdtemp()) / "merged"
     merge = [sys.executable, "-m", "casetune.serve.merge"]
@@ -173,14 +191,18 @@ def main(argv: list[str] | None = None) -> None:
             return True
         return attempt(what, step, args.out)
 
-    if args.gguf:
-        ok &= run("GGUF export", lambda: export_gguf(merged, args.out))
-    if args.no_vllm:
-        if args.clearcase:
-            ok &= attempt("ClearCase rules", lambda: clearcase_eval(args, with_model=False), args.out)
+    if args.only_clearcase:  # e.g. after a fix in ClearCase: its two runs again, nothing else
+        ok &= attempt("ClearCase rules", lambda: clearcase_eval(args, with_model=False), args.out)
+        ok &= attempt("ClearCase with the fp16 server", lambda: clearcase_only(args, merged), args.out)
     else:
-        for variant in VARIANTS:
-            ok &= run(f"vLLM {variant}", partial(measure, args, merged, variant, units))
+        if args.gguf:
+            ok &= run("GGUF export", lambda: export_gguf(merged, args.out))
+        if args.no_vllm:
+            if args.clearcase:
+                ok &= attempt("ClearCase rules", lambda: clearcase_eval(args, with_model=False), args.out)
+        else:
+            for variant in VARIANTS:
+                ok &= run(f"vLLM {variant}", partial(measure, args, merged, variant, units))
     if not ok or (args.out / "serve-errors.json").exists():  # the ClearCase run inside a measurement records its own
         raise SystemExit("some parts failed: see serve-errors.json")
 

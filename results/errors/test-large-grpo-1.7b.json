@@ -1,0 +1,277 @@
+{
+ "mistakes_by_category": {
+  "missed": 271,
+  "invented_field": 191,
+  "wrong_value": 47,
+  "quote_does_not_state_value": 7,
+  "extra_value": 6,
+  "invalid_json": 4
+ },
+ "mistakes_by_field": {
+  "billed_amount": 96,
+  "lien_amount": 55,
+  "offer_amount": 55,
+  "demand_amount": 51,
+  "filing_deadline": 39,
+  "service_date": 35,
+  "provider_name": 34,
+  "policy_limit": 24,
+  "prior_condition": 23,
+  "client_name": 20,
+  "incident_date": 17,
+  "lost_wages": 16,
+  "diagnosis": 10,
+  "lienholder_name": 9,
+  "defendant_name": 9,
+  "insurer_name": 9,
+  "performed_procedure": 6,
+  "incident_description": 5,
+  "recommended_procedure": 4,
+  "claim_number": 3,
+  "icd10_code": 2
+ },
+ "worst": [
+  {
+   "unit_id": "test-large-0007/10-demand",
+   "scan": false,
+   "text": "Proposal to Resolve Claim\n> Interpreter services were not required.\n> An earlier matter, ZZ-186980, has no bearing here.\n> We represent Sofia Abernathy in this matter.\n> Pages may be missing; call if so.\n> Warm regards from our team.\n> Interpreter services were not required.\n> Reply requested no later than 2024-11-13.\n> Earnings missed .... $16,016.10\n> Opening figure put to the carrier: $243,500\n> Quote PL-31-659646 on all correspondence about this loss.\n> Sum of all line items .... $19,409.35\n> Warm regards from our team.",
+   "mistakes": [
+    [
+     "invented_field",
+     "filing_deadline=2024-11-13"
+    ],
+    [
+     "invented_field",
+     "offer_amount=243500.00"
+    ],
+    [
+     "missed",
+     "lost_wages=16016.10 | > Earnings missed .... $16,016.10"
+    ],
+    [
+     "missed",
+     "demand_amount=243500.00 | > Opening figure put to the carrier: $243,500"
+    ],
+    [
+     "missed",
+     "billed_amount=19409.35 | > Sum of all line items .... $19,409.35"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0009/09-lien",
+   "scan": true,
+   "text": "Statement of Reimbursement Interest\n|Warmregardsfromourteam.|\n|We seek reimbursement of $5,487.50 from any recovery.|\n|Lossdate..2024-10-07|\n|Reimbursement claimant-Keystone Meridian Benefits|\n|Printed2025-07-101\n|Gait was steady and moodwasappropriate.|",
+   "mistakes": [
+    [
+     "invented_field",
+     "demand_amount=5487.50"
+    ],
+    [
+     "invented_field",
+     "client_name=Keystone Meridian"
+    ],
+    [
+     "missed",
+     "lien_amount=5487.50 | |We seek reimbursement of $5,487.50 from any recovery.|"
+    ],
+    [
+     "missed",
+     "incident_date=2024-10-07 | |Lossdate..2024-10-07|"
+    ],
+    [
+     "missed",
+     "lienholder_name=Keystone Meridian Benefits | |Reimbursement claimant-Keystone Meridian Benefits|"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0032/09-lien",
+   "scan": false,
+   "text": "Statement of Reimbursement Interest\n1. Reimbursement claimant - Keystone Meridian Benefits\n2. We seek reimbursement of $9,550.89 from any recovery.\n3. Body shop quoted $1,885.30 for the bumper.\n4. Name of injured party - Ines Merriweather\n5. Copying charge for this chart: $21.98\n6. The matter remains under review.\n7. She reports the accident occurred 8/5/2023.",
+   "mistakes": [
+    [
+     "extra_value",
+     "client_name=Keystone Meridian Benefits"
+    ],
+    [
+     "invented_field",
+     "demand_amount=9550.89"
+    ],
+    [
+     "invented_field",
+     "billed_amount=1885.30"
+    ],
+    [
+     "missed",
+     "lienholder_name=Keystone Meridian Benefits | 1. Reimbursement claimant - Keystone Meridian Benefits"
+    ],
+    [
+     "missed",
+     "lien_amount=9550.89 | 2. We seek reimbursement of $9,550.89 from any recovery."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0006/13-note",
+   "scan": false,
+   "text": "Quick update for the file\n> Calendar has been updated accordingly.\n> Loss date .... 23 Mar 2025\n> Patient is a candidate for left shoulder rotator cuff repair.\n> Old records, predating the loss, show migraine headaches.\n> Reply requested no later than 14 Jul 2025.\n> An earlier matter, ZZ-443529, has no bearing here.\n> Copying charge for this chart: $37.46\n> The most we can extend at this time is $208,000.",
+   "mistakes": [
+    [
+     "invented_field",
+     "filing_deadline=2025-07-14"
+    ],
+    [
+     "invented_field",
+     "billed_amount=37.46"
+    ],
+    [
+     "invented_field",
+     "lien_amount=208000.00"
+    ],
+    [
+     "missed",
+     "offer_amount=208000.00 | > The most we can extend at this time is $208,000."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0008/10-demand",
+   "scan": false,
+   "text": "Proposal to Resolve Claim\n| Payments and adjustments .... $4,545.25 |\n| Income forfeited during the absence amounts to $1,968.09. |\n| The matter remains under review. |\n| Phone tag with the front desk again. |\n| The policyholder in question is Talia Fontaine. |\n| Account of events - Talia had the right of way on Beacon Way when Talia Fontaine swung left in front of them at Station Parkway. |\n| Phone tag with the front desk again. |\n| Nothing herein waives any right or defense. |\n| The matter remains under review. |\n| Warm regards from our team. |\n| Gait was steady and mood was appropriate. |\n| Pages may be missing; call if so. |\n| Calendar has been updated accordingly. |\n| Phone tag with the front desk again. |\n| Gait was steady and mood was appropriate. |\n| Our client will resolve all claims upon payment of $410,500. |\n| Reply requested no later than 12/19/2025. |\n| Phone tag with the front desk again. |\n| Interpreter services were not required. |\n| Gait was steady and mood was appropriate. |\n| CLM REF ND-49-320738 |\n| Gait was steady and mood was appropriate. |\n| Warm regards from our team. |\n| Calendar has been updated accordingly. |\n| Nothing herein waives any right or defense. |\n| Interpreter services were not required. |",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Our client"
+    ],
+    [
+     "invented_field",
+     "lien_amount=410500.00"
+    ],
+    [
+     "missed",
+     "lost_wages=1968.09 | | Income forfeited during the absence amounts to $1,968.09. |"
+    ],
+    [
+     "missed",
+     "demand_amount=410500.00 | | Our client will resolve all claims upon payment of $410,500. |"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0009/12-note",
+   "scan": false,
+   "text": "Quick update for the file\n1. Per-claimant ceiling .... $100,000.00 (aggregate $200,000)\n2. Loss date .... 7 Oct 2024\n3. Interpreter services were not required.\n4. The matter remains under review.\n5. The most we can extend at this time is $65,750.00.\n6. Charges accrued with Westmarch Imaging now stand at $1,922.56.",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Per-claimant"
+    ],
+    [
+     "wrong_value",
+     "provider_name: said Westmarth Imaging, source says Westmarch Imaging"
+    ],
+    [
+     "missed",
+     "policy_limit=100000.00 | 1. Per-claimant ceiling .... $100,000.00 (aggregate $200,000)"
+    ],
+    [
+     "missed",
+     "offer_amount=65750.00 | 5. The most we can extend at this time is $65,750.00."
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0017/09-lien",
+   "scan": false,
+   "text": "Statement of Reimbursement Interest\n1. Loss date .... 01/04/2025\n2. Phone tag with the front desk again.\n3. Return visit pencilled in for 08/24/2025.\n4. Reimbursement claimant - Keystone Meridian Benefits\n5. Body shop quoted $2,127.75 for the bumper.\n6. We represent Kofi Bouchard in this matter.\n7. Keystone Meridian Benefits has a recovery interest presently valued at $11,210.95.\n8. Collision deductible on the policy: $547.95",
+   "mistakes": [
+    [
+     "extra_value",
+     "client_name=Keystone Meridian Benefits"
+    ],
+    [
+     "invented_field",
+     "billed_amount=2127.75"
+    ],
+    [
+     "invented_field",
+     "provider_name=Keystone Meridian Benefits"
+    ],
+    [
+     "missed",
+     "lienholder_name=Keystone Meridian Benefits | 4. Reimbursement claimant - Keystone Meridian Benefits"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0033/09-lien",
+   "scan": false,
+   "text": "Statement of Reimbursement Interest\n> Gait was steady and mood was appropriate.\n> Reimbursement claimant - Summitpath Health\n> Copying charge for this chart: $36.00\n> Summitpath Health has a recovery interest presently valued at $10,590.52.\n> Loss date .... 30 Dec 2024\n> We represent Amara Kettering in this matter.",
+   "mistakes": [
+    [
+     "extra_value",
+     "client_name=Summitpath Health"
+    ],
+    [
+     "missed",
+     "lienholder_name=Summitpath Health | > Reimbursement claimant - Summitpath Health"
+    ],
+    [
+     "missed",
+     "lien_amount=10590.52 | > Summitpath Health has a recovery interest presently valued at $10,590.52."
+    ],
+    [
+     "missed",
+     "incident_date=2024-12-30 | > Loss date .... 30 Dec 2024"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0034/09-lien",
+   "scan": false,
+   "text": "Statement of Reimbursement Interest\n| Nothing herein waives any right or defense. |\n| Injuries stem from the event of July 16, 2023. |\n| Reimbursement claimant - Summitpath Health |\n| Calendar has been updated accordingly. |\n| Printed April 1, 2024 |\n| We seek reimbursement of $4,157.73 from any recovery. |\n| Body shop quoted $1,272.33 for the bumper. |",
+   "mistakes": [
+    [
+     "invented_field",
+     "client_name=Summitpath Health"
+    ],
+    [
+     "invented_field",
+     "demand_amount=4157.73"
+    ],
+    [
+     "missed",
+     "lienholder_name=Summitpath Health | | Reimbursement claimant - Summitpath Health |"
+    ],
+    [
+     "missed",
+     "lien_amount=4157.73 | | We seek reimbursement of $4,157.73 from any recovery. |"
+    ]
+   ]
+  },
+  {
+   "unit_id": "test-large-0036/09-lien",
+   "scan": true,
+   "text": "Statement of Reimbursement Interest\n|Copying charge for this chart:$70.491\n|Phone tag with the front desk again.|\n|Printed3/22/2025|\n|Thematter remainsunderreview.|\n|Interpreter serviceswere not required.|\n|We seekreimbursement of $10,388.04fromanyrecovery.|\n|BenefitswerepaidbyKeystoneMeridianBenefits.|",
+   "mistakes": [
+    [
+     "invented_field",
+     "demand_amount=10388.04"
+    ],
+    [
+     "invented_field",
+     "insurer_name=Keystone Meridian Benefits"
+    ],
+    [
+     "missed",
+     "lien_amount=10388.04 | |We seekreimbursement of $10,388.04fromanyrecovery.|"
+    ],
+    [
+     "missed",
+     "lienholder_name=Keystone Meridian Benefits | |BenefitswerepaidbyKeystoneMeridianBenefits.|"
+    ]
+   ]
+  }
+ ]
+}

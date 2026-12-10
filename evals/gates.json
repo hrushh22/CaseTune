@@ -4,5 +4,10 @@
  "test-seen/sft-1.7b": {"grounded_f1": 0.98, "json_validity": 0.99},
  "contracts-test/sft-1.7b": {"grounded_f1": 0.62},
  "receipts-test/sft-1.7b": {"grounded_f1": 0.91},
- "test-large@12/sft-1.7b": {"grounded_f1": 0.84}
+ "test-large@12/sft-1.7b": {"grounded_f1": 0.84},
+ "test-large/grpo-1.7b": {"grounded_f1": 0.84, "citation_precision": 0.99, "json_validity": 0.98},
+ "test-seen/grpo-1.7b": {"grounded_f1": 0.98, "json_validity": 0.99},
+ "contracts-test/grpo-1.7b": {"grounded_f1": 0.75},
+ "receipts-test/grpo-1.7b": {"grounded_f1": 0.9},
+ "test-large@12/grpo-1.7b": {"grounded_f1": 0.85}
 }

@@ -25,6 +25,7 @@ The question: how close can a 2–4B model, trained with verifiable rewards, get
 | Keyword rules | 0.878 | 0.107 | — | — |
 | Qwen3-4B, 3 examples, untrained | 0.587 | 0.547 | 0.143 | 0.768 |
 | Qwen3-1.7B + SFT | 0.990 | 0.837 | 0.629 | 0.916 |
+| Qwen3-1.7B + SFT + GRPO | 0.988 | 0.847 | 0.756 | 0.914 |
 
 Hosted models run on free quotas, so they were scored on fewer cases. All rows below use the same 12 unseen cases (216 sources):
 
@@ -34,6 +35,7 @@ Hosted models run on free quotas, so they were scored on fewer cases. All rows b
 | Keyword rules | 0.113 | -0.439 [-0.471, -0.400] |
 | Qwen3-4B, 3 examples, untrained | 0.552 | — |
 | Qwen3-1.7B + SFT | 0.850 | +0.298 [+0.274, +0.324] |
+| Qwen3-1.7B + SFT + GRPO | 0.860 | +0.308 [+0.284, +0.331] |
 | Qwen3.8-27B (hosted), 3 examples | 0.950 | +0.398 [+0.375, +0.424] |
 <!-- results:end -->
 

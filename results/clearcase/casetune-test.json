@@ -1,0 +1,509 @@
+{
+ "config": "heuristic",
+ "split": "test",
+ "ocr": "real",
+ "commit": "2d3bbcf",
+ "generated_at": "2026-12-10T03:46:38+00:00",
+ "summary": {
+  "cases": 6,
+  "issue_recall": 0.7667,
+  "issue_recall_explicit": 0.7857,
+  "issue_recall_latent": 0.5,
+  "contradiction_recall": 0.5833,
+  "gap_recall": 0.8889,
+  "issue_precision": 0.5897,
+  "unplanned_findings": 16,
+  "kpi_accuracy": {
+   "case_value": 1.0,
+   "coverage": 1.0,
+   "specials": 1.0,
+   "firm_spend": 1.0,
+   "liens": 0.0
+  },
+  "stage_accuracy": 0.5,
+  "incident_date_accuracy": 1.0,
+  "key_fact_recall": 0.9846,
+  "seconds_per_case": 112.1,
+  "leaked_items": 0,
+  "ocr_cer_scan": 0.0009,
+  "ocr_cer_fax": 0.0684,
+  "llm_calls_per_case": 0.0,
+  "llm_tokens_per_case": 0
+ },
+ "cases": {
+  "test-01": {
+   "issues": {
+    "gold": {
+     "date_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "amount_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": false
+     },
+     "procedure_pending": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "treatment_gap": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "missing_records": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "waiting_chiro": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "records_without_bill": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 7,
+    "unplanned": [
+     "sequence: Medical entry dated before the incident"
+    ]
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": false
+   },
+   "stage": {
+    "got": "Treatment",
+    "want": "Negotiation",
+    "ok": false
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 23,
+    "found": 23,
+    "missed": [],
+    "extracted": 201,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "ocr": {
+    "scan": {
+     "errors": 3,
+     "chars": 1966
+    },
+    "fax": {
+     "errors": 19,
+     "chars": 181
+    }
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 106.3
+  },
+  "test-02": {
+   "issues": {
+    "gold": {
+     "limit_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "lien_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": false
+     },
+     "stated_absence": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": false
+     },
+     "bill_without_records": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "records_without_bill": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 8,
+    "unplanned": [
+     "procedure: Recommended lower back procedure: no record it was scheduled or performed",
+     "sequence: Medical entry dated before the incident",
+     "sequence: Medical entry dated before the incident",
+     "sequence: Medical entry dated before the incident",
+     "sequence: Medical entry dated before the incident"
+    ]
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": false
+   },
+   "stage": {
+    "got": "Treatment",
+    "want": "Treatment",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 19,
+    "found": 19,
+    "missed": [],
+    "extracted": 205,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "ocr": {
+    "scan": {
+     "errors": 1,
+     "chars": 1573
+    },
+    "fax": {
+     "errors": 27,
+     "chars": 428
+    }
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 115.53
+  },
+  "test-03": {
+   "issues": {
+    "gold": {
+     "limit_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "flagged_accounts": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "prior_injury": {
+      "group": "contradiction",
+      "difficulty": "latent",
+      "found": false
+     },
+     "overdue_request": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "imaging_missing": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 6,
+    "unplanned": [
+     "procedure: Recommended lower back procedure: no record it was scheduled or performed",
+     "sequence: Medical entry dated before the incident"
+    ]
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": false
+   },
+   "stage": {
+    "got": "Litigation",
+    "want": "Litigation",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 24,
+    "found": 23,
+    "missed": [
+     "discharge"
+    ],
+    "extracted": 220,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "ocr": {
+    "scan": {
+     "errors": 2,
+     "chars": 1542
+    },
+    "fax": {
+     "errors": 28,
+     "chars": 459
+    }
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 112.78
+  },
+  "test-04": {
+   "issues": {
+    "gold": {
+     "amount_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": false
+     },
+     "prior_injury": {
+      "group": "contradiction",
+      "difficulty": "latent",
+      "found": true
+     },
+     "treatment_gap": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "stated_absence": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": false
+     },
+     "bill_without_records": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 7,
+    "unplanned": [
+     "procedure: Recommended left shoulder procedure: no record it was scheduled or performed",
+     "sequence: Medical entry dated before the incident",
+     "sequence: Medical entry dated before the incident",
+     "sequence: Medical entry dated before the incident"
+    ]
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": false
+   },
+   "stage": {
+    "got": "Treatment",
+    "want": "Demand sent",
+    "ok": false
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 22,
+    "found": 22,
+    "missed": [],
+    "extracted": 208,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "ocr": {
+    "scan": {
+     "errors": 2,
+     "chars": 1557
+    },
+    "fax": {
+     "errors": 23,
+     "chars": 449
+    }
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 111.66
+  },
+  "test-05": {
+   "issues": {
+    "gold": {},
+    "reported": 4,
+    "unplanned": [
+     "procedure: Recommended left knee procedure: no record it was scheduled or performed",
+     "sequence: Medical entry dated before the incident",
+     "sequence: Medical entry dated before the incident",
+     "sequence: Medical entry dated before the incident"
+    ]
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": false
+   },
+   "stage": {
+    "got": "Treatment",
+    "want": "Treatment",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 20,
+    "found": 20,
+    "missed": [],
+    "extracted": 207,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "ocr": {
+    "scan": {
+     "errors": 2,
+     "chars": 1988
+    },
+    "fax": {
+     "errors": 15,
+     "chars": 186
+    }
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 113.49
+  },
+  "test-06": {
+   "issues": {
+    "gold": {
+     "lien_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": false
+     },
+     "date_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "flagged_accounts": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "procedure_pending": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "missing_records": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "waiting_chiro": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "overdue_request": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "imaging_missing": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 7,
+    "unplanned": []
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": false
+   },
+   "stage": {
+    "got": "Treatment",
+    "want": "Negotiation",
+    "ok": false
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 22,
+    "found": 21,
+    "missed": [
+     "discharge"
+    ],
+    "extracted": 193,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "ocr": {
+    "scan": {
+     "errors": 0,
+     "chars": 2027
+    },
+    "fax": {
+     "errors": 17,
+     "chars": 183
+    }
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 113.03
+  }
+ }
+}

@@ -51,6 +51,18 @@ Example: 4B SFT run 1 paused at step 1,097 of 1,980 after 3.75 h (loss 0.21 to 0
 Kaggle's quota resets. Why the pause design exists: see "What failed" in the [README](../README.md) and the
 [decisions](../decisions.md).
 
+## GPU time used so far
+Wall-clock time of each run, including start-up and package installs, from the runners' logs.
+
+| Run | Where | Hours |
+|---|---|---|
+| 4B SFT, to step 1,097 of 1,980 | Kaggle T4 | 3.75 |
+| 1.7B GRPO | Lightning T4 | 6.9 |
+| Serving (two runs: the 4-bit part was redone) | Lightning T4 | 1.0 |
+| 1.7B GRPO without the grounding reward (predictions unfinished) | Lightning T4 | 5.6 |
+
+The 1.7B SFT runs also ran on Kaggle, including about 12 hours lost to the NaN run described in the README.
+
 ## How to run each piece
 Kaggle (needs the Kaggle CLI and `KAGGLE_API_TOKEN`; `--dry-run` writes the job folder without submitting):
 ```bash

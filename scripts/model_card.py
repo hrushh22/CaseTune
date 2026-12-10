@@ -112,7 +112,7 @@ def card(name: str, model: str, repo: str) -> str:
             "",
             "Supervised fine-tuning with QLoRA on generated case files, then GRPO with a reward a program checks: "
             "valid JSON, right values, quotes that are on the page and state the value, and penalties for invented "
-            "fields, long quotes and duplicates. Free GPUs only (Kaggle and Colab T4). Details, including what did "
+            "fields, long quotes and duplicates. Free GPUs only (Kaggle and Lightning T4). Details, including what did "
             f"not work, are in [decisions.md]({REPO}/blob/main/decisions.md).",
             "",
             "## Limits",

@@ -6,8 +6,9 @@ An extension of [ClearCase](https://github.com/hrushh22/ClearCase), which turns 
 This repository adds the model behind it: data, post-training (SFT, then GRPO on a citation-grounding reward),
 evaluation and serving.
 
-**Status:** in progress. Baselines, the scorer check and the first fine-tuned model (Qwen3-1.7B + SFT) are done; the
-4B and the GRPO runs are training. Their rows appear when a script has written them to `results/`.
+**Status:** in progress. The 1.7B model is done (SFT, then GRPO) and so are the scorer check, serving and a first run
+inside ClearCase. Still to come: the 4B model, the run without the grounding reward, and ClearCase again with its
+fixes. Rows appear when a script has written them to `results/`.
 
 **[Try the results explorer →](https://hrushh22.github.io/CaseTune/)** See what each system returned on the same sources, with every quote highlighted.
 
@@ -80,6 +81,28 @@ The merged GRPO model served with vLLM 0.35.0 on one Tesla T4, 144 requests per 
 
 A llama.cpp build of the same model is `casetune-q4_k_m.gguf`: Q4_K_M of the GRPO 1.7B model, 1.1 GB (1,107,408,736 bytes). It is not stored in this repository. The predictions of both served variants are in `results/serving/` (gzipped); they are not published as separate systems, so the tables above are unchanged.
 
+## Inside ClearCase
+The first end-to-end run: ClearCase's own pipeline and scorer on its 6 test cases with real OCR, once with its built-in
+rules and once reading documents through the 1.7B GRPO model behind vLLM (fp16). Files: `results/clearcase/`.
+
+| | ClearCase rules | CaseTune, first run |
+|---|---|---|
+| Issue recall | 1.000 | 0.767 |
+| Issue precision | 1.000 | 0.590 |
+| Unplanned findings | 0 | 16 |
+| Lien accuracy | 1.000 | 0.000 |
+| Stage accuracy | 1.000 | 0.500 |
+| Key fact recall | 0.931 | 0.985 |
+| Seconds per case | 9.3 | 112.1 |
+
+The model found more of the key facts, yet ClearCase did worse with them. Much of that was how ClearCase turned the
+model's fields into its own facts (see "What failed"). The fix is on ClearCase's
+[`upgrade/casetune`](https://github.com/hrushh22/ClearCase/tree/upgrade/casetune) branch. Fed correct answers in
+CaseTune's format, it scores lien and stage accuracy 1.0, issue precision 1.0 and recall 0.80. That checks the mapping,
+not the model: the model has not been rerun through the fixed code yet. The 6 issues still missed (a missing document, a
+flagged account, a prior injury) have no field in CaseTune's schema. The rules' perfect score is on test cases they were
+tuned against, so it is not a fair ceiling.
+
 ## What failed
 - **12 GPU hours lost to NaN.** The first 1.7B SFT run trained in float16 without a loss scaler. One overflowing step at
   step 1,200 turned every LoRA weight into NaN, and all 1,896 answers came out as `!!!!`: `!` is token 0, which argmax
@@ -89,6 +112,11 @@ A llama.cpp build of the same model is `casetune-q4_k_m.gguf`: Q4_K_M of the GRP
   float16 loss scaler refuses. The weights are cast back to float32 after the trainer is built.
 - **Free GPU time runs out mid-run.** Colab's free GPU allowance ended during the 4B run, and Kaggle gives 30 GPU hours a
   week. Runs now pause at a set time with a checkpoint of their last step and continue in the next session.
+- **4-bit serving did not start.** The newest vLLM had moved bitsandbytes into a separate plugin. The job now pins the
+  vLLM version and installs the plugin, and a rerun redoes only the part that failed.
+- **A zero that was not the model.** Lien accuracy inside ClearCase was 0.0 on all 6 cases. CaseTune returns a lien
+  amount and its lienholder as two fields, and ClearCase kept them as two facts while its checks need one. Its facts
+  also had no source date, so offers and demands were ignored when working out a case's stage.
 
 Each of these is written up with its evidence in [decisions](decisions.md).
 
@@ -128,6 +156,6 @@ make data    # download the real datasets and build every split (no account need
 ```
 
 ## Documents
-[Train on Colab](https://colab.research.google.com/github/hrushh22/CaseTune/blob/main/colab/casetune_train.ipynb) · [Plan](PLAN.md) · [Data card](docs/data_card.md) · [Decisions](decisions.md) · [Licences and credits](THIRD_PARTY.md)
+[Train on Colab](https://colab.research.google.com/github/hrushh22/CaseTune/blob/main/colab/casetune_train.ipynb) · [Plan](PLAN.md) · [Data card](docs/data_card.md) · [Decisions](decisions.md) · [Model card](docs/model_card.md) · [Licences and credits](THIRD_PARTY.md)
 
 MIT licence.

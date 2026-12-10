@@ -60,6 +60,26 @@ similarity levels, without seeing either automatic verdict. The scorer agreed wi
 κ 0.69), an LLM judge (Qwen3.8-27B) on 83.1% (κ 0.66). The cheap rule is as reliable as the LLM judge, so the scores
 above need no LLM.
 
+## Serving
+The merged GRPO model served with vLLM 0.35.0 on one Tesla T4, 144 requests per level, one request per source, scored on the same 720 test-large sources. The price is an assumed $0.35 per GPU hour. A case is 18 sources, so the cost per case uses the requests per second at 16 concurrent requests.
+
+| | fp16 | 4-bit (bitsandbytes) |
+|---|---|---|
+| Grounded F1, test-large | 0.841 | 0.843 |
+| Citation precision | 1.000 | 1.000 |
+| Weights in GPU memory | 3.22 GiB | 1.33 GiB |
+| Requests per second, 1 concurrent | 0.42 | 0.35 |
+| Latency p50 / p95 (s), 1 concurrent | 2.4 / 4.7 | 2.7 / 5.8 |
+| Requests per second, 4 concurrent | 1.22 | 0.65 |
+| Latency p50 / p95 (s), 4 concurrent | 3.3 / 6.3 | 6.1 / 12.9 |
+| Requests per second, 16 concurrent | 2.56 | 0.97 |
+| Latency p50 / p95 (s), 16 concurrent | 6.1 / 11.6 | 16.0 / 32.1 |
+| Dollars per case at $0.35/h | $0.0007 | $0.0018 |
+
+4-bit kept accuracy but was 2.6x slower than fp16 at 16 concurrent requests (0.97 against 2.56 requests per second) and 1.2x slower at one: bitsandbytes stores the weights in 4 bits but turns them back into fp16 for every matrix multiply, so the smaller weights bought memory, not speed.
+
+A llama.cpp build of the same model is `casetune-q4_k_m.gguf`: Q4_K_M of the GRPO 1.7B model, 1.1 GB (1,107,408,736 bytes). It is not stored in this repository. The predictions of both served variants are in `results/serving/` (gzipped); they are not published as separate systems, so the tables above are unchanged.
+
 ## What failed
 - **12 GPU hours lost to NaN.** The first 1.7B SFT run trained in float16 without a loss scaler. One overflowing step at
   step 1,200 turned every LoRA weight into NaN, and all 1,896 answers came out as `!!!!`: `!` is token 0, which argmax

@@ -1,0 +1,42 @@
+{
+ "model": "casetune",
+ "gpu_dollars_per_hour": 0.35,
+ "levels": [
+  {
+   "concurrency": 1,
+   "requests": 144,
+   "latency_p50_s": 2.434,
+   "latency_p95_s": 4.695,
+   "requests_per_s": 0.417,
+   "output_tokens_per_s": 56.6
+  },
+  {
+   "concurrency": 4,
+   "requests": 144,
+   "latency_p50_s": 3.315,
+   "latency_p95_s": 6.303,
+   "requests_per_s": 1.223,
+   "output_tokens_per_s": 166.0
+  },
+  {
+   "concurrency": 16,
+   "requests": 144,
+   "latency_p50_s": 6.118,
+   "latency_p95_s": 11.581,
+   "requests_per_s": 2.555,
+   "output_tokens_per_s": 346.8
+  }
+ ],
+ "dollars_per_case": 0.000685,
+ "variant": "fp16",
+ "metrics": {
+  "grounded_f1": 0.8407,
+  "field_f1": 0.8422,
+  "precision": 0.8328,
+  "recall": 0.8518,
+  "citation_precision": 1.0,
+  "money_exact": 0.6036,
+  "json_validity": 0.9944
+ },
+ "vllm_and_gpu": "0.35.0 Tesla T4"
+}

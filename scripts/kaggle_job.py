@@ -18,6 +18,10 @@ checkpoint of their last step; a step that still runs out is stopped. Either way
 `--resume` (sft, grpo) names a private Kaggle dataset holding Trainer checkpoint folders (trainer_state.json and the
 rest), such as a paused job's checkpoints: training continues from the latest one.
 
+`--sft-dataset` (predict, grpo, servecheck) takes the adapter from a private Kaggle dataset instead of the sft
+kernel's output, e.g. a Lightning-trained adapter uploaded via `kaggle datasets create`:
+    python scripts/kaggle_job.py predict --model Qwen/Qwen3-1.7B --size 2b --sft-dataset hmehta1199/my-adapter
+
 Needs the Kaggle CLI and KAGGLE_API_TOKEN. `--dry-run` writes the job folder without submitting it.
 """
 
@@ -165,6 +169,13 @@ def plan(job: str, model: str, size: str, ablate: str | None) -> tuple[str, list
     return name, [DATA_JOB, f"{USER}/casetune-sft-{size}"], steps
 
 
+def from_dataset(sources: list[str], sft_dataset: str | None, size: str) -> tuple[list[str], list[str]]:
+    """Remove the SFT kernel source and return a dataset source list instead."""
+    if not sft_dataset:
+        return sources, []
+    return [s for s in sources if s != f"{USER}/casetune-sft-{size}"], [sft_dataset]
+
+
 def write_job(
     folder: Path,
     name: str,
@@ -174,6 +185,7 @@ def write_job(
     resume: str | None = None,
     hours: float = BUDGET_HOURS,
     gpu: bool = True,
+    datasets: list[str] | None = None,
 ) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     payload = json.dumps([REPO, commit, PACKAGES, steps, bool(resume), hours * 3600])
@@ -187,7 +199,7 @@ def write_job(
         "is_private": True,
         "enable_gpu": gpu,
         "enable_internet": True,
-        "dataset_sources": [resume] if resume else [],
+        "dataset_sources": ([resume] if resume else []) + (datasets or []),
         "competition_sources": [],
         "kernel_sources": sources,
     }
@@ -201,19 +213,23 @@ def main() -> None:
     ap.add_argument("--size", required=True, help="short tag used in job names, e.g. 4b")
     ap.add_argument("--ablate", choices=["grounding"])
     ap.add_argument("--resume", help="sft or grpo: Kaggle dataset with a Trainer checkpoint to continue from")
+    ap.add_argument("--sft-dataset", help="predict, grpo, servecheck: Kaggle dataset holding an adapter/ folder")
     ap.add_argument("--hours", type=float, default=BUDGET_HOURS, help="end the run by then, e.g. the GPU quota left")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.resume and args.job not in ("sft", "grpo"):
         ap.error("--resume is for the sft and grpo jobs")
+    if args.sft_dataset and args.job not in ("grpo", "predict", "servecheck"):
+        ap.error("--sft-dataset is for the grpo, predict and servecheck jobs")
     if not 0.5 <= args.hours <= BUDGET_HOURS:
         ap.error(f"--hours must be between 0.5 and {BUDGET_HOURS}")
 
     commit = subprocess.run(["git", "rev-parse", "origin/main"], check=True, capture_output=True, text=True)
     name, sources, steps = plan(args.job, args.model, args.size, args.ablate)
+    sources, datasets = from_dataset(sources, args.sft_dataset, args.size)
     folder = Path("runs/jobs") / name
-    write_job(folder, name, sources, steps, commit.stdout.strip(), args.resume, args.hours, args.job != "servecheck")
-    print(f"{name}: code at {commit.stdout.strip()[:7]}, inputs {sources}")
+    write_job(folder, name, sources, steps, commit.stdout.strip(), args.resume, args.hours, args.job != "servecheck", datasets)
+    print(f"{name}: code at {commit.stdout.strip()[:7]}, inputs {sources + datasets}")
     if not args.dry_run:
         subprocess.run(["kaggle", "kernels", "push", "-p", str(folder)], check=True)
 

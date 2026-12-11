@@ -148,3 +148,20 @@ def test_the_lightning_chain_takes_its_job_list_and_updates_from_the_drive() -> 
     script = (Path(__file__).parents[1] / "scripts" / "lightning_chain.sh").read_text()
     assert '"$SRC/jobs.txt"' in script and 'cmp -s "$SRC/lightning_chain.sh"' in script
     assert "clearcase-*) adapter=$HERE/${job/clearcase/grpo}/work/adapter" in script
+
+
+def test_predict_job_can_use_a_custom_adapter_dataset(tmp_path: Path) -> None:
+    name, sources, steps = job.plan("predict", "m", "2b", None)
+    sources2, datasets = job.from_dataset(sources, "u/casetune-grpo-2b-noground-adapter", "2b")
+    assert f"{job.USER}/casetune-sft-2b" not in sources2
+    assert datasets == ["u/casetune-grpo-2b-noground-adapter"]
+    job.write_job(tmp_path, name, sources2, steps, "abc123", datasets=datasets)
+    meta = json.loads((tmp_path / "kernel-metadata.json").read_text())
+    assert meta["dataset_sources"] == ["u/casetune-grpo-2b-noground-adapter"]
+    assert "{adapter}" in steps[0][1]
+    compile((tmp_path / "job.py").read_text(), name, "exec")
+
+
+def test_from_dataset_is_a_noop_without_sft_dataset() -> None:
+    _, sources, _ = job.plan("grpo", "m", "4b", None)
+    assert job.from_dataset(sources, None, "4b") == (sources, [])

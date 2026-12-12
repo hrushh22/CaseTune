@@ -74,7 +74,7 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["CASETUNE_STOP_AT"] = str(DEADLINE - 600)  # training pauses 10 minutes early, saving its last step
 
 paths = {{"units": str(next(inputs.rglob("train.jsonl")).parent), "out": WORK}}
-adapters = [p.parent for p in inputs.rglob("adapter_config.json") if p.parent.name == "adapter"]
+adapters = [p.parent for p in inputs.rglob("adapter_config.json")]  # flat datasets (uploaded directly) also match
 if adapters:
     paths["adapter"] = str(adapters[0])
 shutil.copy(next(inputs.rglob("data_checks_ocr.json")), f"{{WORK}}/data_checks_ocr.json")
@@ -173,7 +173,7 @@ def from_dataset(sources: list[str], sft_dataset: str | None, size: str) -> tupl
     """Remove the SFT kernel source and return a dataset source list instead."""
     if not sft_dataset:
         return sources, []
-    return [s for s in sources if s != f"{USER}/casetune-sft-{size}"], [sft_dataset]
+    return [s for s in sources if s == DATA_JOB], [sft_dataset]
 
 
 def write_job(
@@ -219,7 +219,7 @@ def main() -> None:
     args = ap.parse_args()
     if args.resume and args.job not in ("sft", "grpo"):
         ap.error("--resume is for the sft and grpo jobs")
-    if args.sft_dataset and args.job not in ("grpo", "predict", "servecheck"):
+    if args.sft_dataset and args.job not in ("grpo", "predict", "servecheck", "clearcase"):
         ap.error("--sft-dataset is for the grpo, predict and servecheck jobs")
     if not 0.5 <= args.hours <= BUDGET_HOURS:
         ap.error(f"--hours must be between 0.5 and {BUDGET_HOURS}")
